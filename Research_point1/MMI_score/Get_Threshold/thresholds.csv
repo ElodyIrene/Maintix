@@ -1,0 +1,7 @@
+Metric,70% Threshold,80% Threshold,90% Threshold
+CBO,6.0,9.0,16.0
+NOF,6.0,9.0,16.0
+NOP,0.0,0.0,0.0
+LCOM,210.0,496.0,1431.0
+DAC,4.0,8.0,17.0
+MPC,27.0,44.0,82.0
