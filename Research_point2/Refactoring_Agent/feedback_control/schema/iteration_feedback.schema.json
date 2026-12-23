@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "iteration_feedback",
+  "type": "object",
+  "required": ["schema_version", "feedback_id", "iteration_index", "feedback_type", "task_id", "target_entity_id", "decision"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "feedback_id": {"type": "string"},
+    "iteration_index": {"type": "integer"},
+    "feedback_type": {"enum": ["behavior_repair", "quality_reoptimization"]},
+    "task_id": {"type": "string"},
+    "target_entity_id": {"type": "string"},
+    "previous_candidate_id": {"type": "string"},
+    "decision": {"enum": ["revise", "stop", "accepted", "rejected"]},
+    "next_baseline": {"type": "object"},
+    "quality_feedback": {"type": ["object", "null"]},
+    "behavior_feedback": {"type": "object"},
+    "change_feedback": {"type": "object"},
+    "next_iteration_guidance": {"type": "object"}
+  }
+}

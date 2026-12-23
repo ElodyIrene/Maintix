@@ -76,7 +76,7 @@ def cmd_metric_batch(input_dir, output_dir, skip_existing=True):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="Reaserch_point1 统一入口")
+    parser = argparse.ArgumentParser(description="Research_point1 统一入口")
     sub = parser.add_subparsers(dest="op", required=True)
 
     # 1) 只计算指标

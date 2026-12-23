@@ -1,0 +1,22 @@
+# 真实模型配置示例 —— 故意保持未配置。真实接入前须由用户确认。
+provider:
+  kind: UNCONFIGURED            # e.g. anthropic / openai_compatible / local
+  api_style: UNCONFIGURED       # e.g. anthropic / openai / custom
+  base_url: null                # 仅非默认 API 时填写
+  base_url_env: null            # 或从环境变量读 base url（如 OPENROUTER_BASE_URL）
+  model_id: null                # 精确模型 ID
+  api_key_env: MAINTIX_LLM_API_KEY  # 只填环境变量名，不放密钥原文
+  allow_source_upload: false    # 是否允许把待重构 Java 源码发给该服务
+  supports_native_tools: null
+  supports_json_schema: null
+generation:
+  temperature: null
+  top_p: null
+  max_output_tokens: null
+  timeout_seconds: 90
+limits:
+  max_agent_actions: 12
+  max_model_requests: 5
+  max_read_calls: 6
+  max_local_revisions: 1
+  max_remote_cost_usd: null

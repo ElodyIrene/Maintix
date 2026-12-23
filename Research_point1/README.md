@@ -1,4 +1,4 @@
-# Reaserch_point1
+# Research_point1
 
 Java 项目度量与 **MMI（Maintainability Model Index，可维护性模型指数）** 评分工具链。
 
@@ -7,7 +7,7 @@ Java 项目度量与 **MMI（Maintainability Model Index，可维护性模型指
 ## 目录结构
 
 ```
-Reaserch_point1/
+Research_point1/
 ├── main.py            # 统一入口（metric / train / score）
 ├── Evaluator_Java/    # 指标度量工具
 │   ├── run.py         # 指标计算入口
@@ -57,10 +57,10 @@ Reaserch_point1/
 
 ## 使用方法
 
-所有命令都在项目根目录 `Reaserch_point1/` 下执行：
+所有命令都在项目根目录 `Research_point1/` 下执行：
 
 ```bash
-cd Reaserch_point1
+cd Research_point1
 ```
 
 ### 1. 只计算指标

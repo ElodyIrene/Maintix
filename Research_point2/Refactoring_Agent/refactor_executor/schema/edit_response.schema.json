@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "edit_response",
+  "type": "object",
+  "required": ["edits"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["proposed", "no_change"]},
+    "task_id": {"type": "string"},
+    "target_entity_id": {"type": "string"},
+    "strategy": {"type": "string"},
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "operation"],
+        "properties": {
+          "path": {"type": "string"},
+          "operation": {"enum": ["modify", "create"]},
+          "base_sha256": {"type": "string"},
+          "match_text": {"type": "string"},
+          "replacement_text": {"type": "string"},
+          "expected_occurrences": {"type": "integer"}
+        }
+      }
+    },
+    "warnings": {"type": "array"},
+    "changed_public_api": {"type": "boolean"}
+  }
+}

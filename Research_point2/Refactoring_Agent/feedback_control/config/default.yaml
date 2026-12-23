@@ -1,0 +1,27 @@
+schema_version: '1.0'
+
+behavior:
+  require_compile: true
+  run_existing_tests: true
+  allow_compile_only_when_no_tests: true
+  compile_timeout_seconds: 600
+  test_timeout_seconds: 1200
+  max_behavior_repairs_per_candidate: 2
+
+quality:
+  epsilon_score: 1.0e-6
+  epsilon_target_progress: 1.0e-6
+  max_total_score_drop: 0.00
+  max_weighted_regression: 0.02
+  max_single_metric_drop: 0.20
+
+change_scope:
+  max_changed_files: 5
+  max_churn_lines: 500
+
+adaptive_control:
+  max_quality_iterations: 10
+  stagnation_patience: 2
+  max_same_task_failures: 2
+  target_mmi_score: null
+  stop_when_no_eligible_targets: true

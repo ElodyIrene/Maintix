@@ -1,0 +1,7 @@
+# 显式构建/测试配置示例。argv 只能来自本文件或已识别 wrapper，绝不来自 LLM/源码/feedback。
+build_system: maven
+network_policy: unknown
+compile:
+  argv: ["./mvnw", "-q", "-DskipTests", "compile"]
+test:
+  argv: ["./mvnw", "-q", "test"]

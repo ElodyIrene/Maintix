@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "provenance": {
+    "scope_source": "Research_point1/MMI_score/run.py (project_metric_list / class_metric_list)",
+    "direction_source": "Research_point1/MMI_score/calculate_MMI.py (BIGER_BETTER_METRICS)",
+    "dimension_source": "Research_point1/Evaluator_Java/度量指标.xlsx (质量属性 列, 前向填充合并单元格)",
+    "refactoring_advice_source": "Research_point2/Refactoring_Agent/refactoring_advice.json (B 方案词表，summary 源自 重构建议.md；本文件的 metrics[].refactoring_advice 保留作回退)",
+    "dimension_labels": {
+      "coupling": "耦合性",
+      "cohesion": "内聚性",
+      "inheritance": "继承性",
+      "encapsulation": "封装性",
+      "size_complexity": "规模和复杂性"
+    },
+    "granularity_note": "度量指标.xlsx 中 11 项核心指标的『度量粒度』均为『代码级』；本适配层的 scope 采用评分实现的 project/class 划分（MOOD 与 Avg_CCN 在实现中被聚合为项目级，其余为类级再聚合成占比）。",
+    "result_indication_note": "result_indication 来自重构建议.md 的『结果指向』列，是定性指引（越小越好/适中为好等），与评分二值方向 direction（higher/lower_is_better）含义不同，不得覆盖评分语义。"
+  },
+  "metrics": {
+    "CF": {"dimension": "coupling", "dimension_label": "耦合性", "description": "耦合因子", "scope": "project", "direction": "lower_is_better", "result_indication": "越小越好", "refactoring_advice": "划分职责明确的模块；依赖倒置；消除循环耦合。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "MHF": {"dimension": "encapsulation", "dimension_label": "封装性", "description": "方法隐藏因子", "scope": "project", "direction": "higher_is_better", "result_indication": "适度偏大", "refactoring_advice": "隐藏无需外部访问的方法；提取最小必要接口；分离内部实现职责。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "AHF": {"dimension": "encapsulation", "dimension_label": "封装性", "description": "属性隐藏因子", "scope": "project", "direction": "higher_is_better", "result_indication": "越大越好，通常接近100%", "refactoring_advice": "封装非公开字段；封装可变集合；用受控访问操作维护状态。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "PF": {"dimension": "inheritance", "dimension_label": "继承性", "description": "多态因子", "scope": "project", "direction": "higher_is_better", "result_indication": "适中为好", "refactoring_advice": "以多态替代稳定类型条件判断；提取共同接口；多态过度复杂时改用策略组合。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "Avg_CCN": {"dimension": "size_complexity", "dimension_label": "规模和复杂性", "description": "(平均)圈复杂度", "scope": "project", "direction": "lower_is_better", "result_indication": "越小越好", "refactoring_advice": "提取复杂方法；以卫语句减少嵌套；在适合的情况下以多态替代分支。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "CBO": {"dimension": "coupling", "dimension_label": "耦合性", "description": "对象间的耦合，对与某个类耦合的类的计数", "scope": "class", "direction": "lower_is_better", "result_indication": "越小越好", "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "NOF": {"dimension": "size_complexity", "dimension_label": "规模和复杂性", "description": "字段数量", "scope": "class", "direction": "lower_is_better", "result_indication": "适度偏小", "refactoring_advice": "提取类分离状态；引入值对象聚合相关字段；删除冗余字段。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "NOP": {"dimension": "inheritance", "dimension_label": "继承性", "description": "多态方法数量", "scope": "class", "direction": "higher_is_better", "result_indication": "适中为好", "refactoring_advice": "以多态替代稳定的类型分支；提取共同行为接口；复杂继承体系改用组合。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "LCOM": {"dimension": "cohesion", "dimension_label": "内聚性", "description": "方法内聚性缺失", "scope": "class", "direction": "lower_is_better", "result_indication": "越小越好", "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "DAC": {"dimension": "coupling", "dimension_label": "耦合性", "description": "类中具有ADT类型的变量的数量", "scope": "class", "direction": "lower_is_better", "result_indication": "越小越好", "refactoring_advice": "提取不同的数据依赖职责；通过接口降低具体类依赖；删除冗余对象引用。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"},
+    "MPC": {"dimension": "coupling", "dimension_label": "耦合性", "description": "类中消息传递语句的数量", "scope": "class", "direction": "lower_is_better", "result_indication": "越小越好", "refactoring_advice": "移动对外部状态依赖过强的方法；提取协作职责；封装跨对象交互步骤。", "refactoring_advice_source": "重构建议.md", "source": "度量指标.xlsx + existing_score_implementation"}
+  }
+}

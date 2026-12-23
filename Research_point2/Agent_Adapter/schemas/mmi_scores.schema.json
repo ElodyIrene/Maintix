@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MMI+ scores",
+  "type": "object",
+  "required": ["schema_version", "total_score", "score_engine", "parameter_fingerprint", "metrics"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "scale": {
+      "type": "object",
+      "properties": {"min": {"type": "number"}, "max": {"type": "number"}, "higher_is_better": {"type": "boolean"}}
+    },
+    "total_score": {"type": ["number", "null"]},
+    "score_engine": {"type": "string"},
+    "parameter_fingerprint": {"type": "string"},
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["metric_id", "scope", "score", "weight"],
+        "properties": {
+          "metric_id": {"type": "string"},
+          "scope": {"enum": ["project", "class"]},
+          "original_metric_value": {"type": ["number", "null"]},
+          "project_feature_value": {"type": ["number", "null"]},
+          "score": {"type": ["number", "null"]},
+          "weight": {"type": ["number", "null"]},
+          "weighted_score": {"type": ["number", "null"]},
+          "mapping_status": {"type": "string"},
+          "threshold": {"type": ["number", "null"]},
+          "threshold_comparator": {"type": ["string", "null"]},
+          "abnormal_class_count": {"type": ["integer", "null"]},
+          "class_denominator": {"type": ["integer", "null"]}
+        }
+      }
+    },
+    "calculation_status": {"type": "string"}
+  }
+}

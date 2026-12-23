@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "agent_trace (JSONL line)",
+  "type": "object",
+  "required": ["step_index", "phase"],
+  "properties": {
+    "step_index": {"type": "integer"},
+    "phase": {"type": "string"},
+    "action_id": {"type": "string"},
+    "tool": {"type": "string"},
+    "status": {"type": "string"},
+    "reason_summary": {"type": "string"},
+    "remaining_budget": {"type": "integer"}
+  }
+}

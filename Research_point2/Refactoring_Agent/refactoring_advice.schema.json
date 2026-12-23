@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "refactoring_advice_knowledge_base",
+  "description": "Structure contract for Refactoring_Agent/refactoring_advice.json (B 方案词表). Documentation/validation schema; the runtime does not require jsonschema.",
+  "type": "object",
+  "required": ["schema_version", "kind", "provenance", "strategies", "metrics", "combinations"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "kind": {"const": "refactoring_advice_knowledge_base"},
+    "provenance": {"type": "object"},
+    "risk_levels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "definition"],
+        "properties": {
+          "label": {"type": "string"},
+          "definition": {"type": "string"}
+        }
+      }
+    },
+    "trigger_policies": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "detail"],
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "low_risk_priority": {"type": "array", "items": {"type": "string"}},
+    "strategies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["strategy_key", "label", "risk", "applies_to"],
+        "properties": {
+          "strategy_key": {"type": "string"},
+          "label": {"type": "string"},
+          "risk": {"type": "string"},
+          "applies_to": {"type": "string"}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["core", "description", "problem_meaning", "result_indication", "trigger_policy", "summary", "cases"],
+        "properties": {
+          "core": {"type": "boolean"},
+          "description": {"type": "string"},
+          "problem_meaning": {"type": "string"},
+          "result_indication": {"type": "string"},
+          "trigger_policy": {"type": "string"},
+          "default_risk": {"type": ["string", "null"]},
+          "summary": {"type": "string"},
+          "cases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["case_id", "condition", "advice", "checks", "pitfalls"],
+              "properties": {
+                "case_id": {"type": "string"},
+                "condition": {"type": ["string", "null"]},
+                "advice": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["action"],
+                    "properties": {
+                      "action": {"type": "string"},
+                      "strategy_key": {"type": ["string", "null"]},
+                      "risk": {"type": "string"}
+                    }
+                  }
+                },
+                "checks": {"type": "array", "items": {"type": "string"}},
+                "pitfalls": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "checks": {"type": "array", "items": {"type": "string"}},
+          "pitfalls": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "combinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["combination", "problem", "priority_check", "advice"],
+        "properties": {
+          "combination": {"type": "array", "items": {"type": "string"}},
+          "problem": {"type": "string"},
+          "priority_check": {"type": "string"},
+          "advice": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["action"],
+              "properties": {
+                "action": {"type": "string"},
+                "strategy_key": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "selection_guidance": {"type": "object"},
+    "general_notes": {"type": "array", "items": {"type": "string"}},
+    "final_principle": {"type": "string"}
+  }
+}

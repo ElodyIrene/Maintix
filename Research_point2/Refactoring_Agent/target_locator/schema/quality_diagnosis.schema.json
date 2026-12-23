@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "quality_diagnosis.json",
+  "type": "object",
+  "required": ["schema_version", "project_summary", "dimensions", "metrics", "selected_dimensions"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project_summary": {
+      "type": "object",
+      "required": ["mmi_score", "loss_total"],
+      "properties": {
+        "mmi_score": {"type": ["number", "null"]},
+        "loss_total": {"type": "number"},
+        "consistency_delta": {"type": ["number", "null"]}
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "weight_sum", "loss_contribution", "loss_share"],
+        "properties": {
+          "name": {"type": "string"},
+          "weight_sum": {"type": "number"},
+          "loss_contribution": {"type": "number"},
+          "normalized_gap": {"type": ["number", "null"]},
+          "loss_share": {"type": "number"},
+          "priority_rank": {"type": "integer"}
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["metric_id", "scope", "score", "weight", "gap", "loss"],
+        "properties": {
+          "metric_id": {"type": "string"},
+          "scope": {"enum": ["project", "class"]},
+          "quality_dimension": {"type": ["string", "null"]},
+          "score": {"type": "number"},
+          "weight": {"type": "number"},
+          "gap": {"type": "number"},
+          "loss": {"type": "number"}
+        }
+      }
+    },
+    "selected_dimensions": {"type": "array", "items": {"type": "string"}},
+    "selected_dimension_fallback": {"type": "boolean"},
+    "key_metric_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "agent_action",
+  "type": "object",
+  "required": ["kind"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "action_id": {"type": "string"},
+    "kind": {"enum": ["tool_call", "propose_code_edit", "request_scope_extension", "review_candidate", "finish_candidate", "no_change"]},
+    "tool": {"type": "string"},
+    "arguments": {"type": "object"},
+    "reason": {"type": "string"}
+  }
+}

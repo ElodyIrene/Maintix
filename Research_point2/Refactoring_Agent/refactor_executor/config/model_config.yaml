@@ -1,0 +1,29 @@
+# 真实模型配置 —— OpenRouter (OpenAI 兼容)，已由用户确认。
+# 密钥不落地：api_key 从环境变量 OPENROUTER_TOKEN 读取；
+# base url 从环境变量 OPENROUTER_BASE_URL 读取（未设置时回退 base_url）。
+provider:
+  kind: OpenRouter
+  api_style: openai_compatible
+  base_url_env: OPENROUTER_BASE_URL
+  base_url: null
+  model_id: deepseek-v3.2
+  api_key_env: OPENROUTER_TOKEN
+  allow_source_upload: true
+  supports_native_tools: false
+  supports_json_schema: false
+
+generation:
+  temperature: 0.1
+  top_p: null
+  max_output_tokens: 4096
+  timeout_seconds: 120
+
+retry:
+  max_retries: 2
+
+limits:
+  max_agent_actions: 12
+  max_model_requests: 5
+  max_read_calls: 6
+  max_local_revisions: 1
+  max_remote_cost_usd: null

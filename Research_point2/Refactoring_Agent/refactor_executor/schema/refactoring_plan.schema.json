@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "refactoring_plan",
+  "type": "object",
+  "required": ["task_id", "target_entity_id", "strategy", "steps"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "task_id": {"type": "string"},
+    "target_entity_id": {"type": "string"},
+    "strategy": {"enum": ["collapse_hierarchy", "dependency_inversion", "encapsulate_field", "extract_class", "extract_interface", "extract_local_constant", "extract_private_helper", "extract_value_object", "guard_clause", "hide_public_members", "improve_internal_decomposition", "introduce_facade", "modularize", "move_method", "no_safe_refactor", "pull_up_members", "push_down_members", "remove_dead_code", "remove_internal_duplication", "replace_conditional_with_polymorphism", "replace_inheritance_with_composition", "simplify_conditionals"]},
+    "quality_evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "rationale": {"type": "string"},
+    "steps": {"type": "array"},
+    "required_read_paths": {"type": "array", "items": {"type": "string"}},
+    "requested_write_paths": {"type": "array", "items": {"type": "string"}},
+    "requires_scope_approval": {"type": "boolean"},
+    "expected_quality_effect": {"type": "string"},
+    "behavioral_risks": {"type": "array", "items": {"type": "string"}},
+    "abstain_reason": {"type": ["string", "null"]}
+  }
+}

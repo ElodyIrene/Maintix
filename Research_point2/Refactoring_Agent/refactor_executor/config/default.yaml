@@ -1,0 +1,15 @@
+schema_version: '2.0'
+# LLM 只读检索预算（工程初值，非实验最优）
+limits:
+  max_agent_actions: 12
+  max_model_requests: 5
+  max_read_calls: 6
+  max_local_revisions: 1
+  max_related_files: 4
+  max_read_bytes: 200000
+  max_output_bytes: 8000
+# 跨文件范围默认禁止新建/删除/重命名；project_wide 第一版禁止
+scope:
+  default_mode: target_file_only
+  allow_project_wide: false
+  allow_new_files: false

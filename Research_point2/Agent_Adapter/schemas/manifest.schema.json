@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Adapter manifest",
+  "type": "object",
+  "required": ["schema_version", "adapter_version", "run_id", "project", "mode", "status", "inputs", "outputs"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "adapter_version": {"type": "string"},
+    "run_id": {"type": "string"},
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "root": {"type": ["string", "null"]},
+        "language": {"type": "string"},
+        "source_revision": {"type": ["string", "null"]},
+        "source_fingerprint": {"type": ["string", "null"]}
+      }
+    },
+    "mode": {"enum": ["import", "source"]},
+    "status": {"enum": ["success", "success_with_warnings", "failed"]},
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "metric_sha256": {"type": "string"},
+        "enre_sha256": {"type": "string"},
+        "params_sha256": {"type": "string"}
+      }
+    },
+    "outputs": {"type": "object"}
+  }
+}

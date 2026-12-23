@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "candidate_manifest",
+  "type": "object",
+  "required": ["candidate_id", "status", "task_id", "candidate_dir", "changed_files", "acceptance"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "candidate_id": {"type": "string"},
+    "status": {"enum": ["candidate_ready"]},
+    "task_id": {"type": "string"},
+    "parent_candidate_id": {"type": ["string", "null"]},
+    "baseline_source_fingerprint": {"type": ["string", "null"]},
+    "approved_write_scope": {"type": "array", "items": {"type": "string"}},
+    "candidate_dir": {"type": "string"},
+    "changed_files": {"type": "array"},
+    "strategy": {"type": "string"},
+    "review_status": {"type": "string"},
+    "validation": {
+      "type": "object",
+      "properties": {
+        "path_guard": {"type": "string"},
+        "base_hash_guard": {"type": "string"},
+        "patch_integrity": {"type": "string"},
+        "compile": {"enum": ["not_run"]},
+        "tests": {"enum": ["not_run"]},
+        "mmi_score": {"enum": ["not_run"]}
+      }
+    },
+    "acceptance": {"enum": ["pending_feedback_control"]}
+  }
+}

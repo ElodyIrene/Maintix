@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Run diagnostics",
+  "type": "object",
+  "required": ["schema_version", "status", "statistics", "warnings", "errors"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["success", "success_with_warnings", "failed"]},
+    "statistics": {"type": "object"},
+    "warnings": {
+      "type": "array",
+      "items": {"type": "object", "required": ["code", "message"]}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "object", "required": ["code", "message"]}
+    }
+  }
+}

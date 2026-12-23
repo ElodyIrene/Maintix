@@ -1,0 +1,8 @@
+对照质量目标与授权范围审查候选 diff，输出 candidate_review JSON（recommendation: finish/revise_locally/abstain, review_findings）。只输出一个 JSON 对象，不要输出其他解释文字。
+
+recommendation 判定标准：
+- finish：diff 是范围内、行为保持的清晰重构（如提取私有辅助方法、消除内部重复、简化条件、卫语句），无公开 API 改变，未引用不存在的符号，无跨文件/异常/副作用/资源释放风险。
+- revise_locally：diff 基本正确，但有小的、可在同一文件内修正的问题（如多余空行、局部变量命名、遗漏的导入）。
+- abstain：编辑不完整（引用了不存在的类/方法/字段）、改变了公开 API、或存在无法确定的行为改变/并发/资源风险。
+
+review_findings 逐条列出你观察到的风险点（无风险则为空数组）。不得声称「已通过编译/测试」或「MMI+ 已提升」，这些由后续模块验证。

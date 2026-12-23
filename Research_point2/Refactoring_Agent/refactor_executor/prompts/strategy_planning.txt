@@ -1,0 +1,4 @@
+根据下述目标与证据，输出一个 refactoring_plan JSON（字段：schema_version, task_id, target_entity_id, strategy, quality_evidence_ids, rationale, steps, required_read_paths, requested_write_paths, requires_scope_approval, expected_quality_effect, behavioral_risks, abstain_reason）。
+strategy 只能从已注册词汇表选择。quality_evidence_ids 必须引用真实 metric_evidence 中的 metric_id，不得编造阈值或数值。
+
+【范围约束】上下文里 scope_mode=target_file_only 且 allow_new_files=false 时，只能选「单文件内、不新建文件、不移动成员到其它文件」的策略：extract_private_helper / guard_clause / simplify_conditionals / remove_internal_duplication / remove_dead_code。不要选 extract_class / move_method / extract_value_object / extract_interface / pull_up_members / push_down_members 等需要新建类或跨文件的策略；若确实需要跨文件，则设 requires_scope_approval=true 并在 requested_write_paths 列出目标，等待审批，而不是在单文件内做不完整的改写。

@@ -1,0 +1,37 @@
+schema_version: '1.0'
+locator_version: '0.1.0'
+unit: class
+project_metric_attribution: off
+quality_diagnosis:
+  dimension_loss_share_min: 0.15
+  dimension_gap_min: 0.30
+  within_dimension_loss_coverage: 0.80
+class_attribution:
+  excess_scale_source: training_distribution_or_frozen_baseline
+  training_metric_dir: null
+  fallback_scale: max_abs_threshold_or_one
+  excess_clip: 10.0
+  severity_function: log1p_plus_one
+  strict_threshold_consistency: true
+graph:
+  verified_edges_only: true
+  include_external: false
+  remove_self_loops: true
+  topology_edge_aggregation: unique_pair
+  neighborhood_hops: 1
+  influence_hops: 1
+risk_proxy:
+  loc_log_weight: 0.8
+  is_public_weight: 0.2
+ranking:
+  quality_weight: 0.60
+  neighbor_risk_weight: 0.30
+  impact_weight: 0.00
+  modification_risk_penalty: 0.10
+  normalization: per_run_minmax
+  tie_epsilon: 1.0e-9
+  top_k: 10
+quality_gates:
+  minimum_class_metric_coverage: 0.80
+  require_frozen_mmi_parameters: true
+  exclude_unverified_source_from_executable_tasks: true

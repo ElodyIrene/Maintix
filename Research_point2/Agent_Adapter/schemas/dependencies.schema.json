@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Class dependency graph",
+  "type": "object",
+  "required": ["schema_version", "graph_type", "edge_direction", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "graph_type": {"type": "string"},
+    "edge_direction": {"type": "string"},
+    "nodes": {"type": "array", "items": {"type": "string"}},
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "relation_type", "occurrence_count", "evidence"],
+        "properties": {
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "relation_type": {"type": "string"},
+          "occurrence_count": {"type": "integer"},
+          "evidence": {"type": "array"},
+          "direction_verified": {"type": "boolean"}
+        }
+      }
+    },
+    "excluded_relationships": {"type": "array"},
+    "graph_status": {"type": "string"},
+    "statistics": {"type": "object"}
+  }
+}

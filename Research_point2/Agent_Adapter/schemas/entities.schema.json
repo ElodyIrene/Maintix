@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Class entities",
+  "type": "object",
+  "required": ["schema_version", "entity_type", "entities", "unmatched_metric_classes", "unmatched_enre_classes"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "entity_type": {"type": "string"},
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "qualified_name", "metric_status"],
+        "properties": {
+          "entity_id": {"type": "string"},
+          "qualified_name": {"type": "string"},
+          "enre_id": {"type": ["integer", "null"]},
+          "enre_category": {"type": ["string", "null"]},
+          "package_name": {"type": ["string", "null"]},
+          "source": {"type": "object"},
+          "metric_status": {"enum": ["matched", "missing"]},
+          "metrics": {"type": "object"},
+          "mmi_core_metric_values": {"type": "object"},
+          "attributes": {"type": "object"}
+        }
+      }
+    },
+    "unmatched_metric_classes": {"type": "array", "items": {"type": "string"}},
+    "unmatched_enre_classes": {"type": "array", "items": {"type": "string"}},
+    "non_class_entities": {"type": "object"},
+    "statistics": {"type": "object"}
+  }
+}
