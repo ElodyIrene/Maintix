@@ -1,0 +1,298 @@
+{
+  "schema_version": "2.0",
+  "total_delta": 0.0,
+  "metrics": [
+    {
+      "metric_id": "AHF",
+      "weight": 0.0265824386603979,
+      "normalized_weight": 0.026582438660397913,
+      "dimension": "encapsulation",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "Avg_CCN",
+      "weight": 0.042767413135966,
+      "normalized_weight": 0.04276741313596602,
+      "dimension": "size_complexity",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "CBO",
+      "weight": 0.0785674570394808,
+      "normalized_weight": 0.07856745703948084,
+      "dimension": "coupling",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "CF",
+      "weight": 0.1647019910469563,
+      "normalized_weight": 0.16470199104695638,
+      "dimension": "coupling",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "DAC",
+      "weight": 0.105527096283101,
+      "normalized_weight": 0.10552709628310106,
+      "dimension": "coupling",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "LCOM",
+      "weight": 0.1083268046611831,
+      "normalized_weight": 0.10832680466118315,
+      "dimension": "cohesion",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "MHF",
+      "weight": 0.0505612485135311,
+      "normalized_weight": 0.05056124851353113,
+      "dimension": "encapsulation",
+      "score_before": 7.0,
+      "score_after": 7.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "MPC",
+      "weight": 0.1042678476694563,
+      "normalized_weight": 0.10426784766945636,
+      "dimension": "coupling",
+      "score_before": 9.0,
+      "score_after": 9.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "NOF",
+      "weight": 0.0820197596983575,
+      "normalized_weight": 0.08201975969835754,
+      "dimension": "size_complexity",
+      "score_before": 10.0,
+      "score_after": 10.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "NOP",
+      "weight": 0.0902066610069113,
+      "normalized_weight": 0.09020666100691135,
+      "dimension": "inheritance",
+      "score_before": 0.0,
+      "score_after": 0.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "metric_id": "PF",
+      "weight": 0.1464712822846582,
+      "normalized_weight": 0.14647128228465828,
+      "dimension": "inheritance",
+      "score_before": 0.0,
+      "score_after": 0.0,
+      "score_delta": 0.0,
+      "weighted_delta": 0.0,
+      "contribution": 0.0
+    }
+  ],
+  "target_progress": [
+    {
+      "metric_id": "CBO",
+      "raw_before": 18.0,
+      "raw_after": 18.0,
+      "threshold": 9.0,
+      "scale": 7.0,
+      "excess_before": 1.2857142857142858,
+      "excess_after": 1.2857142857142858,
+      "progress": 0.0,
+      "bounded_progress": 0.0,
+      "local_weight": 0.1980579655806493
+    },
+    {
+      "metric_id": "DAC",
+      "raw_before": 10.0,
+      "raw_after": 10.0,
+      "threshold": 8.0,
+      "scale": 3.0,
+      "excess_before": 0.6666666666666666,
+      "excess_after": 0.6666666666666666,
+      "progress": 0.0,
+      "bounded_progress": 0.0,
+      "local_weight": 0.26601958102018775
+    },
+    {
+      "metric_id": "LCOM",
+      "raw_before": 593.0,
+      "raw_after": 664.0,
+      "threshold": 496.0,
+      "scale": 105.0,
+      "excess_before": 0.9238095238095239,
+      "excess_after": 1.6,
+      "progress": -0.6761904761904762,
+      "bounded_progress": -0.4226190476190476,
+      "local_weight": 0.2730772683436224
+    },
+    {
+      "metric_id": "MPC",
+      "raw_before": 69.0,
+      "raw_after": 71.0,
+      "threshold": 44.0,
+      "scale": 18.0,
+      "excess_before": 1.3888888888888888,
+      "excess_after": 1.5,
+      "progress": -0.11111111111111116,
+      "bounded_progress": -0.07407407407407411,
+      "local_weight": 0.26284518505554055
+    }
+  ],
+  "regressions": {
+    "metric_ids": [],
+    "weighted_regression": 0.0,
+    "max_score_drop": 0.0
+  },
+  "dimensions": [
+    {
+      "name": "cohesion",
+      "gain": 0.0
+    },
+    {
+      "name": "coupling",
+      "gain": 0.0
+    },
+    {
+      "name": "encapsulation",
+      "gain": 0.0
+    },
+    {
+      "name": "inheritance",
+      "gain": 0.0
+    },
+    {
+      "name": "size_complexity",
+      "gain": 0.0
+    }
+  ],
+  "change_scope": {
+    "changed_files": 1,
+    "added_lines": 30,
+    "deleted_lines": 18,
+    "churn": 48,
+    "create_count": 0,
+    "cross_file": false,
+    "strategy": "extract_private_helper",
+    "changed_paths": [
+      "src/main/java/org/junit/runners/ParentRunner.java"
+    ]
+  },
+  "dimension_tradeoffs": [
+    {
+      "name": "cohesion",
+      "benefit": 0.0,
+      "loss": 0.0,
+      "net": 0.0
+    },
+    {
+      "name": "coupling",
+      "benefit": 0.0,
+      "loss": 0.0,
+      "net": 0.0
+    },
+    {
+      "name": "encapsulation",
+      "benefit": 0.0,
+      "loss": 0.0,
+      "net": 0.0
+    },
+    {
+      "name": "inheritance",
+      "benefit": 0.0,
+      "loss": 0.0,
+      "net": 0.0
+    },
+    {
+      "name": "size_complexity",
+      "benefit": 0.0,
+      "loss": 0.0,
+      "net": 0.0
+    }
+  ],
+  "project_tradeoff": {
+    "benefit": 0.0,
+    "loss": 0.0,
+    "max_metric_drop": 0.0,
+    "loss_penalty": 2.0,
+    "utility": 0.0,
+    "min_utility": 0.0001,
+    "qualified": false
+  },
+  "target_tradeoff": {
+    "status": "available",
+    "benefit": 0.0,
+    "loss": 0.13487766878161062,
+    "reversed": true,
+    "max_regression": 0.4226190476190476,
+    "loss_penalty": 2.0,
+    "utility": -0.26975533756322123,
+    "min_utility": 0.001,
+    "qualified": false
+  },
+  "guard_checks": [
+    {
+      "id": "total_score_drop",
+      "value": 0.0,
+      "limit": 0.0,
+      "scale": "score",
+      "exceeded": false
+    },
+    {
+      "id": "project_loss",
+      "value": 0.0,
+      "limit": 0.02,
+      "scale": "normalized_contribution",
+      "exceeded": false
+    },
+    {
+      "id": "single_metric_drop",
+      "value": 0.0,
+      "limit": 0.2,
+      "scale": "score_points",
+      "exceeded": false
+    },
+    {
+      "id": "single_target_regression",
+      "value": 0.4226190476190476,
+      "limit": 0.2,
+      "scale": "bounded_progress",
+      "exceeded": true
+    }
+  ]
+}

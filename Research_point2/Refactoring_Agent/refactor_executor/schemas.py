@@ -45,6 +45,11 @@ LEGACY_STRATEGIES = {
 
 # Sentinel: the model may declare no safe refactor (must be allowed, doc v2).
 NO_SAFE_REFACTOR = "no_safe_refactor"
+# Alias the model sometimes emits for the same intent (the action-level
+# "no_change" leaking into the plan-level strategy field). Both are treated as
+# an abstention signal, not an error.
+NO_CHANGE = "no_change"
+ABSTAIN_STRATEGIES = {NO_SAFE_REFACTOR, NO_CHANGE}
 
 # Candidate refactoring strategies (B vocabulary + legacy + sentinel).
 STRATEGIES = REFACTORING_STRATEGY_VOCABULARY | LEGACY_STRATEGIES | {NO_SAFE_REFACTOR}

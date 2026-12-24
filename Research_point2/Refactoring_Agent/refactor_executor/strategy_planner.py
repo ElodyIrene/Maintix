@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
 
-from .schemas import STRATEGIES, Diagnostics, TaskEvidence
+from .schemas import ABSTAIN_STRATEGIES, STRATEGIES, Diagnostics, TaskEvidence
 
 
 def validate_plan(plan: Dict[str, Any], task: TaskEvidence, diag: Diagnostics) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
@@ -14,6 +14,12 @@ def validate_plan(plan: Dict[str, Any], task: TaskEvidence, diag: Diagnostics) -
         return None, f"计划 target_entity_id 与锁定任务不一致"
 
     strategy = plan.get("strategy")
+    # Model declared "no safe refactor" (or leaked the action-level "no_change"
+    # into the strategy field): treat as a clean abstention, not a bad plan.
+    if strategy in ABSTAIN_STRATEGIES:
+        plan["abstain_reason"] = plan.get("abstain_reason") or f"模型判定无需安全重构（{strategy}）"
+        plan["strategy"] = None
+        return plan, None
     if strategy not in STRATEGIES:
         return None, f"未注册的重构策略: {strategy!r}"
 

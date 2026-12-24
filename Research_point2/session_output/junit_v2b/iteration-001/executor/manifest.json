@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0",
+  "module": "refactor_executor",
+  "status": "failed",
+  "task_id": "locator-0001",
+  "iteration_mode": "feedback",
+  "source": {
+    "adapter_source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+    "baseline_tree_fingerprint": "e98528218f1c44a67d1509f7f020b768febb15e01fcf9ee4837145f86d429bab",
+    "baseline_target_file_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151"
+  },
+  "model": {
+    "provider": "OpenRouter",
+    "model_id": "moonshotai/kimi-k3.1-pro"
+  },
+  "feedback_id": "feedback-000",
+  "feedback_type": "quality_reoptimization",
+  "budgets": {
+    "max_agent_actions": 12,
+    "max_model_requests": 5,
+    "max_read_calls": 6,
+    "max_local_revisions": 1,
+    "max_related_files": 4,
+    "max_read_bytes": 200000,
+    "max_output_bytes": 8000
+  },
+  "model_requests": 1,
+  "read_calls": 0,
+  "outputs": {
+    "candidate_manifest": "candidate_manifest.json",
+    "trace": "agent_trace.jsonl",
+    "diff": "changes.diff",
+    "candidate_dir": "workspace/candidate"
+  }
+}

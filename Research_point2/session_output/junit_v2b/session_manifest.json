@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "session_id": "session-1798030353",
+  "status": "stopped",
+  "iterations": 2,
+  "quality_iteration_count": 2,
+  "stagnation_count": 2,
+  "same_task_failure_count": 2,
+  "behavior_repair_count": 0,
+  "initial_mmi": 6.850795773047165,
+  "retained_mmi": 6.850795773047165,
+  "cumulative_mmi_gain": 0.0,
+  "history": [
+    {
+      "iteration_index": 0,
+      "candidate_decision": "rejected",
+      "session_decision": "continue_quality_reoptimization",
+      "reason": "candidate_rejected",
+      "feedback_dir": "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2b\\iteration-000\\feedback"
+    },
+    {
+      "iteration_index": 1,
+      "candidate_decision": "stalled",
+      "session_decision": "stop_stagnation",
+      "reason": "executor_failed",
+      "feedback_dir": "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2b\\iteration-001\\feedback"
+    }
+  ]
+}

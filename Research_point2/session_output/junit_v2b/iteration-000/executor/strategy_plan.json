@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "task_id": "locator-0001",
+  "target_entity_id": "class:org.junit.runners.ParentRunner",
+  "strategy": "extract_private_helper",
+  "quality_evidence_ids": [
+    "MPC",
+    "DAC",
+    "LCOM",
+    "CBO"
+  ],
+  "rationale": "ParentRunner 在 MPC、DAC、LCOM、CBO 上均异常，主维度为 coupling。order(Orderer) 方法同时承担子节点分组去重、递归排序、按 Description 重排三类协作逻辑，是类内较集中的跨对象交互点。按范围约束只能在目标文件内做不新增文件、不移动成员的改写，因此将 order 中的分组与重排步骤提取为私有辅助方法，保持 public API、加锁边界、filteredChildren 写入位置及异常语义不变。该改动主要是降低单个方法的协调复杂度并改善可读性，不承诺类级 MPC/DAC/CBO 或 MMI+ 必然下降。",
+  "steps": [
+    {
+      "step_id": "step-1",
+      "action": "inspect",
+      "target": "src/main/java/org/junit/runners/ParentRunner.java",
+      "detail": "复核 order(Orderer)、sort(Sorter)、filter(Filter)、getFilteredChildren() 与 shouldNotReorder() 的调用关系，确认提取范围不涉及 protected/public 扩展点。",
+      "behavior_preservation": "仅阅读与核对，不改变行为。"
+    },
+    {
+      "step_id": "step-2",
+      "action": "extract_private_helper",
+      "target": "ParentRunner.order(Orderer)",
+      "detail": "在 order 内保留 shouldNotReorder 早退、childrenLock.lock()/unlock()、getFilteredChildren() 初始读取和最终 filteredChildren 赋值；将按 Description 建立 LinkedHashMap<Description, List<T>> 并对每个 child 调用 orderer.apply(child) 的循环提取为私有方法 groupChildrenByDescription(List<T>, Orderer)。",
+      "behavior_preservation": "保持 LinkedHashMap 的插入顺序、重复 Description 的分组语义、每个 child 恰好一次 orderer.apply(child)、describeChild(child) 的调用顺序，以及 InvalidOrderingException 的传播方式。"
+    },
+    {
+      "step_id": "step-3",
+      "action": "extract_private_helper",
+      "target": "ParentRunner.order(Orderer)",
+      "detail": "将 orderer.order(childMap.keySet()) 之后按 inOrder 重建 children 列表的逻辑提取为私有方法 flattenOrderedChildren(Map<Description, List<T>>, List<Description>, int)，返回新的 ArrayList<T>；order 中仍以 Collections.unmodifiableList 包装后一次性写入 filteredChildren。",
+      "behavior_preservation": "保持原有重排结果、重复 Description 子项回添顺序、列表容量语义及空列表行为，不引入并发写入或额外排序。"
+    },
+    {
+      "step_id": "step-4",
+      "action": "self_review",
+      "target": "src/main/java/org/junit/runners/ParentRunner.java",
+      "detail": "静态检查仅修改目标文件；未新增类或接口；public/protected 签名、泛型、锁释放、scheduler/filter/sort 路径未变；不宣称编译或测试通过，建议后续由验证环节运行 ParentRunner 相关过滤、排序、Ordering 与并行调度测试。",
+      "behavior_preservation": "若无法确认辅助方法提取前后调用次序完全一致，则放弃编辑而不是做不完整改写。"
+    }
+  ],
+  "required_read_paths": [
+    "src/main/java/org/junit/runners/ParentRunner.java",
+    "src/main/java/org/junit/runner/manipulation/Orderer.java",
+    "src/main/java/org/junit/runner/manipulation/Sorter.java",
+    "src/main/java/org/junit/runners/Suite.java",
+    "src/main/java/org/junit/runners/BlockJUnit4ClassRunner.java"
+  ],
+  "requested_write_paths": [
+    "src/main/java/org/junit/runners/ParentRunner.java"
+  ],
+  "requires_scope_approval": false,
+  "expected_quality_effect": {
+    "direction": "uncertain",
+    "metrics": [
+      "MPC",
+      "LCOM",
+      "CBO",
+      "DAC"
+    ],
+    "detail": "预期降低 order 方法本身的协调复杂度并提高内聚表达；由于仅拆分同类私有方法，类级对外依赖数量可能基本不变，不能据此推断 MPC、DAC、CBO、LCOM 或 MMI+ 实际提升。"
+  },
+  "behavioral_risks": [
+    "若分组辅助方法改变 describeChild 或 orderer.apply 的调用次序，可能影响自定义 Runner/Ordering 的可观察行为。",
+    "若锁边界或 filteredChildren 写入时机被改变，可能引入并发过滤、排序与运行之间的竞态。",
+    "重复 Description 的去重与回添逻辑较敏感，提取时必须保留 LinkedHashMap 和原列表遍历顺序。",
+    "当前未执行编译或测试，需后续验证 ParentRunner 的 filter/sort/order、空子列表及并行调度场景。"
+  ],
+  "abstain_reason": null
+}

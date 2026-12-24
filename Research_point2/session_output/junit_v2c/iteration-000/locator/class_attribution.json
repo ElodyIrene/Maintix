@@ -1,0 +1,1442 @@
+{
+  "schema_version": "1.0",
+  "class_denominator": 167,
+  "metrics": [
+    {
+      "metric_id": "CBO",
+      "scope": "class",
+      "threshold": 9.0,
+      "threshold_comparator": ">",
+      "scale": 7.0,
+      "scale_source": "current_baseline_p90_p10",
+      "abnormal_class_count": 8,
+      "class_denominator": 167,
+      "adapter_class_denominator": 167,
+      "attribution_status": "attributed",
+      "metric_loss": 0.007856745703948089,
+      "attributed_loss": 0.007856745703948089,
+      "unattributed_loss": 0.0
+    },
+    {
+      "metric_id": "NOF",
+      "scope": "class",
+      "threshold": 9.0,
+      "threshold_comparator": ">",
+      "scale": 4.0,
+      "scale_source": "current_baseline_p90_p10",
+      "abnormal_class_count": 0,
+      "class_denominator": 167,
+      "adapter_class_denominator": 167,
+      "attribution_status": "attributed",
+      "metric_loss": 0.0,
+      "attributed_loss": 0.0,
+      "unattributed_loss": 0.0
+    },
+    {
+      "metric_id": "NOP",
+      "scope": "class",
+      "threshold": 0.0,
+      "threshold_comparator": "<",
+      "scale": 2.0,
+      "scale_source": "current_baseline_p90_p10",
+      "abnormal_class_count": 0,
+      "class_denominator": 167,
+      "adapter_class_denominator": 167,
+      "attribution_status": "attributed",
+      "metric_loss": 0.09020666100691134,
+      "attributed_loss": 0.0,
+      "unattributed_loss": 0.09020666100691134
+    },
+    {
+      "metric_id": "LCOM",
+      "scope": "class",
+      "threshold": 496.0,
+      "threshold_comparator": ">",
+      "scale": 105.0,
+      "scale_source": "current_baseline_p90_p10",
+      "abnormal_class_count": 4,
+      "class_denominator": 167,
+      "adapter_class_denominator": 167,
+      "attribution_status": "attributed",
+      "metric_loss": 0.010832680466118315,
+      "attributed_loss": 0.010832680466118315,
+      "unattributed_loss": 0.0
+    },
+    {
+      "metric_id": "DAC",
+      "scope": "class",
+      "threshold": 8.0,
+      "threshold_comparator": ">",
+      "scale": 3.0,
+      "scale_source": "current_baseline_p90_p10",
+      "abnormal_class_count": 2,
+      "class_denominator": 167,
+      "adapter_class_denominator": 167,
+      "attribution_status": "attributed",
+      "metric_loss": 0.010552709628310104,
+      "attributed_loss": 0.010552709628310104,
+      "unattributed_loss": 0.0
+    },
+    {
+      "metric_id": "MPC",
+      "scope": "class",
+      "threshold": 44.0,
+      "threshold_comparator": ">",
+      "scale": 18.0,
+      "scale_source": "current_baseline_p90_p10",
+      "abnormal_class_count": 2,
+      "class_denominator": 167,
+      "adapter_class_denominator": 167,
+      "attribution_status": "attributed",
+      "metric_loss": 0.010426784766945639,
+      "attributed_loss": 0.010426784766945639,
+      "unattributed_loss": 0.0
+    }
+  ],
+  "classes": [
+    {
+      "entity_id": "class:org.junit.runners.ParentRunner",
+      "qualified_name": "org.junit.runners.ParentRunner",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 18.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.2857142857142858,
+          "severity": 1.8266785731844681,
+          "attributed_loss": 0.0011835748813616772
+        },
+        {
+          "metric_id": "LCOM",
+          "raw_value": 593.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.9238095238095239,
+          "severity": 1.6543073472436816,
+          "attributed_loss": 0.0017253440418001616
+        },
+        {
+          "metric_id": "DAC",
+          "raw_value": 10.0,
+          "threshold": 8.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.6666666666666666,
+          "severity": 1.5108256237659907,
+          "attributed_loss": 0.004417115488173416
+        },
+        {
+          "metric_id": "MPC",
+          "raw_value": 69.0,
+          "threshold": 44.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.3888888888888888,
+          "severity": 1.8708283577973979,
+          "attributed_loss": 0.005246385807788988
+        }
+      ],
+      "q_raw": 0.012572420219124242,
+      "attributable_metric_count": 4
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+      "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner",
+      "violations": [
+        {
+          "metric_id": "DAC",
+          "raw_value": 14.0,
+          "threshold": 8.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 2.0,
+          "severity": 2.09861228866811,
+          "attributed_loss": 0.006135594140136688
+        }
+      ],
+      "q_raw": 0.006135594140136688,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner",
+      "qualified_name": "org.junit.runners.BlockJUnit4ClassRunner",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "severity": 1.3566749439387324,
+          "attributed_loss": 0.0008790415617671399
+        },
+        {
+          "metric_id": "MPC",
+          "raw_value": 68.0,
+          "threshold": 44.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.3333333333333333,
+          "severity": 1.8472978603872034,
+          "attributed_loss": 0.005180398959156651
+        }
+      ],
+      "q_raw": 0.006059440520923791,
+      "attributable_metric_count": 2
+    },
+    {
+      "entity_id": "class:org.junit.Assert",
+      "qualified_name": "org.junit.Assert",
+      "violations": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 2485.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 10.0,
+          "severity": 3.3978952727983707,
+          "attributed_loss": 0.003543802409722384
+        }
+      ],
+      "q_raw": 0.003543802409722384,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:junit.framework.TestCase",
+      "qualified_name": "junit.framework.TestCase",
+      "violations": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 1275.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 7.419047619047619,
+          "severity": 3.13049671248012,
+          "attributed_loss": 0.0032649216360863854
+        }
+      ],
+      "q_raw": 0.0032649216360863854,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:junit.framework.Assert",
+      "qualified_name": "junit.framework.Assert",
+      "violations": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 741.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 2.3333333333333335,
+          "severity": 2.203972804325936,
+          "attributed_loss": 0.0022986123785093833
+        }
+      ],
+      "q_raw": 0.0022986123785093833,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runner.Description",
+      "qualified_name": "org.junit.runner.Description",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 15.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.8571428571428571,
+          "severity": 1.6190392084062233,
+          "attributed_loss": 0.001049037398883304
+        }
+      ],
+      "q_raw": 0.001049037398883304,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.TestClass",
+      "qualified_name": "org.junit.runners.model.TestClass",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 15.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.8571428571428571,
+          "severity": 1.6190392084062233,
+          "attributed_loss": 0.001049037398883304
+        }
+      ],
+      "q_raw": 0.001049037398883304,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.FrameworkMethod",
+      "qualified_name": "org.junit.runners.model.FrameworkMethod",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 14.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.7142857142857143,
+          "severity": 1.538996500732687,
+          "attributed_loss": 0.0009971746685544438
+        }
+      ],
+      "q_raw": 0.0009971746685544438,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runner.Request",
+      "qualified_name": "org.junit.runner.Request",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 13.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.5714285714285714,
+          "severity": 1.4519851237430572,
+          "attributed_loss": 0.0009407966709639409
+        }
+      ],
+      "q_raw": 0.0009407966709639409,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runner.Runner",
+      "qualified_name": "org.junit.runner.Runner",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "severity": 1.3566749439387324,
+          "attributed_loss": 0.0008790415617671399
+        }
+      ],
+      "q_raw": 0.0008790415617671399,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.RunnerBuilder",
+      "qualified_name": "org.junit.runners.model.RunnerBuilder",
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "severity": 1.3566749439387324,
+          "attributed_loss": 0.0008790415617671399
+        }
+      ],
+      "q_raw": 0.0008790415617671399,
+      "attributable_metric_count": 1
+    },
+    {
+      "entity_id": "class:junit.extensions.ActiveTestSuite",
+      "qualified_name": "junit.extensions.ActiveTestSuite",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.extensions.RepeatedTest",
+      "qualified_name": "junit.extensions.RepeatedTest",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.extensions.TestDecorator",
+      "qualified_name": "junit.extensions.TestDecorator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.extensions.TestSetup",
+      "qualified_name": "junit.extensions.TestSetup",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.AssertionFailedError",
+      "qualified_name": "junit.framework.AssertionFailedError",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.ComparisonCompactor",
+      "qualified_name": "junit.framework.ComparisonCompactor",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.ComparisonFailure",
+      "qualified_name": "junit.framework.ComparisonFailure",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.JUnit4TestAdapter",
+      "qualified_name": "junit.framework.JUnit4TestAdapter",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.JUnit4TestAdapterCache",
+      "qualified_name": "junit.framework.JUnit4TestAdapterCache",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.JUnit4TestCaseFacade",
+      "qualified_name": "junit.framework.JUnit4TestCaseFacade",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.TestFailure",
+      "qualified_name": "junit.framework.TestFailure",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.TestResult",
+      "qualified_name": "junit.framework.TestResult",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.framework.TestSuite",
+      "qualified_name": "junit.framework.TestSuite",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.runner.BaseTestRunner",
+      "qualified_name": "junit.runner.BaseTestRunner",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.runner.Version",
+      "qualified_name": "junit.runner.Version",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.textui.ResultPrinter",
+      "qualified_name": "junit.textui.ResultPrinter",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:junit.textui.TestRunner",
+      "qualified_name": "junit.textui.TestRunner",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.Assume",
+      "qualified_name": "org.junit.Assume",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.AssumptionViolatedException",
+      "qualified_name": "org.junit.AssumptionViolatedException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.ComparisonFailure",
+      "qualified_name": "org.junit.ComparisonFailure",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.TestCouldNotBeSkippedException",
+      "qualified_name": "org.junit.TestCouldNotBeSkippedException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.ParallelComputer",
+      "qualified_name": "org.junit.experimental.ParallelComputer",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.categories.Categories",
+      "qualified_name": "org.junit.experimental.categories.Categories",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.categories.CategoryFilterFactory",
+      "qualified_name": "org.junit.experimental.categories.CategoryFilterFactory",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.categories.CategoryValidator",
+      "qualified_name": "org.junit.experimental.categories.CategoryValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.categories.ExcludeCategories",
+      "qualified_name": "org.junit.experimental.categories.ExcludeCategories",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.categories.IncludeCategories",
+      "qualified_name": "org.junit.experimental.categories.IncludeCategories",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.max.CouldNotReadCoreException",
+      "qualified_name": "org.junit.experimental.max.CouldNotReadCoreException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.max.MaxCore",
+      "qualified_name": "org.junit.experimental.max.MaxCore",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.max.MaxHistory",
+      "qualified_name": "org.junit.experimental.max.MaxHistory",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.results.FailureList",
+      "qualified_name": "org.junit.experimental.results.FailureList",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.results.PrintableResult",
+      "qualified_name": "org.junit.experimental.results.PrintableResult",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.results.ResultMatchers",
+      "qualified_name": "org.junit.experimental.results.ResultMatchers",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.runners.Enclosed",
+      "qualified_name": "org.junit.experimental.runners.Enclosed",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.ParameterSignature",
+      "qualified_name": "org.junit.experimental.theories.ParameterSignature",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.ParameterSupplier",
+      "qualified_name": "org.junit.experimental.theories.ParameterSupplier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.PotentialAssignment",
+      "qualified_name": "org.junit.experimental.theories.PotentialAssignment",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.Theories",
+      "qualified_name": "org.junit.experimental.theories.Theories",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+      "qualified_name": "org.junit.experimental.theories.internal.AllMembersSupplier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.internal.Assignments",
+      "qualified_name": "org.junit.experimental.theories.internal.Assignments",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.internal.BooleanSupplier",
+      "qualified_name": "org.junit.experimental.theories.internal.BooleanSupplier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.internal.EnumSupplier",
+      "qualified_name": "org.junit.experimental.theories.internal.EnumSupplier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.internal.ParameterizedAssertionError",
+      "qualified_name": "org.junit.experimental.theories.internal.ParameterizedAssertionError",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.internal.SpecificDataPointsSupplier",
+      "qualified_name": "org.junit.experimental.theories.internal.SpecificDataPointsSupplier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.experimental.theories.suppliers.TestedOnSupplier",
+      "qualified_name": "org.junit.experimental.theories.suppliers.TestedOnSupplier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.ArrayComparisonFailure",
+      "qualified_name": "org.junit.internal.ArrayComparisonFailure",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.AssumptionViolatedException",
+      "qualified_name": "org.junit.internal.AssumptionViolatedException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.Checks",
+      "qualified_name": "org.junit.internal.Checks",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.Classes",
+      "qualified_name": "org.junit.internal.Classes",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.ComparisonCriteria",
+      "qualified_name": "org.junit.internal.ComparisonCriteria",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.ExactComparisonCriteria",
+      "qualified_name": "org.junit.internal.ExactComparisonCriteria",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.InexactComparisonCriteria",
+      "qualified_name": "org.junit.internal.InexactComparisonCriteria",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.MethodSorter",
+      "qualified_name": "org.junit.internal.MethodSorter",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.RealSystem",
+      "qualified_name": "org.junit.internal.RealSystem",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.SerializableMatcherDescription",
+      "qualified_name": "org.junit.internal.SerializableMatcherDescription",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.SerializableValueDescription",
+      "qualified_name": "org.junit.internal.SerializableValueDescription",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.TextListener",
+      "qualified_name": "org.junit.internal.TextListener",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.Throwables",
+      "qualified_name": "org.junit.internal.Throwables",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.AllDefaultPossibilitiesBuilder",
+      "qualified_name": "org.junit.internal.builders.AllDefaultPossibilitiesBuilder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.AnnotatedBuilder",
+      "qualified_name": "org.junit.internal.builders.AnnotatedBuilder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.IgnoredBuilder",
+      "qualified_name": "org.junit.internal.builders.IgnoredBuilder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.IgnoredClassRunner",
+      "qualified_name": "org.junit.internal.builders.IgnoredClassRunner",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.JUnit3Builder",
+      "qualified_name": "org.junit.internal.builders.JUnit3Builder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.JUnit4Builder",
+      "qualified_name": "org.junit.internal.builders.JUnit4Builder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.NullBuilder",
+      "qualified_name": "org.junit.internal.builders.NullBuilder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.builders.SuiteMethodBuilder",
+      "qualified_name": "org.junit.internal.builders.SuiteMethodBuilder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.management.FakeRuntimeMXBean",
+      "qualified_name": "org.junit.internal.management.FakeRuntimeMXBean",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.management.FakeThreadMXBean",
+      "qualified_name": "org.junit.internal.management.FakeThreadMXBean",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.management.ManagementFactory",
+      "qualified_name": "org.junit.internal.management.ManagementFactory",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.management.ReflectiveRuntimeMXBean",
+      "qualified_name": "org.junit.internal.management.ReflectiveRuntimeMXBean",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.management.ReflectiveThreadMXBean",
+      "qualified_name": "org.junit.internal.management.ReflectiveThreadMXBean",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.matchers.StacktracePrintingMatcher",
+      "qualified_name": "org.junit.internal.matchers.StacktracePrintingMatcher",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.matchers.ThrowableCauseMatcher",
+      "qualified_name": "org.junit.internal.matchers.ThrowableCauseMatcher",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.matchers.ThrowableMessageMatcher",
+      "qualified_name": "org.junit.internal.matchers.ThrowableMessageMatcher",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.matchers.TypeSafeMatcher",
+      "qualified_name": "org.junit.internal.matchers.TypeSafeMatcher",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.requests.ClassRequest",
+      "qualified_name": "org.junit.internal.requests.ClassRequest",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.requests.FilterRequest",
+      "qualified_name": "org.junit.internal.requests.FilterRequest",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.requests.MemoizingRequest",
+      "qualified_name": "org.junit.internal.requests.MemoizingRequest",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.requests.OrderingRequest",
+      "qualified_name": "org.junit.internal.requests.OrderingRequest",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.requests.SortingRequest",
+      "qualified_name": "org.junit.internal.requests.SortingRequest",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.ClassRoadie",
+      "qualified_name": "org.junit.internal.runners.ClassRoadie",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.ErrorReportingRunner",
+      "qualified_name": "org.junit.internal.runners.ErrorReportingRunner",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.FailedBefore",
+      "qualified_name": "org.junit.internal.runners.FailedBefore",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.InitializationError",
+      "qualified_name": "org.junit.internal.runners.InitializationError",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.JUnit4ClassRunner",
+      "qualified_name": "org.junit.internal.runners.JUnit4ClassRunner",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.MethodRoadie",
+      "qualified_name": "org.junit.internal.runners.MethodRoadie",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.MethodValidator",
+      "qualified_name": "org.junit.internal.runners.MethodValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.SuiteMethod",
+      "qualified_name": "org.junit.internal.runners.SuiteMethod",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.TestClass",
+      "qualified_name": "org.junit.internal.runners.TestClass",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.TestMethod",
+      "qualified_name": "org.junit.internal.runners.TestMethod",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.model.EachTestNotifier",
+      "qualified_name": "org.junit.internal.runners.model.EachTestNotifier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.model.MultipleFailureException",
+      "qualified_name": "org.junit.internal.runners.model.MultipleFailureException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.model.ReflectiveCallable",
+      "qualified_name": "org.junit.internal.runners.model.ReflectiveCallable",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.rules.RuleMemberValidator",
+      "qualified_name": "org.junit.internal.runners.rules.RuleMemberValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.rules.ValidationError",
+      "qualified_name": "org.junit.internal.runners.rules.ValidationError",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.statements.ExpectException",
+      "qualified_name": "org.junit.internal.runners.statements.ExpectException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.statements.Fail",
+      "qualified_name": "org.junit.internal.runners.statements.Fail",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.statements.FailOnTimeout",
+      "qualified_name": "org.junit.internal.runners.statements.FailOnTimeout",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.statements.InvokeMethod",
+      "qualified_name": "org.junit.internal.runners.statements.InvokeMethod",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.statements.RunAfters",
+      "qualified_name": "org.junit.internal.runners.statements.RunAfters",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.statements.RunBefores",
+      "qualified_name": "org.junit.internal.runners.statements.RunBefores",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.matchers.JUnitMatchers",
+      "qualified_name": "org.junit.matchers.JUnitMatchers",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.DisableOnDebug",
+      "qualified_name": "org.junit.rules.DisableOnDebug",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.ErrorCollector",
+      "qualified_name": "org.junit.rules.ErrorCollector",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.ExpectedException",
+      "qualified_name": "org.junit.rules.ExpectedException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.ExpectedExceptionMatcherBuilder",
+      "qualified_name": "org.junit.rules.ExpectedExceptionMatcherBuilder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.ExternalResource",
+      "qualified_name": "org.junit.rules.ExternalResource",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.RuleChain",
+      "qualified_name": "org.junit.rules.RuleChain",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.RunRules",
+      "qualified_name": "org.junit.rules.RunRules",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.Stopwatch",
+      "qualified_name": "org.junit.rules.Stopwatch",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.TemporaryFolder",
+      "qualified_name": "org.junit.rules.TemporaryFolder",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.TestName",
+      "qualified_name": "org.junit.rules.TestName",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.TestWatcher",
+      "qualified_name": "org.junit.rules.TestWatcher",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.TestWatchman",
+      "qualified_name": "org.junit.rules.TestWatchman",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.Timeout",
+      "qualified_name": "org.junit.rules.Timeout",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.rules.Verifier",
+      "qualified_name": "org.junit.rules.Verifier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.Computer",
+      "qualified_name": "org.junit.runner.Computer",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.FilterFactories",
+      "qualified_name": "org.junit.runner.FilterFactories",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.FilterFactoryParams",
+      "qualified_name": "org.junit.runner.FilterFactoryParams",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.JUnitCommandLineParseResult",
+      "qualified_name": "org.junit.runner.JUnitCommandLineParseResult",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.JUnitCore",
+      "qualified_name": "org.junit.runner.JUnitCore",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.OrderWithValidator",
+      "qualified_name": "org.junit.runner.OrderWithValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.Result",
+      "qualified_name": "org.junit.runner.Result",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.Alphanumeric",
+      "qualified_name": "org.junit.runner.manipulation.Alphanumeric",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.Filter",
+      "qualified_name": "org.junit.runner.manipulation.Filter",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.InvalidOrderingException",
+      "qualified_name": "org.junit.runner.manipulation.InvalidOrderingException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.NoTestsRemainException",
+      "qualified_name": "org.junit.runner.manipulation.NoTestsRemainException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.Orderer",
+      "qualified_name": "org.junit.runner.manipulation.Orderer",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.Ordering",
+      "qualified_name": "org.junit.runner.manipulation.Ordering",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.manipulation.Sorter",
+      "qualified_name": "org.junit.runner.manipulation.Sorter",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.notification.Failure",
+      "qualified_name": "org.junit.runner.notification.Failure",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.notification.RunListener",
+      "qualified_name": "org.junit.runner.notification.RunListener",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.notification.RunNotifier",
+      "qualified_name": "org.junit.runner.notification.RunNotifier",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.notification.StoppedByUserException",
+      "qualified_name": "org.junit.runner.notification.StoppedByUserException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runner.notification.SynchronizedRunListener",
+      "qualified_name": "org.junit.runner.notification.SynchronizedRunListener",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.AllTests",
+      "qualified_name": "org.junit.runners.AllTests",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.JUnit4",
+      "qualified_name": "org.junit.runners.JUnit4",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.Parameterized",
+      "qualified_name": "org.junit.runners.Parameterized",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.RuleContainer",
+      "qualified_name": "org.junit.runners.RuleContainer",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.Suite",
+      "qualified_name": "org.junit.runners.Suite",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.FrameworkField",
+      "qualified_name": "org.junit.runners.model.FrameworkField",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.FrameworkMember",
+      "qualified_name": "org.junit.runners.model.FrameworkMember",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.InitializationError",
+      "qualified_name": "org.junit.runners.model.InitializationError",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.InvalidTestClassError",
+      "qualified_name": "org.junit.runners.model.InvalidTestClassError",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.MultipleFailureException",
+      "qualified_name": "org.junit.runners.model.MultipleFailureException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.NoGenericTypeParametersValidator",
+      "qualified_name": "org.junit.runners.model.NoGenericTypeParametersValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.Statement",
+      "qualified_name": "org.junit.runners.model.Statement",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.TestTimedOutException",
+      "qualified_name": "org.junit.runners.model.TestTimedOutException",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters",
+      "qualified_name": "org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParametersFactory",
+      "qualified_name": "org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParametersFactory",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.runners.parameterized.TestWithParameters",
+      "qualified_name": "org.junit.runners.parameterized.TestWithParameters",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.validator.AnnotationValidator",
+      "qualified_name": "org.junit.validator.AnnotationValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.validator.AnnotationValidatorFactory",
+      "qualified_name": "org.junit.validator.AnnotationValidatorFactory",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.validator.AnnotationsValidator",
+      "qualified_name": "org.junit.validator.AnnotationsValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    },
+    {
+      "entity_id": "class:org.junit.validator.PublicClassValidator",
+      "qualified_name": "org.junit.validator.PublicClassValidator",
+      "violations": [],
+      "q_raw": 0.0,
+      "attributable_metric_count": 0
+    }
+  ],
+  "unattributed_metrics": [
+    "NOP"
+  ]
+}

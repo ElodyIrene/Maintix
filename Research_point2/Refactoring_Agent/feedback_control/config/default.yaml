@@ -8,12 +8,21 @@ behavior:
   test_timeout_seconds: 1200
   max_behavior_repairs_per_candidate: 2
 
+jdk:
+  scan_dirs: []   # 空 = 用平台默认 JDK 目录；否则列出自定义 JDK 根目录（如 C:/Program Files/Java）
+
 quality:
+  policy_version: weighted_tradeoff_v2
   epsilon_score: 1.0e-6
   epsilon_target_progress: 1.0e-6
+  epsilon_utility: 1.0e-9
+  loss_penalty: 2.0
+  min_project_utility: 0.0001
+  min_target_utility: 0.001
   max_total_score_drop: 0.00
-  max_weighted_regression: 0.02
-  max_single_metric_drop: 0.20
+  max_weighted_regression: 0.02      # 归一化项目总损失 L_P 上限（覆盖全部核心指标）
+  max_single_metric_drop: 0.20       # 全部核心指标单项评分下降上限（0~10 评分点）
+  max_single_target_regression: 0.20 # 局部有界进度单项退化上限
 
 change_scope:
   max_changed_files: 5

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "status": "rejected",
+  "warnings": [
+    {
+      "code": "TARGET_SOURCE_CHANGED",
+      "message": "candidate 目标文件 hash 与 locator 任务不一致",
+      "task_id": "locator-0001"
+    },
+    {
+      "code": "NO_TESTS",
+      "message": "项目无测试用例，仅编译（compile_only）"
+    }
+  ],
+  "errors": []
+}

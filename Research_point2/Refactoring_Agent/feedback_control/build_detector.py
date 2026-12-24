@@ -1,4 +1,4 @@
-"""Detect Maven/Gradle build system (wrapper first, then config files)."""
+"""Detect Maven/Gradle build system (system tool first, project wrapper as fallback)."""
 
 from __future__ import annotations
 
@@ -22,25 +22,33 @@ def detect_build_system(root: Path) -> Optional[str]:
 def default_compile_test_argv(build_system: str, root: Optional[Path] = None) -> dict:
     root = root or Path(".")
     if build_system == "maven":
-        if (root / "mvnw.cmd").exists():
-            wrapper = ["cmd", "/c", "mvnw.cmd"]
+        # Prefer the system Maven: it is a modern version that respects the
+        # injected JAVA_HOME (needed for JDK auto-selection). The project's
+        # mvnw wrapper is only a fallback — its pinned Maven (e.g. 3.1.1) may
+        # be too old to build under a switched JDK or fail to download.
+        mvn = shutil.which("mvn")
+        if mvn:
+            wrapper = [mvn]
+        elif (root / "mvnw.cmd").exists():
+            wrapper = ["cmd", "/c", str((root / "mvnw.cmd").resolve())]
         elif (root / "mvnw").exists():
-            wrapper = ["./mvnw"]
+            wrapper = [str((root / "mvnw").resolve())]
         else:
-            mvn = shutil.which("mvn")
-            wrapper = [mvn] if mvn else ["mvn"]
+            wrapper = ["mvn"]
         return {
             "compile": wrapper + ["-q", "-DskipTests", "compile"],
             "test": wrapper + ["-q", "test"],
         }
     if build_system == "gradle":
-        if (root / "gradlew.bat").exists():
-            wrapper = ["cmd", "/c", "gradlew.bat"]
+        gradle = shutil.which("gradle")
+        if gradle:
+            wrapper = [gradle]
+        elif (root / "gradlew.bat").exists():
+            wrapper = ["cmd", "/c", str((root / "gradlew.bat").resolve())]
         elif (root / "gradlew").exists():
-            wrapper = ["./gradlew"]
+            wrapper = [str((root / "gradlew").resolve())]
         else:
-            gradle = shutil.which("gradle")
-            wrapper = [gradle] if gradle else ["gradle"]
+            wrapper = ["gradle"]
         return {
             "compile": wrapper + ["classes", "--no-daemon"],
             "test": wrapper + ["test", "--no-daemon"],

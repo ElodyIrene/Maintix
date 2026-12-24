@@ -21,7 +21,8 @@ class FakeEvaluate:
         self.calls = []
 
     def __call__(self, exec_dir, adapter, locator, param_dir, eval_dir,
-                 accepted_baseline=None, iteration_index=0, config=None):
+                 accepted_baseline=None, iteration_index=0, config=None,
+                 retained_source_root=None):
         self.calls.append(iteration_index)
         r = self._results[iteration_index]
         fb_path = eval_dir / "iteration_feedback.json" if r.get("has_feedback") else None

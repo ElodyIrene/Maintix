@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0",
+  "status": "no_safe_candidate",
+  "changed_files": [
+    {
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "operation": "modify",
+      "old_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+      "new_sha256": "c83556198c68ec67731e2ebc609236a56a1a49ed796af10ec2269ad4e4f1f7e2"
+    },
+    {
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "operation": "modify",
+      "old_sha256": "c83556198c68ec67731e2ebc609236a56a1a49ed796af10ec2269ad4e4f1f7e2",
+      "new_sha256": "c83556198c68ec67731e2ebc609236a56a1a49ed796af10ec2269ad4e4f1f7e2"
+    },
+    {
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "operation": "modify",
+      "old_sha256": "c83556198c68ec67731e2ebc609236a56a1a49ed796af10ec2269ad4e4f1f7e2",
+      "new_sha256": "c83556198c68ec67731e2ebc609236a56a1a49ed796af10ec2269ad4e4f1f7e2"
+    }
+  ]
+}

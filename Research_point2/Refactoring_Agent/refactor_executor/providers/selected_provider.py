@@ -43,6 +43,7 @@ class SelectedProvider:
             "top_p": g.get("top_p"),
             "max_tokens": g.get("max_output_tokens"),
         }
+        self._reasoning = p.get("reasoning")  # 如 {"enabled": false} 关闭推理模型的 reasoning
         self._timeout = float(g.get("timeout_seconds") or 90)
         self._max_retries = int(r.get("max_retries") or 2)
 
@@ -90,6 +91,8 @@ class SelectedProvider:
             body["top_p"] = top_p
         if max_tokens is not None:
             body["max_tokens"] = int(max_tokens)
+        if self._reasoning is not None:
+            body["reasoning"] = self._reasoning
 
         timeout = float(gen.get("timeout_seconds") or timeout_seconds or self._timeout)
         payload = json.dumps(body, ensure_ascii=False).encode("utf-8")

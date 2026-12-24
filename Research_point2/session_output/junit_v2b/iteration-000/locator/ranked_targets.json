@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0",
+  "targets": [
+    {
+      "entity_id": "class:org.junit.runners.ParentRunner",
+      "qualified_name": "org.junit.runners.ParentRunner",
+      "rank": 1,
+      "priority_score": 0.5922218243749691,
+      "Q_raw": 0.012572420219124242,
+      "N_raw": 0.00043624919778312965,
+      "H_raw": 2.4849066497880004,
+      "R_raw": 5.219809616993552,
+      "component_values": {
+        "Q_raw": 0.012572420219124242,
+        "N_raw": 0.00043624919778312965,
+        "H_raw": 2.4849066497880004,
+        "R_raw": 5.219809616993552
+      },
+      "normalized_components": {
+        "Q": 1.0,
+        "N": 0.23973749757496127,
+        "H": 0.7620049006509914,
+        "R": 0.7969942489751926
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 18.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.2857142857142858,
+          "severity": 1.8266785731844681,
+          "attributed_loss": 0.0011835748813616772
+        },
+        {
+          "metric_id": "LCOM",
+          "raw_value": 593.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.9238095238095239,
+          "severity": 1.6543073472436816,
+          "attributed_loss": 0.0017253440418001616
+        },
+        {
+          "metric_id": "DAC",
+          "raw_value": 10.0,
+          "threshold": 8.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.6666666666666666,
+          "severity": 1.5108256237659907,
+          "attributed_loss": 0.004417115488173416
+        },
+        {
+          "metric_id": "MPC",
+          "raw_value": 69.0,
+          "threshold": 44.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.3888888888888888,
+          "severity": 1.8708283577973979,
+          "attributed_loss": 0.005246385807788988
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner",
+      "qualified_name": "org.junit.runners.BlockJUnit4ClassRunner",
+      "rank": 2,
+      "priority_score": 0.38462565179557384,
+      "Q_raw": 0.006059440520923791,
+      "N_raw": 0.0010445113123630195,
+      "H_raw": 1.791759469228055,
+      "R_raw": 5.062113794679228,
+      "component_values": {
+        "Q_raw": 0.006059440520923791,
+        "N_raw": 0.0010445113123630195,
+        "H_raw": 1.791759469228055,
+        "R_raw": 5.062113794679228
+      },
+      "normalized_components": {
+        "Q": 0.4430198585844399,
+        "N": 0.6414591252387796,
+        "H": 0.4672211657076773,
+        "R": 0.7362400092672393
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "severity": 1.3566749439387324,
+          "attributed_loss": 0.0008790415617671399
+        },
+        {
+          "metric_id": "MPC",
+          "raw_value": 68.0,
+          "threshold": 44.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.3333333333333333,
+          "severity": 1.8472978603872034,
+          "attributed_loss": 0.005180398959156651
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+      "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner",
+      "rank": 3,
+      "priority_score": 0.3390420933189827,
+      "Q_raw": 0.006135594140136688,
+      "N_raw": 0.0006491250745921037,
+      "H_raw": 0.6931471805599453,
+      "R_raw": 4.313330845202128,
+      "component_values": {
+        "Q_raw": 0.006135594140136688,
+        "N_raw": 0.0006491250745921037,
+        "H_raw": 0.6931471805599453,
+        "R_raw": 4.313330845202128
+      },
+      "normalized_components": {
+        "Q": 0.4495324005489459,
+        "N": 0.38032959047742276,
+        "H": 0.0,
+        "R": 0.4477622415361158
+      },
+      "violations": [
+        {
+          "metric_id": "DAC",
+          "raw_value": 14.0,
+          "threshold": 8.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 2.0,
+          "severity": 2.09861228866811,
+          "attributed_loss": 0.006135594140136688
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runner.Runner",
+      "qualified_name": "org.junit.runner.Runner",
+      "rank": 4,
+      "priority_score": 0.3,
+      "Q_raw": 0.0008790415617671399,
+      "N_raw": 0.0015873917938393363,
+      "H_raw": 2.5649493574615367,
+      "R_raw": 3.1511035632911493,
+      "component_values": {
+        "Q_raw": 0.0008790415617671399,
+        "N_raw": 0.0015873917938393363,
+        "H_raw": 2.5649493574615367,
+        "R_raw": 3.1511035632911493
+      },
+      "normalized_components": {
+        "Q": 0.0,
+        "N": 1.0,
+        "H": 0.7960457061029012,
+        "R": 0.0
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "severity": 1.3566749439387324,
+          "attributed_loss": 0.0008790415617671399
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:junit.framework.TestCase",
+      "qualified_name": "junit.framework.TestCase",
+      "rank": 5,
+      "priority_score": 0.268544399140168,
+      "Q_raw": 0.0032649216360863854,
+      "N_raw": 0.0012048866455208675,
+      "H_raw": 1.791759469228055,
+      "R_raw": 5.1780610144570955,
+      "component_values": {
+        "Q_raw": 0.0032649216360863854,
+        "N_raw": 0.0012048866455208675,
+        "H_raw": 1.791759469228055,
+        "R_raw": 5.1780610144570955
+      },
+      "normalized_components": {
+        "Q": 0.2040368437755264,
+        "N": 0.7473776730638324,
+        "H": 0.4672211657076773,
+        "R": 0.7809100904429753
+      },
+      "violations": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 1275.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 7.419047619047619,
+          "severity": 3.13049671248012,
+          "attributed_loss": 0.0032649216360863854
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:junit.framework.Assert",
+      "qualified_name": "junit.framework.Assert",
+      "rank": 6,
+      "priority_score": 0.20817776069904553,
+      "Q_raw": 0.0022986123785093833,
+      "N_raw": 0.001088307212028795,
+      "H_raw": 1.3862943611198906,
+      "R_raw": 4.858436716386415,
+      "component_values": {
+        "Q_raw": 0.0022986123785093833,
+        "N_raw": 0.001088307212028795,
+        "H_raw": 1.3862943611198906,
+        "R_raw": 4.858436716386415
+      },
+      "normalized_components": {
+        "Q": 0.12139954228276827,
+        "N": 0.6703837609788966,
+        "H": 0.29478373494331395,
+        "R": 0.6577709296428442
+      },
+      "violations": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 741.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 2.3333333333333335,
+          "severity": 2.203972804325936,
+          "attributed_loss": 0.0022986123785093833
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runner.Description",
+      "qualified_name": "org.junit.runner.Description",
+      "rank": 7,
+      "priority_score": 0.19379900331969518,
+      "Q_raw": 0.001049037398883304,
+      "N_raw": 0.0013293646556457902,
+      "H_raw": 3.044522437723423,
+      "R_raw": 4.807121419101825,
+      "component_values": {
+        "Q_raw": 0.001049037398883304,
+        "N_raw": 0.0013293646556457902,
+        "H_raw": 3.044522437723423,
+        "R_raw": 4.807121419101825
+      },
+      "normalized_components": {
+        "Q": 0.014537786049475804,
+        "N": 0.8295881340429363,
+        "H": 1.0,
+        "R": 0.6380010852287115
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 15.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.8571428571428571,
+          "severity": 1.6190392084062233,
+          "attributed_loss": 0.001049037398883304
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.TestClass",
+      "qualified_name": "org.junit.runners.model.TestClass",
+      "rank": 8,
+      "priority_score": 0.15930009276698248,
+      "Q_raw": 0.001049037398883304,
+      "N_raw": 0.001158641890916243,
+      "H_raw": 2.772588722239781,
+      "R_raw": 4.824594812633864,
+      "component_values": {
+        "Q_raw": 0.001049037398883304,
+        "N_raw": 0.001158641890916243,
+        "H_raw": 2.772588722239781,
+        "R_raw": 4.824594812633864
+      },
+      "normalized_components": {
+        "Q": 0.014537786049475804,
+        "N": 0.7168357115551586,
+        "H": 0.8843512048299418,
+        "R": 0.6447329232925056
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 15.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.8571428571428571,
+          "severity": 1.6190392084062233,
+          "attributed_loss": 0.001049037398883304
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.FrameworkMethod",
+      "qualified_name": "org.junit.runners.model.FrameworkMethod",
+      "rank": 9,
+      "priority_score": 0.12656983723464835,
+      "Q_raw": 0.0009971746685544438,
+      "N_raw": 0.0009371856256633971,
+      "H_raw": 2.9444389791664403,
+      "R_raw": 4.466175034612295,
+      "component_values": {
+        "Q_raw": 0.0009971746685544438,
+        "N_raw": 0.0009371856256633971,
+        "H_raw": 2.9444389791664403,
+        "R_raw": 4.466175034612295
+      },
+      "normalized_components": {
+        "Q": 0.010102564044907442,
+        "N": 0.5705767728488272,
+        "H": 0.9574362032380506,
+        "R": 0.5066473304694428
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 14.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.7142857142857143,
+          "severity": 1.538996500732687,
+          "attributed_loss": 0.0009971746685544438
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.Assert",
+      "qualified_name": "org.junit.Assert",
+      "rank": 10,
+      "priority_score": 0.043002730752780466,
+      "Q_raw": 0.003543802409722384,
+      "N_raw": 0.00010490373988833041,
+      "H_raw": 2.3978952727983707,
+      "R_raw": 5.746738420584572,
+      "component_values": {
+        "Q_raw": 0.003543802409722384,
+        "N_raw": 0.00010490373988833041,
+        "H_raw": 2.3978952727983707,
+        "R_raw": 5.746738420584572
+      },
+      "normalized_components": {
+        "Q": 0.22788630438121163,
+        "N": 0.020903160413511614,
+        "H": 0.7250004383795827,
+        "R": 1.0
+      },
+      "violations": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 2485.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 10.0,
+          "severity": 3.3978952727983707,
+          "attributed_loss": 0.003543802409722384
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.RunnerBuilder",
+      "qualified_name": "org.junit.runners.model.RunnerBuilder",
+      "rank": 11,
+      "priority_score": -0.03360238551070891,
+      "Q_raw": 0.0008790415617671399,
+      "N_raw": 7.325346348059499e-05,
+      "H_raw": 2.3978952727983707,
+      "R_raw": 4.023298794489224,
+      "component_values": {
+        "Q_raw": 0.0008790415617671399,
+        "N_raw": 7.325346348059499e-05,
+        "H_raw": 2.3978952727983707,
+        "R_raw": 4.023298794489224
+      },
+      "normalized_components": {
+        "Q": 0.0,
+        "N": 0.0,
+        "H": 0.7250004383795827,
+        "R": 0.3360238551070891
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "severity": 1.3566749439387324,
+          "attributed_loss": 0.0008790415617671399
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    },
+    {
+      "entity_id": "class:org.junit.runner.Request",
+      "qualified_name": "org.junit.runner.Request",
+      "rank": 12,
+      "priority_score": -0.04321772536733598,
+      "Q_raw": 0.0009407966709639409,
+      "N_raw": 8.069518452948493e-05,
+      "H_raw": 2.3978952727983707,
+      "R_raw": 4.393397612047714,
+      "component_values": {
+        "Q_raw": 0.0009407966709639409,
+        "N_raw": 8.069518452948493e-05,
+        "H_raw": 2.3978952727983707,
+        "R_raw": 4.393397612047714
+      },
+      "normalized_components": {
+        "Q": 0.005281203235298183,
+        "N": 0.0049148224436843775,
+        "H": 0.7250004383795827,
+        "R": 0.478608940416202
+      },
+      "violations": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 13.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.5714285714285714,
+          "severity": 1.4519851237430572,
+          "attributed_loss": 0.0009407966709639409
+        }
+      ],
+      "editable": true,
+      "data_quality_flags": []
+    }
+  ]
+}

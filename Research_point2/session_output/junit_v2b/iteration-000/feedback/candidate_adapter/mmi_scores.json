@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "scale": {
+    "min": 0,
+    "max": 10,
+    "higher_is_better": true
+  },
+  "total_score": 6.850795773047165,
+  "score_engine": "legacy_MMI_score",
+  "parameter_fingerprint": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83",
+  "metrics": [
+    {
+      "metric_id": "CF",
+      "scope": "project",
+      "original_metric_value": 0.0173,
+      "project_feature_value": 0.0173,
+      "score": 9,
+      "weight": 0.1647019910469563,
+      "weighted_score": 1.4823179194226066,
+      "mapping_status": "verified"
+    },
+    {
+      "metric_id": "MHF",
+      "scope": "project",
+      "original_metric_value": 0.3148,
+      "project_feature_value": 0.3148,
+      "score": 7,
+      "weight": 0.0505612485135311,
+      "weighted_score": 0.3539287395947177,
+      "mapping_status": "verified"
+    },
+    {
+      "metric_id": "AHF",
+      "scope": "project",
+      "original_metric_value": 0.9186,
+      "project_feature_value": 0.9186,
+      "score": 9,
+      "weight": 0.0265824386603979,
+      "weighted_score": 0.23924194794358108,
+      "mapping_status": "verified"
+    },
+    {
+      "metric_id": "PF",
+      "scope": "project",
+      "original_metric_value": 0.1334,
+      "project_feature_value": 0.1334,
+      "score": 0,
+      "weight": 0.1464712822846582,
+      "weighted_score": 0.0,
+      "mapping_status": "verified"
+    },
+    {
+      "metric_id": "Avg_CCN",
+      "scope": "project",
+      "original_metric_value": 1.6349,
+      "project_feature_value": 1.6349,
+      "score": 9,
+      "weight": 0.042767413135966,
+      "weighted_score": 0.384906718223694,
+      "mapping_status": "verified"
+    },
+    {
+      "metric_id": "CBO",
+      "scope": "class",
+      "original_metric_value": 0.0479,
+      "project_feature_value": 0.0479,
+      "score": 9,
+      "weight": 0.0785674570394808,
+      "weighted_score": 0.7071071133553272,
+      "mapping_status": "verified",
+      "threshold": 9.0,
+      "threshold_comparator": ">",
+      "abnormal_class_count": 8,
+      "class_denominator": 167
+    },
+    {
+      "metric_id": "NOF",
+      "scope": "class",
+      "original_metric_value": 0.0,
+      "project_feature_value": 0.0,
+      "score": 10,
+      "weight": 0.0820197596983575,
+      "weighted_score": 0.820197596983575,
+      "mapping_status": "verified",
+      "threshold": 9.0,
+      "threshold_comparator": ">",
+      "abnormal_class_count": 0,
+      "class_denominator": 167
+    },
+    {
+      "metric_id": "NOP",
+      "scope": "class",
+      "original_metric_value": 0.0,
+      "project_feature_value": 0.0,
+      "score": 0,
+      "weight": 0.0902066610069113,
+      "weighted_score": 0.0,
+      "mapping_status": "verified",
+      "threshold": 0.0,
+      "threshold_comparator": "<",
+      "abnormal_class_count": 0,
+      "class_denominator": 167
+    },
+    {
+      "metric_id": "LCOM",
+      "scope": "class",
+      "original_metric_value": 0.024,
+      "project_feature_value": 0.024,
+      "score": 9,
+      "weight": 0.1083268046611831,
+      "weighted_score": 0.9749412419506478,
+      "mapping_status": "verified",
+      "threshold": 496.0,
+      "threshold_comparator": ">",
+      "abnormal_class_count": 4,
+      "class_denominator": 167
+    },
+    {
+      "metric_id": "DAC",
+      "scope": "class",
+      "original_metric_value": 0.012,
+      "project_feature_value": 0.012,
+      "score": 9,
+      "weight": 0.105527096283101,
+      "weighted_score": 0.949743866547909,
+      "mapping_status": "verified",
+      "threshold": 8.0,
+      "threshold_comparator": ">",
+      "abnormal_class_count": 2,
+      "class_denominator": 167
+    },
+    {
+      "metric_id": "MPC",
+      "scope": "class",
+      "original_metric_value": 0.012,
+      "project_feature_value": 0.012,
+      "score": 9,
+      "weight": 0.1042678476694563,
+      "weighted_score": 0.9384106290251067,
+      "mapping_status": "verified",
+      "threshold": 44.0,
+      "threshold_comparator": ">",
+      "abnormal_class_count": 2,
+      "class_denominator": 167
+    }
+  ],
+  "calculation_status": "from_legacy_engine"
+}

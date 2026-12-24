@@ -37,6 +37,22 @@ class TestQualityComparator(unittest.TestCase):
         self.assertEqual(len(c.target_progress), 1)
         self.assertAlmostEqual(c.target_progress[0]["progress"], 0.3, places=6)
         self.assertAlmostEqual(c.target_progress[0]["excess_before"], 0.9, places=6)
+        # bounded progress = (0.9-0.6)/max(1,0.9,0.6) = 0.3
+        self.assertAlmostEqual(c.target_progress[0]["bounded_progress"], 0.3, places=6)
+
+    def test_tradeoff_fields_populated(self):
+        c = self._run({"CBO": 5, "LCOM": 5}, {"CBO": 6, "LCOM": 5}, 18.0, 15.0)
+        self.assertGreaterEqual(c.project_tradeoff["benefit"], 0)
+        self.assertGreaterEqual(c.project_tradeoff["loss"], 0)
+        self.assertGreaterEqual(c.project_tradeoff["max_metric_drop"], 0)
+        self.assertIn(c.target_tradeoff["status"], ("available", "unavailable"))
+        self.assertTrue(c.dimension_tradeoffs, "dimension tradeoffs should be non-empty")
+
+    def test_bounded_progress_and_reversal(self):
+        # CBO worsens 18 -> 25 -> bounded negative, target_tradeoff.reversed True
+        c = self._run({"CBO": 5, "LCOM": 5}, {"CBO": 5, "LCOM": 5}, 18.0, 25.0)
+        self.assertLess(c.target_progress[0]["bounded_progress"], 0)
+        self.assertTrue(c.target_tradeoff["reversed"])
 
     def test_total_before_after_populated(self):
         c = self._run({"CBO": 5, "LCOM": 5}, {"CBO": 6, "LCOM": 5}, 18.0, 15.0)

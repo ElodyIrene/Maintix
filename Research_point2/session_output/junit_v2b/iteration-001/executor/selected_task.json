@@ -1,0 +1,139 @@
+{
+  "task_id": "locator-0001",
+  "entity_id": "class:org.junit.runners.ParentRunner",
+  "qualified_name": "org.junit.runners.ParentRunner",
+  "relative_file": "src/main/java/org/junit/runners/ParentRunner.java",
+  "raw": {
+    "task_id": "locator-0001",
+    "rank": 1,
+    "target": {
+      "entity_type": "class",
+      "entity_id": "class:org.junit.runners.ParentRunner",
+      "qualified_name": "org.junit.runners.ParentRunner",
+      "relative_file": "src/main/java/org/junit/runners/ParentRunner.java",
+      "source_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+      "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+      "start_line": 53,
+      "end_line": 582,
+      "executable": true
+    },
+    "main_dimension": "coupling",
+    "metric_evidence": [
+      {
+        "metric_id": "MPC",
+        "raw_value": 69.0,
+        "threshold": 44.0,
+        "threshold_comparator": ">",
+        "abnormal": true,
+        "normalized_excess": 1.3888888888888888,
+        "metric_loss": 0.010426784766945639,
+        "attributed_loss": 0.005246385807788988,
+        "result_indication": "越小越好",
+        "refactoring_advice": "移动对外部状态依赖过强的方法；提取协作职责；封装跨对象交互步骤。"
+      },
+      {
+        "metric_id": "DAC",
+        "raw_value": 10.0,
+        "threshold": 8.0,
+        "threshold_comparator": ">",
+        "abnormal": true,
+        "normalized_excess": 0.6666666666666666,
+        "metric_loss": 0.010552709628310104,
+        "attributed_loss": 0.004417115488173416,
+        "result_indication": "越小越好",
+        "refactoring_advice": "提取不同的数据依赖职责；通过接口降低具体类依赖；删除冗余对象引用。"
+      },
+      {
+        "metric_id": "LCOM",
+        "raw_value": 593.0,
+        "threshold": 496.0,
+        "threshold_comparator": ">",
+        "abnormal": true,
+        "normalized_excess": 0.9238095238095239,
+        "metric_loss": 0.010832680466118315,
+        "attributed_loss": 0.0017253440418001616,
+        "result_indication": "越小越好",
+        "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。"
+      },
+      {
+        "metric_id": "CBO",
+        "raw_value": 18.0,
+        "threshold": 9.0,
+        "threshold_comparator": ">",
+        "abnormal": true,
+        "normalized_excess": 1.2857142857142858,
+        "metric_loss": 0.007856745703948089,
+        "attributed_loss": 0.0011835748813616772,
+        "result_indication": "越小越好",
+        "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+      }
+    ],
+    "scores": {
+      "q_raw": 0.012572420219124242,
+      "n_raw": 0.00043624919778312965,
+      "h_raw": 2.4849066497880004,
+      "r_raw": 5.219809616993552,
+      "priority": 0.5922218243749691,
+      "normalized_components": {
+        "Q": 1.0,
+        "N": 0.23973749757496127,
+        "H": 0.7620049006509914,
+        "R": 0.7969942489751926
+      }
+    },
+    "related_classes": [
+      {
+        "entity_id": "class:org.junit.experimental.ParallelComputer",
+        "qualified_name": "org.junit.experimental.ParallelComputer"
+      },
+      {
+        "entity_id": "class:org.junit.experimental.categories.Categories",
+        "qualified_name": "org.junit.experimental.categories.Categories"
+      },
+      {
+        "entity_id": "class:org.junit.experimental.theories.Theories",
+        "qualified_name": "org.junit.experimental.theories.Theories"
+      },
+      {
+        "entity_id": "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+        "qualified_name": "org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class"
+      },
+      {
+        "entity_id": "class:org.junit.internal.Checks",
+        "qualified_name": "org.junit.internal.Checks"
+      },
+      {
+        "entity_id": "class:org.junit.internal.runners.model.EachTestNotifier",
+        "qualified_name": "org.junit.internal.runners.model.EachTestNotifier"
+      },
+      {
+        "entity_id": "class:org.junit.internal.runners.rules.RuleMemberValidator",
+        "qualified_name": "org.junit.internal.runners.rules.RuleMemberValidator"
+      },
+      {
+        "entity_id": "class:org.junit.runner.Description",
+        "qualified_name": "org.junit.runner.Description"
+      },
+      {
+        "entity_id": "class:org.junit.runner.Runner",
+        "qualified_name": "org.junit.runner.Runner"
+      },
+      {
+        "entity_id": "class:org.junit.runner.manipulation.Filter",
+        "qualified_name": "org.junit.runner.manipulation.Filter"
+      }
+    ],
+    "constraints": {
+      "preserve_external_behavior": true,
+      "scope": "class",
+      "quality_objectives": [
+        "MPC",
+        "DAC",
+        "LCOM",
+        "CBO"
+      ],
+      "do_not_assume_expected_gain": true
+    },
+    "explanation": "org.junit.runners.ParentRunner 在类级核心指标 [CBO, LCOM, DAC, MPC] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.01257242；主要质量维度为 coupling；可信依赖图中关联类 23 个、被依赖类 11 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+  }
+}

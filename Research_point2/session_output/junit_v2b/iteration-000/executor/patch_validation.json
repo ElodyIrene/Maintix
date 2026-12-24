@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0",
+  "status": "passed",
+  "changed_files": [
+    {
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "operation": "modify",
+      "old_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+      "new_sha256": "d34230c695007a62a005c0fb01adf966f5f60af55a814b2d5be1f22ff78a1680"
+    }
+  ]
+}

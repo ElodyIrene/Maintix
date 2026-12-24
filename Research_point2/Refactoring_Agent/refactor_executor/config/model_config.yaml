@@ -6,16 +6,18 @@ provider:
   api_style: openai_compatible
   base_url_env: OPENROUTER_BASE_URL
   base_url: null
-  model_id: deepseek-v3.2
+  model_id: moonshotai/kimi-k3.1-pro
   api_key_env: OPENROUTER_TOKEN
   allow_source_upload: true
   supports_native_tools: false
+  reasoning:
+    enabled: false   # kimi-k3.1-pro 是推理模型，关闭无界 reasoning 才能输出 content
   supports_json_schema: false
 
 generation:
   temperature: 0.1
   top_p: null
-  max_output_tokens: 4096
+  max_output_tokens: 8192
   timeout_seconds: 120
 
 retry:

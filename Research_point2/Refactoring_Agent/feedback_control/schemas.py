@@ -14,7 +14,8 @@ CANDIDATE_DECISIONS = {"accepted", "rejected", "stalled", "blocked_environment",
 SESSION_DECISIONS = {
     "continue_behavior_repair", "continue_quality_reoptimization",
     "stop_no_targets", "stop_target_reached", "stop_stagnation",
-    "stop_iteration_limit", "stop_blocked", "stop_user", "failed",
+    "stop_same_task_failures", "stop_iteration_limit", "stop_blocked",
+    "stop_user", "failed",
 }
 
 
@@ -56,6 +57,11 @@ class QualityComparison:
     change_scope: Dict[str, Any]
     total_before: Optional[float] = None
     total_after: Optional[float] = None
+    # --- weighted-tradeoff (v2) fields, populated by quality_comparator ---
+    dimension_tradeoffs: List[Dict[str, Any]] = field(default_factory=list)
+    project_tradeoff: Dict[str, Any] = field(default_factory=dict)
+    target_tradeoff: Dict[str, Any] = field(default_factory=dict)
+    guard_checks: List[Dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -78,6 +84,8 @@ class SessionState:
     stagnation_count: int = 0
     same_task_failure_count: int = 0
     cumulative_mmi_gain: float = 0.0
+    initial_mmi: Optional[float] = None
+    retained_mmi: Optional[float] = None
     status: str = "running"
     history: List[Dict[str, Any]] = field(default_factory=list)
 

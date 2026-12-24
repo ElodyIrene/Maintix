@@ -71,6 +71,7 @@ def evaluate_candidate(
     accepted_baseline: Optional[Dict[str, Any]] = None,
     iteration_index: int = 0,
     config: Optional[Dict[str, Any]] = None,
+    retained_source_root: Optional[str | Path] = None,
 ) -> FeedbackResult:
     cfg = config or load_config()
     diag = Diagnostics()
@@ -79,13 +80,16 @@ def evaluate_candidate(
     )
     _prepare_output(output_dir)
 
+    pol_fp = _util.policy_fingerprint(cfg)
     info = lineage.validate_lineage(executor_run, baseline_adapter, baseline_locator, param_dir, diag)
     candidate_manifest = _util.read_json(executor_run / "candidate_manifest.json")
     candidate_workspace = executor_run / "workspace" / "candidate"
+    retained_root = str(retained_source_root) if retained_source_root else str(candidate_workspace)
 
     # select task from baseline locator
     locator_tasks = _util.read_json(baseline_locator / "refactoring_tasks.json")
     task = next(t for t in locator_tasks["tasks"] if t.get("task_id") == info.task_id)
+    focus_metric_ids = [e.get("metric_id") for e in task.get("metric_evidence", []) if e.get("metric_id")]
 
     # ---- behavior gate ----
     build_cfg = load_build_config(Path(build_config_path) if build_config_path else None)
@@ -108,16 +112,18 @@ def evaluate_candidate(
     # ---- environment blocked ----
     if behavior.status == "blocked_environment":
         decision = CandidateDecision("blocked_environment", ["environment_blocked"], "stop_blocked", "environment_blocked")
-        return _finish(output_dir, decision, info, behavior, None, diag, None, iteration_index, accepted_baseline, task, cfg)
+        return _finish(output_dir, decision, info, behavior, None, diag, None, iteration_index, accepted_baseline, task, cfg, pol_fp)
 
     # ---- candidate behavior failure -> behavior_repair ----
     if behavior.status == "failed_candidate":
+        retained_fp = _util.source_tree_fingerprint(Path(retained_root))
         fb = feedback_exporter.build_behavior_repair_feedback(
             info, behavior, iteration_index, info.candidate_id,
-            str(candidate_workspace), info.adapter_source_fingerprint,
+            retained_root, retained_fp,
+            retained_fingerprint=retained_fp, policy_fingerprint=pol_fp,
         )
         decision = CandidateDecision("behavior_repair", ["compile_or_test_failed"], "continue_behavior_repair", "behavior_failed")
-        return _finish(output_dir, decision, info, behavior, None, diag, fb, iteration_index, accepted_baseline, task, cfg)
+        return _finish(output_dir, decision, info, behavior, None, diag, fb, iteration_index, accepted_baseline, task, cfg, pol_fp)
 
     # ---- behavior passed -> frozen MMI+ re-analysis + comparison ----
     cand_adapter = Path(candidate_adapter_dir) if candidate_adapter_dir else quality_analyzer.analyze_candidate(
@@ -130,16 +136,16 @@ def evaluate_candidate(
         raise ParameterMismatchError("candidate adapter parameter_fingerprint 与 baseline 不一致")
 
     comparison = quality_comparator.compare_quality(baseline_adapter, cand_adapter, baseline_locator, task, executor_run, diag)
+    cd, reasons = control_policy.decide_quality_candidate(comparison, cfg)  # annotates comparison in place
     _util.write_json(output_dir / "quality_comparison.json", _comparison_doc(comparison))
 
-    cd, reasons = control_policy.decide_quality_candidate(comparison, cfg)
     # P0 single-candidate path: session-level stop conditions (stagnation /
     # iteration limit) are applied by session_controller.advance() in the P1
     # loop; here we only reflect the immediate consequence of this candidate.
     session_decision = "continue_quality_reoptimization"
     decision = CandidateDecision(cd, reasons, session_decision, "; ".join(reasons))
 
-    # baseline selection
+    # baseline selection: only 'accepted' promotes; otherwise retain unchanged.
     bm = BaselineManager(accepted_baseline)
     new_baseline = bm.select({
         "candidate_id": info.candidate_id,
@@ -150,27 +156,43 @@ def evaluate_candidate(
 
     fb = None
     if cd == "accepted":
-        # Re-locate on the accepted baseline (doc §11.4): run Locator on the
-        # candidate adapter to bind the feedback to a *new* task with the new
-        # source_sha256 / source_fingerprint (the old task would be STALE).
         reloc = _relocate(cand_adapter, output_dir / "next_locator")
         if reloc["status"] == "no_eligible_targets":
             decision = CandidateDecision(cd, reasons, "stop_no_targets", "no_eligible_targets_after_relocate")
         else:
+            accepted_fp = _util.source_tree_fingerprint(candidate_workspace)
             fb = feedback_exporter.build_quality_reoptimization_feedback(
                 info, comparison, behavior, iteration_index, info.candidate_id,
                 reloc["task_id"], reloc["target_entity_id"], str(candidate_workspace),
-                (new_baseline or {}).get("source_fingerprint"), [], [],
+                accepted_fp, focus_metric_ids, [],
+                origin_candidate_decision="accepted", feedback_context="after_accept",
+                retained_fingerprint=accepted_fp, policy_fingerprint=pol_fp,
             )
+    elif cd in ("rejected", "stalled"):
+        # Emit after_reject / after_stall quality feedback bound to the SAME
+        # task on the RETAINED baseline so the model can learn from the attempt.
+        retained_fp = _util.source_tree_fingerprint(Path(retained_root))
+        fb = feedback_exporter.build_quality_reoptimization_feedback(
+            info, comparison, behavior, iteration_index, info.candidate_id,
+            info.task_id, info.target_entity_id, retained_root, retained_fp,
+            focus_metric_ids,
+            ["避免重复上一轮被拒绝的修改策略"] if cd == "rejected" else ["避免无实质进展的修改"],
+            origin_candidate_decision=cd,
+            feedback_context="after_reject" if cd == "rejected" else "after_stall",
+            reason_codes=reasons,
+            retained_fingerprint=retained_fp, policy_fingerprint=pol_fp,
+        )
 
-    return _finish(output_dir, decision, info, behavior, comparison, diag, fb, iteration_index, accepted_baseline, task, cfg)
+    return _finish(output_dir, decision, info, behavior, comparison, diag, fb, iteration_index, accepted_baseline, task, cfg, pol_fp)
 
 
 def _comparison_doc(c: QualityComparison) -> Dict[str, Any]:
     return {
-        "schema_version": "1.0", "total_delta": c.total_delta, "metrics": c.metrics,
+        "schema_version": "2.0", "total_delta": c.total_delta, "metrics": c.metrics,
         "target_progress": c.target_progress, "regressions": c.regressions,
         "dimensions": c.dimensions, "change_scope": c.change_scope,
+        "dimension_tradeoffs": c.dimension_tradeoffs, "project_tradeoff": c.project_tradeoff,
+        "target_tradeoff": c.target_tradeoff, "guard_checks": c.guard_checks,
     }
 
 
@@ -178,12 +200,14 @@ def _finish(
     output_dir: Path, decision: CandidateDecision, info, behavior: BehaviorResult,
     comparison: Optional[QualityComparison], diag: Diagnostics, feedback: Optional[Dict[str, Any]],
     iteration_index: int, accepted_baseline: Optional[Dict[str, Any]], task: Dict[str, Any], cfg: Dict[str, Any],
+    policy_fingerprint: Optional[str] = None,
 ) -> FeedbackResult:
     _util.write_json(output_dir / "control_decision.json", {
-        "schema_version": "1.0", "candidate_id": info.candidate_id,
+        "schema_version": "2.0", "candidate_id": info.candidate_id,
         "candidate_decision": decision.candidate_decision, "candidate_reasons": decision.reasons,
         "session_decision": decision.session_decision, "session_reason": decision.session_reason,
         "next_baseline": {"type": "candidate" if decision.candidate_decision == "accepted" else "unchanged"},
+        "policy_fingerprint": policy_fingerprint,
         "counters": {"behavior_repairs": 0, "quality_iterations": iteration_index, "stagnation": 0},
     })
     fb_path = None
@@ -191,9 +215,10 @@ def _finish(
         _util.write_json(output_dir / "iteration_feedback.json", feedback)
         fb_path = output_dir / "iteration_feedback.json"
     manifest = {
-        "schema_version": "1.0", "module": "feedback_control", "status": decision.candidate_decision,
+        "schema_version": "2.0", "module": "feedback_control", "status": decision.candidate_decision,
         "task_id": info.task_id, "candidate_id": info.candidate_id, "iteration_index": iteration_index,
         "parameter_fingerprint": info.parameter_fingerprint,
+        "policy_fingerprint": policy_fingerprint,
         "candidate_decision": decision.candidate_decision, "session_decision": decision.session_decision,
     }
     _util.write_json(output_dir / "manifest.json", manifest)

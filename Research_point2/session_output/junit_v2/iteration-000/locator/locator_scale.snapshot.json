@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "excess_scale_source": "training_distribution_or_frozen_baseline",
+  "excess_clip": 10.0,
+  "scales": {
+    "CBO": {
+      "scale": 7.0,
+      "source": "current_baseline_p90_p10",
+      "n_values": 167
+    },
+    "NOF": {
+      "scale": 4.0,
+      "source": "current_baseline_p90_p10",
+      "n_values": 167
+    },
+    "NOP": {
+      "scale": 2.0,
+      "source": "current_baseline_p90_p10",
+      "n_values": 167
+    },
+    "LCOM": {
+      "scale": 105.0,
+      "source": "current_baseline_p90_p10",
+      "n_values": 167
+    },
+    "DAC": {
+      "scale": 3.0,
+      "source": "current_baseline_p90_p10",
+      "n_values": 167
+    },
+    "MPC": {
+      "scale": 18.0,
+      "source": "current_baseline_p90_p10",
+      "n_values": 167
+    }
+  }
+}

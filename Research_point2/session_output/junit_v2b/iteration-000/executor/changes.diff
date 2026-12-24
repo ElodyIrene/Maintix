@@ -1,0 +1,61 @@
+--- a/src/main/java/org/junit/runners/ParentRunner.java+++ b/src/main/java/org/junit/runners/ParentRunner.java--- +++ @@ -482,31 +482,43 @@         childrenLock.lock();
+         try {
+             List<T> children = getFilteredChildren();
+-            // In theory, we could have duplicate Descriptions. De-dup them before ordering,
+-            // and add them back at the end.
+-            Map<Description, List<T>> childMap = new LinkedHashMap<Description, List<T>>(
+-                    children.size());
+-            for (T child : children) {
+-                Description description = describeChild(child);
+-                List<T> childrenWithDescription = childMap.get(description);
+-                if (childrenWithDescription == null) {
+-                    childrenWithDescription = new ArrayList<T>(1);
+-                    childMap.put(description, childrenWithDescription);
+-                }
+-                childrenWithDescription.add(child);
+-                orderer.apply(child);
+-            }
++            Map<Description, List<T>> childMap = groupChildrenByDescription(children, orderer);
+ 
+             List<Description> inOrder = orderer.order(childMap.keySet());
+ 
+-            children = new ArrayList<T>(children.size());
+-            for (Description description : inOrder) {
+-                children.addAll(childMap.get(description));
+-            }
++            children = flattenOrderedChildren(childMap, inOrder, children.size());
+             filteredChildren = Collections.unmodifiableList(children);
+         } finally {
+             childrenLock.unlock();
+         }
++    }
++
++    private Map<Description, List<T>> groupChildrenByDescription(List<T> children, Orderer orderer)
++            throws InvalidOrderingException {
++        // In theory, we could have duplicate Descriptions. De-dup them before ordering,
++        // and add them back at the end.
++        Map<Description, List<T>> childMap = new LinkedHashMap<Description, List<T>>(
++                children.size());
++        for (T child : children) {
++            Description description = describeChild(child);
++            List<T> childrenWithDescription = childMap.get(description);
++            if (childrenWithDescription == null) {
++                childrenWithDescription = new ArrayList<T>(1);
++                childMap.put(description, childrenWithDescription);
++            }
++            childrenWithDescription.add(child);
++            orderer.apply(child);
++        }
++        return childMap;
++    }
++
++    private List<T> flattenOrderedChildren(Map<Description, List<T>> childMap,
++            List<Description> inOrder, int childrenSize) {
++        List<T> children = new ArrayList<T>(childrenSize);
++        for (Description description : inOrder) {
++            children.addAll(childMap.get(description));
++        }
++        return children;
+     }
+ 
+     //

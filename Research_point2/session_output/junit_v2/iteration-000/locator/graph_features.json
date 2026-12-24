@@ -1,0 +1,564 @@
+{
+  "schema_version": "1.0",
+  "graph_status": "complete",
+  "graph_usable": true,
+  "edge_direction": "source_class_uses_or_refers_to_target_class",
+  "features": [
+    {
+      "entity_id": "class:junit.framework.Assert",
+      "q_raw": 0.0022986123785093833,
+      "n_raw": 0.001088307212028795,
+      "h_raw": 1.3862943611198906,
+      "r_raw": 4.858436716386415,
+      "normalized": {
+        "Q": 0.12139954228276827,
+        "N": 0.6703837609788966,
+        "H": 0.29478373494331395,
+        "R": 0.6577709296428442
+      },
+      "neighbors": [
+        "class:junit.extensions.TestDecorator",
+        "class:junit.framework.ComparisonCompactor",
+        "class:junit.framework.TestCase"
+      ],
+      "in_dependents": [
+        "class:junit.extensions.TestDecorator",
+        "class:junit.framework.ComparisonCompactor",
+        "class:junit.framework.TestCase"
+      ],
+      "risk_proxy": {
+        "loc": 337,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:junit.framework.TestCase",
+      "q_raw": 0.0032649216360863854,
+      "n_raw": 0.0012048866455208675,
+      "h_raw": 1.791759469228055,
+      "r_raw": 5.1780610144570955,
+      "normalized": {
+        "Q": 0.2040368437755264,
+        "N": 0.7473776730638324,
+        "H": 0.4672211657076773,
+        "R": 0.7809100904429753
+      },
+      "neighbors": [
+        "class:junit.framework.Assert",
+        "class:junit.framework.TestResult",
+        "class:junit.framework.TestResult.run.Anonymous_Class",
+        "class:junit.framework.TestSuite",
+        "class:junit.framework.TestSuite.warning.Anonymous_Class",
+        "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener"
+      ],
+      "in_dependents": [
+        "class:junit.framework.TestResult.run.Anonymous_Class",
+        "class:junit.framework.TestSuite",
+        "class:junit.framework.TestSuite.warning.Anonymous_Class",
+        "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener"
+      ],
+      "risk_proxy": {
+        "loc": 503,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.Assert",
+      "q_raw": 0.003543802409722384,
+      "n_raw": 0.00010490373988833041,
+      "h_raw": 2.3978952727983707,
+      "r_raw": 5.746738420584572,
+      "normalized": {
+        "Q": 0.22788630438121163,
+        "N": 0.020903160413511614,
+        "H": 0.7250004383795827,
+        "R": 1.0
+      },
+      "neighbors": [
+        "class:org.junit.ComparisonFailure.ComparisonCompactor",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor",
+        "class:org.junit.internal.ComparisonCriteria",
+        "class:org.junit.internal.ExactComparisonCriteria",
+        "class:org.junit.internal.InexactComparisonCriteria",
+        "class:org.junit.rules.ErrorCollector",
+        "class:org.junit.rules.ErrorCollector.checkThat.Anonymous_Class",
+        "class:org.junit.rules.ExpectedException",
+        "class:org.junit.rules.TemporaryFolder",
+        "class:org.junit.runners.model.TestClass"
+      ],
+      "in_dependents": [
+        "class:org.junit.ComparisonFailure.ComparisonCompactor",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor",
+        "class:org.junit.internal.ComparisonCriteria",
+        "class:org.junit.internal.ExactComparisonCriteria",
+        "class:org.junit.internal.InexactComparisonCriteria",
+        "class:org.junit.rules.ErrorCollector",
+        "class:org.junit.rules.ErrorCollector.checkThat.Anonymous_Class",
+        "class:org.junit.rules.ExpectedException",
+        "class:org.junit.rules.TemporaryFolder",
+        "class:org.junit.runners.model.TestClass"
+      ],
+      "risk_proxy": {
+        "loc": 1025,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+      "q_raw": 0.006135594140136688,
+      "n_raw": 0.0006491250745921037,
+      "h_raw": 0.6931471805599453,
+      "r_raw": 4.313330845202128,
+      "normalized": {
+        "Q": 0.4495324005489459,
+        "N": 0.38032959047742276,
+        "H": 0.0,
+        "R": 0.4477622415361158
+      },
+      "neighbors": [
+        "class:junit.extensions.TestDecorator",
+        "class:junit.framework.TestCase",
+        "class:junit.framework.TestResult",
+        "class:junit.framework.TestSuite",
+        "class:org.junit.internal.runners.SuiteMethod",
+        "class:org.junit.runner.Description",
+        "class:org.junit.runner.Runner",
+        "class:org.junit.runner.manipulation.Filter"
+      ],
+      "in_dependents": [
+        "class:org.junit.internal.runners.SuiteMethod"
+      ],
+      "risk_proxy": {
+        "loc": 170,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runner.Description",
+      "q_raw": 0.001049037398883304,
+      "n_raw": 0.0013293646556457902,
+      "h_raw": 3.044522437723423,
+      "r_raw": 4.807121419101825,
+      "normalized": {
+        "Q": 0.014537786049475804,
+        "N": 0.8295881340429363,
+        "H": 1.0,
+        "R": 0.6380010852287115
+      },
+      "neighbors": [
+        "class:junit.framework.JUnit4TestAdapter",
+        "class:junit.framework.JUnit4TestAdapterCache",
+        "class:junit.framework.JUnit4TestCaseFacade",
+        "class:org.junit.experimental.categories.Categories.CategoryFilter",
+        "class:org.junit.experimental.max.MaxCore",
+        "class:org.junit.experimental.max.MaxHistory",
+        "class:org.junit.internal.builders.IgnoredClassRunner",
+        "class:org.junit.internal.runners.ErrorReportingRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener",
+        "class:org.junit.internal.runners.JUnit4ClassRunner",
+        "class:org.junit.rules.TestName",
+        "class:org.junit.runner.Request",
+        "class:org.junit.runner.Runner",
+        "class:org.junit.runner.manipulation.Alphanumeric.Anonymous_Class",
+        "class:org.junit.runner.manipulation.Filter.matchMethodDescription.Anonymous_Class",
+        "class:org.junit.runner.notification.Failure",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+        "class:org.junit.runners.ParentRunner"
+      ],
+      "in_dependents": [
+        "class:junit.framework.JUnit4TestAdapter",
+        "class:junit.framework.JUnit4TestAdapterCache",
+        "class:junit.framework.JUnit4TestCaseFacade",
+        "class:org.junit.experimental.categories.Categories.CategoryFilter",
+        "class:org.junit.experimental.max.MaxCore",
+        "class:org.junit.experimental.max.MaxHistory",
+        "class:org.junit.internal.builders.IgnoredClassRunner",
+        "class:org.junit.internal.runners.ErrorReportingRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener",
+        "class:org.junit.internal.runners.JUnit4ClassRunner",
+        "class:org.junit.rules.TestName",
+        "class:org.junit.runner.Request",
+        "class:org.junit.runner.Runner",
+        "class:org.junit.runner.manipulation.Alphanumeric.Anonymous_Class",
+        "class:org.junit.runner.manipulation.Filter.matchMethodDescription.Anonymous_Class",
+        "class:org.junit.runner.notification.Failure",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+        "class:org.junit.runners.ParentRunner"
+      ],
+      "risk_proxy": {
+        "loc": 316,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runner.Request",
+      "q_raw": 0.0009407966709639409,
+      "n_raw": 8.069518452948493e-05,
+      "h_raw": 2.3978952727983707,
+      "r_raw": 4.393397612047714,
+      "normalized": {
+        "Q": 0.005281203235298183,
+        "N": 0.0049148224436843775,
+        "H": 0.7250004383795827,
+        "R": 0.478608940416202
+      },
+      "neighbors": [
+        "class:junit.framework.JUnit4TestAdapter",
+        "class:org.junit.experimental.max.MaxCore",
+        "class:org.junit.experimental.results.PrintableResult",
+        "class:org.junit.internal.requests.FilterRequest",
+        "class:org.junit.internal.requests.MemoizingRequest",
+        "class:org.junit.internal.requests.OrderingRequest",
+        "class:org.junit.internal.requests.SortingRequest",
+        "class:org.junit.runner.Computer",
+        "class:org.junit.runner.Description",
+        "class:org.junit.runner.FilterFactories",
+        "class:org.junit.runner.JUnitCommandLineParseResult",
+        "class:org.junit.runner.JUnitCore",
+        "class:org.junit.runner.manipulation.Filter"
+      ],
+      "in_dependents": [
+        "class:junit.framework.JUnit4TestAdapter",
+        "class:org.junit.experimental.max.MaxCore",
+        "class:org.junit.experimental.results.PrintableResult",
+        "class:org.junit.internal.requests.FilterRequest",
+        "class:org.junit.internal.requests.MemoizingRequest",
+        "class:org.junit.internal.requests.OrderingRequest",
+        "class:org.junit.internal.requests.SortingRequest",
+        "class:org.junit.runner.FilterFactories",
+        "class:org.junit.runner.JUnitCommandLineParseResult",
+        "class:org.junit.runner.JUnitCore"
+      ],
+      "risk_proxy": {
+        "loc": 188,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runner.Runner",
+      "q_raw": 0.0008790415617671399,
+      "n_raw": 0.0015873917938393363,
+      "h_raw": 2.5649493574615367,
+      "r_raw": 3.1511035632911493,
+      "normalized": {
+        "Q": 0.0,
+        "N": 1.0,
+        "H": 0.7960457061029012,
+        "R": 0.0
+      },
+      "neighbors": [
+        "class:junit.framework.JUnit4TestAdapter",
+        "class:org.junit.experimental.max.MaxCore",
+        "class:org.junit.internal.builders.IgnoredClassRunner",
+        "class:org.junit.internal.runners.ErrorReportingRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "class:org.junit.internal.runners.JUnit4ClassRunner",
+        "class:org.junit.runner.Description",
+        "class:org.junit.runner.FilterFactories",
+        "class:org.junit.runner.JUnitCore",
+        "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.Suite",
+        "class:org.junit.runners.model.RunnerBuilder"
+      ],
+      "in_dependents": [
+        "class:junit.framework.JUnit4TestAdapter",
+        "class:org.junit.experimental.max.MaxCore",
+        "class:org.junit.internal.builders.IgnoredClassRunner",
+        "class:org.junit.internal.runners.ErrorReportingRunner",
+        "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "class:org.junit.internal.runners.JUnit4ClassRunner",
+        "class:org.junit.runner.FilterFactories",
+        "class:org.junit.runner.JUnitCore",
+        "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.Suite",
+        "class:org.junit.runners.model.RunnerBuilder"
+      ],
+      "risk_proxy": {
+        "loc": 39,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner",
+      "q_raw": 0.006059440520923791,
+      "n_raw": 0.0010445113123630195,
+      "h_raw": 1.791759469228055,
+      "r_raw": 5.062113794679228,
+      "normalized": {
+        "Q": 0.4430198585844399,
+        "N": 0.6414591252387796,
+        "H": 0.4672211657076773,
+        "R": 0.7362400092672393
+      },
+      "neighbors": [
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.internal.runners.model.ReflectiveCallable",
+        "class:org.junit.internal.runners.rules.RuleMemberValidator",
+        "class:org.junit.internal.runners.statements.FailOnTimeout",
+        "class:org.junit.internal.runners.statements.FailOnTimeout.Builder",
+        "class:org.junit.runner.Description",
+        "class:org.junit.runner.notification.RunNotifier",
+        "class:org.junit.runners.BlockJUnit4ClassRunner.methodBlock.Anonymous_Class",
+        "class:org.junit.runners.BlockJUnit4ClassRunner.runChild.Anonymous_Class",
+        "class:org.junit.runners.JUnit4",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.RuleContainer",
+        "class:org.junit.runners.model.FrameworkMethod",
+        "class:org.junit.runners.model.TestClass",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters"
+      ],
+      "in_dependents": [
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.runners.BlockJUnit4ClassRunner.methodBlock.Anonymous_Class",
+        "class:org.junit.runners.BlockJUnit4ClassRunner.runChild.Anonymous_Class",
+        "class:org.junit.runners.JUnit4",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters"
+      ],
+      "risk_proxy": {
+        "loc": 435,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runners.ParentRunner",
+      "q_raw": 0.012572420219124242,
+      "n_raw": 0.00043624919778312965,
+      "h_raw": 2.4849066497880004,
+      "r_raw": 5.219809616993552,
+      "normalized": {
+        "Q": 1.0,
+        "N": 0.23973749757496127,
+        "H": 0.7620049006509914,
+        "R": 0.7969942489751926
+      },
+      "neighbors": [
+        "class:org.junit.experimental.ParallelComputer",
+        "class:org.junit.experimental.categories.Categories",
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+        "class:org.junit.internal.Checks",
+        "class:org.junit.internal.runners.model.EachTestNotifier",
+        "class:org.junit.internal.runners.rules.RuleMemberValidator",
+        "class:org.junit.runner.Description",
+        "class:org.junit.runner.Runner",
+        "class:org.junit.runner.manipulation.Filter",
+        "class:org.junit.runner.manipulation.Orderer",
+        "class:org.junit.runner.manipulation.Sorter",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized",
+        "class:org.junit.runners.ParentRunner.ClassRuleCollector",
+        "class:org.junit.runners.ParentRunner.childrenInvoker.Anonymous_Class",
+        "class:org.junit.runners.ParentRunner.comparator.Anonymous_Class",
+        "class:org.junit.runners.ParentRunner.runChildren.Anonymous_Class",
+        "class:org.junit.runners.Suite",
+        "class:org.junit.runners.model.FrameworkMethod",
+        "class:org.junit.runners.model.Statement",
+        "class:org.junit.runners.model.TestClass",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters"
+      ],
+      "in_dependents": [
+        "class:org.junit.experimental.ParallelComputer",
+        "class:org.junit.experimental.categories.Categories",
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized",
+        "class:org.junit.runners.ParentRunner.childrenInvoker.Anonymous_Class",
+        "class:org.junit.runners.ParentRunner.comparator.Anonymous_Class",
+        "class:org.junit.runners.ParentRunner.runChildren.Anonymous_Class",
+        "class:org.junit.runners.Suite",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters"
+      ],
+      "risk_proxy": {
+        "loc": 530,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.FrameworkMethod",
+      "q_raw": 0.0009971746685544438,
+      "n_raw": 0.0009371856256633971,
+      "h_raw": 2.9444389791664403,
+      "r_raw": 4.466175034612295,
+      "normalized": {
+        "Q": 0.010102564044907442,
+        "N": 0.5705767728488272,
+        "H": 0.9574362032380506,
+        "R": 0.5066473304694428
+      },
+      "neighbors": [
+        "class:org.junit.experimental.categories.CategoryValidator",
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor.methodCompletesWithParameters.Anonymous_Class",
+        "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+        "class:org.junit.experimental.theories.internal.AllMembersSupplier.MethodParameterValue",
+        "class:org.junit.internal.runners.model.ReflectiveCallable",
+        "class:org.junit.internal.runners.statements.InvokeMethod",
+        "class:org.junit.internal.runners.statements.RunAfters",
+        "class:org.junit.internal.runners.statements.RunBefores",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized",
+        "class:org.junit.runners.Parameterized.RunnersFactory",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.model.FrameworkMember",
+        "class:org.junit.runners.model.NoGenericTypeParametersValidator",
+        "class:org.junit.runners.model.TestClass",
+        "class:org.junit.runners.model.TestClass.MethodComparator",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.RunAfterParams",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.RunBeforeParams"
+      ],
+      "in_dependents": [
+        "class:org.junit.experimental.categories.CategoryValidator",
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor.methodCompletesWithParameters.Anonymous_Class",
+        "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+        "class:org.junit.experimental.theories.internal.AllMembersSupplier.MethodParameterValue",
+        "class:org.junit.internal.runners.statements.InvokeMethod",
+        "class:org.junit.internal.runners.statements.RunAfters",
+        "class:org.junit.internal.runners.statements.RunBefores",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized",
+        "class:org.junit.runners.Parameterized.RunnersFactory",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.model.TestClass",
+        "class:org.junit.runners.model.TestClass.MethodComparator",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.RunAfterParams",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters.RunBeforeParams"
+      ],
+      "risk_proxy": {
+        "loc": 206,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.RunnerBuilder",
+      "q_raw": 0.0008790415617671399,
+      "n_raw": 7.325346348059499e-05,
+      "h_raw": 2.3978952727983707,
+      "r_raw": 4.023298794489224,
+      "normalized": {
+        "Q": 0.0,
+        "N": 0.0,
+        "H": 0.7250004383795827,
+        "R": 0.3360238551070891
+      },
+      "neighbors": [
+        "class:org.junit.internal.builders.AllDefaultPossibilitiesBuilder",
+        "class:org.junit.internal.builders.AnnotatedBuilder",
+        "class:org.junit.internal.builders.IgnoredBuilder",
+        "class:org.junit.internal.builders.JUnit3Builder",
+        "class:org.junit.internal.builders.JUnit4Builder",
+        "class:org.junit.internal.builders.NullBuilder",
+        "class:org.junit.internal.builders.SuiteMethodBuilder",
+        "class:org.junit.internal.requests.ClassRequest",
+        "class:org.junit.runner.Computer",
+        "class:org.junit.runner.Runner",
+        "class:org.junit.runner.manipulation.Ordering",
+        "class:org.junit.runners.Suite"
+      ],
+      "in_dependents": [
+        "class:org.junit.internal.builders.AllDefaultPossibilitiesBuilder",
+        "class:org.junit.internal.builders.AnnotatedBuilder",
+        "class:org.junit.internal.builders.IgnoredBuilder",
+        "class:org.junit.internal.builders.JUnit3Builder",
+        "class:org.junit.internal.builders.JUnit4Builder",
+        "class:org.junit.internal.builders.NullBuilder",
+        "class:org.junit.internal.builders.SuiteMethodBuilder",
+        "class:org.junit.internal.requests.ClassRequest",
+        "class:org.junit.runner.Computer",
+        "class:org.junit.runners.Suite"
+      ],
+      "risk_proxy": {
+        "loc": 118,
+        "is_public": 1,
+        "loc_available": true
+      }
+    },
+    {
+      "entity_id": "class:org.junit.runners.model.TestClass",
+      "q_raw": 0.001049037398883304,
+      "n_raw": 0.001158641890916243,
+      "h_raw": 2.772588722239781,
+      "r_raw": 4.824594812633864,
+      "normalized": {
+        "Q": 0.014537786049475804,
+        "N": 0.7168357115551586,
+        "H": 0.8843512048299418,
+        "R": 0.6447329232925056
+      },
+      "neighbors": [
+        "class:org.junit.Assert",
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+        "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+        "class:org.junit.experimental.theories.internal.Assignments",
+        "class:org.junit.internal.MethodSorter",
+        "class:org.junit.internal.runners.rules.RuleMemberValidator",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized",
+        "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+        "class:org.junit.runners.Parameterized.RunnersFactory",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.model.FrameworkField",
+        "class:org.junit.runners.model.FrameworkMember",
+        "class:org.junit.runners.model.FrameworkMethod",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters",
+        "class:org.junit.runners.parameterized.TestWithParameters",
+        "class:org.junit.validator.AnnotationsValidator.FieldValidator",
+        "class:org.junit.validator.AnnotationsValidator.MethodValidator",
+        "class:org.junit.validator.PublicClassValidator"
+      ],
+      "in_dependents": [
+        "class:org.junit.experimental.theories.Theories",
+        "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+        "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+        "class:org.junit.experimental.theories.internal.Assignments",
+        "class:org.junit.internal.runners.rules.RuleMemberValidator",
+        "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "class:org.junit.runners.Parameterized",
+        "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+        "class:org.junit.runners.Parameterized.RunnersFactory",
+        "class:org.junit.runners.ParentRunner",
+        "class:org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters",
+        "class:org.junit.runners.parameterized.TestWithParameters",
+        "class:org.junit.validator.AnnotationsValidator.FieldValidator",
+        "class:org.junit.validator.AnnotationsValidator.MethodValidator",
+        "class:org.junit.validator.PublicClassValidator"
+      ],
+      "risk_proxy": {
+        "loc": 323,
+        "is_public": 1,
+        "loc_available": true
+      }
+    }
+  ],
+  "constant_features": [],
+  "feature_availability": {
+    "Q": "available",
+    "N": "available",
+    "H": "available",
+    "R": "available"
+  }
+}

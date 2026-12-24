@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed",
+  "task_id": "locator-0001",
+  "target_entity_id": "class:org.junit.runners.ParentRunner",
+  "strategy": "extract_private_helper",
+  "edits": [
+    {
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "operation": "modify",
+      "base_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+      "match_text": "    public void order(Orderer orderer) throws InvalidOrderingException {\n        if (shouldNotReorder()) {\n            return;\n        }\n\n        childrenLock.lock();\n        try {\n            List<T> children = getFilteredChildren();\n            // In theory, we could have duplicate Descriptions. De-dup them before ordering,\n            // and add them back at the end.\n            Map<Description, List<T>> childMap = new LinkedHashMap<Description, List<T>>(\n                    children.size());\n            for (T child : children) {\n                Description description = describeChild(child);\n                List<T> childrenWithDescription = childMap.get(description);\n                if (childrenWithDescription == null) {\n                    childrenWithDescription = new ArrayList<T>(1);\n                    childMap.put(description, childrenWithDescription);\n                }\n                childrenWithDescription.add(child);\n                orderer.apply(child);\n            }\n\n            List<Description> inOrder = orderer.order(childMap.keySet());\n\n            children = new ArrayList<T>(children.size());\n            for (Description description : inOrder) {\n                children.addAll(childMap.get(description));\n            }\n            filteredChildren = Collections.unmodifiableList(children);\n        } finally {\n            childrenLock.unlock();\n        }\n    }\n",
+      "replacement_text": "    public void order(Orderer orderer) throws InvalidOrderingException {\n        if (shouldNotReorder()) {\n            return;\n        }\n\n        childrenLock.lock();\n        try {\n            List<T> children = getFilteredChildren();\n            Map<Description, List<T>> childMap = groupChildrenByDescription(children, orderer);\n\n            List<Description> inOrder = orderer.order(childMap.keySet());\n\n            children = flattenOrderedChildren(childMap, inOrder, children.size());\n            filteredChildren = Collections.unmodifiableList(children);\n        } finally {\n            childrenLock.unlock();\n        }\n    }\n\n    private Map<Description, List<T>> groupChildrenByDescription(List<T> children, Orderer orderer)\n            throws InvalidOrderingException {\n        // In theory, we could have duplicate Descriptions. De-dup them before ordering,\n        // and add them back at the end.\n        Map<Description, List<T>> childMap = new LinkedHashMap<Description, List<T>>(\n                children.size());\n        for (T child : children) {\n            Description description = describeChild(child);\n            List<T> childrenWithDescription = childMap.get(description);\n            if (childrenWithDescription == null) {\n                childrenWithDescription = new ArrayList<T>(1);\n                childMap.put(description, childrenWithDescription);\n            }\n            childrenWithDescription.add(child);\n            orderer.apply(child);\n        }\n        return childMap;\n    }\n\n    private List<T> flattenOrderedChildren(Map<Description, List<T>> childMap,\n            List<Description> inOrder, int childrenSize) {\n        List<T> children = new ArrayList<T>(childrenSize);\n        for (Description description : inOrder) {\n            children.addAll(childMap.get(description));\n        }\n        return children;\n    }\n",
+      "expected_occurrences": 1
+    }
+  ],
+  "warnings": [
+    "仅拆分 order(Orderer) 的私有辅助步骤，保留 shouldNotReorder 早退、childrenLock 边界、getFilteredChildren 初始读取、LinkedHashMap 分组顺序、每个 child 的 describeChild/orderer.apply 调用次序、重复 Description 回添顺序及 filteredChildren 一次性写入；未执行编译或测试，不能据此宣称 MPC/DAC/LCOM/CBO 或 MMI+ 提升。"
+  ],
+  "changed_public_api": false
+}

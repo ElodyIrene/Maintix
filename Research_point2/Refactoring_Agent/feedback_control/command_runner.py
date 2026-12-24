@@ -2,20 +2,29 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Optional
 
 from .schemas import CommandResult
 
 
 class CommandRunner:
-    def run(self, argv: List[str], cwd: Path, timeout: float, max_output_bytes: int = 200000) -> CommandResult:
+    def run(
+        self,
+        argv: List[str],
+        cwd: Path,
+        timeout: float,
+        max_output_bytes: int = 200000,
+        env: Optional[Dict[str, str]] = None,
+    ) -> CommandResult:
+        full_env = {**os.environ, **(env or {})} if env else None
         try:
             proc = subprocess.run(
                 argv, cwd=str(cwd), shell=False, check=False,
                 capture_output=True, text=True, encoding="utf-8", errors="replace",
-                timeout=timeout,
+                timeout=timeout, env=full_env,
             )
             return CommandResult(
                 returncode=proc.returncode,

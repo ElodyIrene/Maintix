@@ -1,0 +1,5 @@
+{
+  "schema_version": "2.0",
+  "status": "candidate_ready",
+  "note": "模型自审仅为未验证意见；compile/tests/mmi_score 由模块三执行"
+}

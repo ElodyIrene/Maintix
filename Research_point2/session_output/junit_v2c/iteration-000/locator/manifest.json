@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "locator_version": "0.1.0",
+  "run_id": "run-1798098873",
+  "source_adapter_manifest_sha256": "e5c2bf6f4c528f9c72ee63691a68c081483c7d9c82f68f44096706d0370af2a8",
+  "source_parameter_fingerprint": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83",
+  "locator_config_sha256": "f68b6b526ce170ba787dcee8e310a6438a932030988dd4803463359ec31eecd5",
+  "class_scale_snapshot_sha256": "2299c04c560c32c241b7226c7290a3dd39e2c29e4327966193fc6e9702512e22",
+  "project": {
+    "name": "Junit",
+    "root": "C:\\Users\\22503\\Desktop\\Source_code\\test_repo\\Junit",
+    "language": "Java",
+    "source_revision": "05fe2a64f59127c02135be22f416e91260d6ede6",
+    "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+    "source_tree_fingerprint": "07d5a0e4822f00acbe4fd40cd25fa971603cf85c38ff1ee4dd44777a3ee9686c"
+  },
+  "status": "success",
+  "unit": "class",
+  "candidate_count": 12,
+  "task_count": 10,
+  "effective_ranking_weights": {
+    "Q": 0.6,
+    "N": 0.3,
+    "H": 0.0,
+    "R": 0.1
+  },
+  "degradation_mode": "none",
+  "class_metric_coverage": 1.0,
+  "dependency_coverage": 1.0,
+  "executable_tasks": 10,
+  "outputs": {
+    "quality_diagnosis": "quality_diagnosis.json",
+    "class_attribution": "class_attribution.json",
+    "graph_features": "graph_features.json",
+    "ranked_targets": "ranked_targets.json",
+    "refactoring_tasks": "refactoring_tasks.json",
+    "diagnostics": "diagnostics.json",
+    "locator_scale_snapshot": "locator_scale.snapshot.json"
+  }
+}

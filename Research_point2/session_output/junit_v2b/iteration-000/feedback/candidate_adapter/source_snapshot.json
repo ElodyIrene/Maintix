@@ -1,0 +1,852 @@
+{
+  "schema_version": "1.0",
+  "fingerprint_policy": "analyzed_java_files_v1",
+  "source_fingerprint": "e2d8f8f86b021ccb86205673e15629695903d79bbf60d8f4ee53529968701aff",
+  "files": [
+    {
+      "relative_path": "src/main/java/junit/extensions/ActiveTestSuite.java",
+      "sha256": "f3ba528c2352b2075a554659cfb4e905158b13d858c11f88fbde13627bf36b22",
+      "size_bytes": 1783
+    },
+    {
+      "relative_path": "src/main/java/junit/extensions/RepeatedTest.java",
+      "sha256": "d290ad6423e4cf349d42b86040cec4a93813069cb12dabc03e27df86ee4ed770",
+      "size_bytes": 887
+    },
+    {
+      "relative_path": "src/main/java/junit/extensions/TestDecorator.java",
+      "sha256": "92b004a20eeaa9f1dfaefc398f21955947a010a9afd643abe72e0dc607dc267b",
+      "size_bytes": 936
+    },
+    {
+      "relative_path": "src/main/java/junit/extensions/TestSetup.java",
+      "sha256": "32822c91ff650ac60d8b3240abfd0042e1793684cfa605a81ef05af9ef530fbf",
+      "size_bytes": 1057
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/Assert.java",
+      "sha256": "70404d3ccec3cda257da9b0818baf82b7f6294c9b9b9e2a5ad5e678c65a9cb1b",
+      "size_bytes": 10824
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/AssertionFailedError.java",
+      "sha256": "1519595a211bf1c4ac5afb0441fa7ac51facddbc236bb684f2d74e446bc76737",
+      "size_bytes": 820
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/ComparisonCompactor.java",
+      "sha256": "3815ddd670fa0921922e3dc7ab43c05b0929c7f3db1ff1b1991c04b33def1bfc",
+      "size_bytes": 2673
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/ComparisonFailure.java",
+      "sha256": "9437c270d8debddf1ca650ccafc67405e2b6b63ec6432d12ad2cc69217d7f479",
+      "size_bytes": 1432
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/JUnit4TestAdapter.java",
+      "sha256": "f244e665d8eba3cebebe3c62a1a47b92de0f3a4f030fe0ed0360ff45f0c1dfc3",
+      "size_bytes": 3052
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/JUnit4TestAdapterCache.java",
+      "sha256": "f1203d70bd2a5ae468b3908fe21f3291cf4dd146dd36eb65d38712c69820d04d",
+      "size_bytes": 2524
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/JUnit4TestCaseFacade.java",
+      "sha256": "3b09f73359baeefa8cec09a37a953bfcb9d016cb20825050cf586808f7e95b97",
+      "size_bytes": 699
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/TestCase.java",
+      "sha256": "758c2f7739ad3b4ece344fc171fc07d215afde8ba7b70eb94ae85394846562a8",
+      "size_bytes": 15374
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/TestFailure.java",
+      "sha256": "abc935cc6a11753f417fdb6e07c84ada2adf1c3f0eb3d6141434bc4e3ff5adc0",
+      "size_bytes": 1629
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/TestResult.java",
+      "sha256": "b3f65efc608e1d506c3dfd249fbdf773dbd3a31430bd7a615f8d51d84cc31d60",
+      "size_bytes": 4705
+    },
+    {
+      "relative_path": "src/main/java/junit/framework/TestSuite.java",
+      "sha256": "95963319acaf1b965a891372bf9292f6edbf83b9ed58dd8e743e38688d64ab73",
+      "size_bytes": 9013
+    },
+    {
+      "relative_path": "src/main/java/junit/runner/BaseTestRunner.java",
+      "sha256": "7e145dd7e89fdd6962cd9a21abc7204a42cdbf7dab9f5fa7c0762d8c5460ab3a",
+      "size_bytes": 9764
+    },
+    {
+      "relative_path": "src/main/java/junit/runner/Version.java",
+      "sha256": "ffed9f8229475b291f4158d8909568225ce5ed2a500386d66233bccce6219230",
+      "size_bytes": 281
+    },
+    {
+      "relative_path": "src/main/java/junit/textui/ResultPrinter.java",
+      "sha256": "f7a243186c40d9cc0e073b1beea85aa236181e2b77830a1d961869f763ee4e8c",
+      "size_bytes": 4065
+    },
+    {
+      "relative_path": "src/main/java/junit/textui/TestRunner.java",
+      "sha256": "bdd766fdc2af00fb1c9343359bd34c914e21b62f700c086ecad3457fd7eadbad",
+      "size_bytes": 5872
+    },
+    {
+      "relative_path": "src/main/java/org/junit/Assert.java",
+      "sha256": "fc19ffe95f565ab6c8702ac40accb91c7caaa6b98e4dd3f6d53f2ea0193f3e7b",
+      "size_bytes": 40581
+    },
+    {
+      "relative_path": "src/main/java/org/junit/Assume.java",
+      "sha256": "c121a595084f6a9063911b389be3bd38450373db409194be9322bd0a7f5f390b",
+      "size_bytes": 6166
+    },
+    {
+      "relative_path": "src/main/java/org/junit/AssumptionViolatedException.java",
+      "sha256": "40acb8e4aa4b234d4573c0f7a4591d6c3cc3ad56ff8cfb9e13413a5757737316",
+      "size_bytes": 1436
+    },
+    {
+      "relative_path": "src/main/java/org/junit/ComparisonFailure.java",
+      "sha256": "b6a62137843df195aeaeef7343666bde5d10e1a2f8731df52fa60a7038a167be",
+      "size_bytes": 6080
+    },
+    {
+      "relative_path": "src/main/java/org/junit/Test.java",
+      "sha256": "e016206f0442aa6fb4e7f01106421eee8b50451ec7bb14a5a13830ba094c38f4",
+      "size_bytes": 4920
+    },
+    {
+      "relative_path": "src/main/java/org/junit/TestCouldNotBeSkippedException.java",
+      "sha256": "ca576604493ebd3cd08367071a0e413783d95d297892c1daf48554e28fd236bb",
+      "size_bytes": 715
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/ParallelComputer.java",
+      "sha256": "084365465e8f1182fa230667f177a14e15b3fd5795cacd131844431405a598c0",
+      "size_bytes": 2167
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/categories/Categories.java",
+      "sha256": "8c55860f880c57807d14e02f8f63366ceb7d6340a340ae7b8a2315249d3d84dc",
+      "size_bytes": 14022
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/categories/CategoryFilterFactory.java",
+      "sha256": "9c177fb000b364378f0725ee63e27fecc06158af57f53f24df5b6f520a10a7f8",
+      "size_bytes": 1799
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/categories/CategoryValidator.java",
+      "sha256": "12009a0b735da02af3149a19ecd8f7956f7539249a4881bb98494c4af6192c5e",
+      "size_bytes": 2184
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/categories/ExcludeCategories.java",
+      "sha256": "6ab107611a3f3f1a824ebec26c25ec683e8d589b73ab7bee043e4ca10df8c0d1",
+      "size_bytes": 1546
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/categories/IncludeCategories.java",
+      "sha256": "03d8c3d8c2ececd35dd35e232fdb11effc2d0390ce4f7e5cddd2d6c49c822dca",
+      "size_bytes": 1542
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/max/CouldNotReadCoreException.java",
+      "sha256": "a114c5723c6c971e587862c187af56108b52ffe5044e5d466a5445e556c87219",
+      "size_bytes": 327
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/max/MaxCore.java",
+      "sha256": "a13b1ff83c10084784e6f5a1abbec3ab3bf246127fef0df1f6ef11455aeb14ef",
+      "size_bytes": 6413
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/max/MaxHistory.java",
+      "sha256": "a2d043bf15ed5236ac66e771823308bd07f5fb6e794dee4dd731e945739c8627",
+      "size_bytes": 5516
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/results/FailureList.java",
+      "sha256": "fa5632294147545668f3239cbddf8e48eb3e2ec6edc73bf90c0ce0a2b87311cf",
+      "size_bytes": 745
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/results/PrintableResult.java",
+      "sha256": "5275bf40cde5fde43b2f0427b93c79eec4e0d51687121df759fdee793cb62ec8",
+      "size_bytes": 1824
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/results/ResultMatchers.java",
+      "sha256": "09506bb26a7e220b1831ee2689d39e3306ba3b24e5fc57f90a4fe439968840e1",
+      "size_bytes": 3108
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/runners/Enclosed.java",
+      "sha256": "c4119f87a1f970f1c693f375c06b2383817014c35e6ac52ecef09be1100dc806",
+      "size_bytes": 1512
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/ParameterSignature.java",
+      "sha256": "1948a42a48fa70ec284db3f05cd1bad3026b92c6d0b8bae83763e4a885754557",
+      "size_bytes": 4625
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/ParameterSupplier.java",
+      "sha256": "0fe46e1103884abcf7619a5d633fde33b2a856a35330b11da5ba86637ece20dd",
+      "size_bytes": 1658
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/PotentialAssignment.java",
+      "sha256": "dcb186aeac50d5187874da80a9011c34ea3f3974ca5c7a95645c809ada9fbd40",
+      "size_bytes": 1604
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/Theories.java",
+      "sha256": "5e52f4daa8fd796c9ffad9fef703d8ba1b8cc20e4a00abbb471ebefd1aa880a3",
+      "size_bytes": 13032
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/internal/AllMembersSupplier.java",
+      "sha256": "69f4369807ecf4b8f65d0883c211f56b451c31c095f099caa9e76f36399ece8a",
+      "size_bytes": 7788
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/internal/Assignments.java",
+      "sha256": "560a8a84361793ac11c7504e985b3a40b2f8e648f5146ec577734cd6adf2a69c",
+      "size_bytes": 5467
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/internal/BooleanSupplier.java",
+      "sha256": "3e4ceb79a9626e559381a665d0469b8ef849af2a79799a7c796c2fc31c0cb6cd",
+      "size_bytes": 587
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/internal/EnumSupplier.java",
+      "sha256": "3df8d30aac09161f53ef45e4a6504bada8bdd1a2f52df4b159e43603bb10ac95",
+      "size_bytes": 883
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/internal/ParameterizedAssertionError.java",
+      "sha256": "e8ff112b8def11c19d5439a7530735ae85d8c374e8ec1983c06ef96379c02465",
+      "size_bytes": 1488
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/internal/SpecificDataPointsSupplier.java",
+      "sha256": "534b50cd9b3393197a70f2096f7d055112113e20a867a8f09a06232e835e416c",
+      "size_bytes": 3411
+    },
+    {
+      "relative_path": "src/main/java/org/junit/experimental/theories/suppliers/TestedOnSupplier.java",
+      "sha256": "b91e124bb16893b3d5b4bba5f5731d596e80fb77f8ed901ccb809579b0e898f5",
+      "size_bytes": 875
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/ArrayComparisonFailure.java",
+      "sha256": "3bffda4f6ca57c36ee806050ff6e357e26d1285909d708c3eaa97dd98ad1aee2",
+      "size_bytes": 2061
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/AssumptionViolatedException.java",
+      "sha256": "27c4e49afe7f17cb0351c14e32316ab029b942391c2c0455592be41b91a54ac8",
+      "size_bytes": 5025
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/Checks.java",
+      "sha256": "1a183faae1ae87d03b7f0e25fa729fd61c8e673a6280cd4ca3f6e6643ea18487",
+      "size_bytes": 1093
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/Classes.java",
+      "sha256": "d14d09d64538997e3155bb1264241f1e086728a8f51f4e25e9ed82ea47c0bbd5",
+      "size_bytes": 1496
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/ComparisonCriteria.java",
+      "sha256": "95e72027c1d71db01b510eba570579aeb8179cf24d612b5897af3eb1431597ac",
+      "size_bytes": 5098
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/ExactComparisonCriteria.java",
+      "sha256": "01b756f9bd55536e2785c25edd54b24172ef04d168b0e3a15e8494c209f65ac4",
+      "size_bytes": 263
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/InexactComparisonCriteria.java",
+      "sha256": "bad7d5c301a3669dfc548f47560e7a3a37b9e07c3adb0da04bd60bf4528fe39e",
+      "size_bytes": 649
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/MethodSorter.java",
+      "sha256": "324b789f7abab0a9dd7a45aad5da10004c399ea2992f474229f81b130791a7b6",
+      "size_bytes": 2418
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/RealSystem.java",
+      "sha256": "1e0321e525afba60e4a889ae5c240855f6e3f1d194f4d287c45f1014cd389175",
+      "size_bytes": 323
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/SerializableMatcherDescription.java",
+      "sha256": "04ded914cc954760121bd55f1519a949226a7d8e847c0b5919c577d8e8c74008",
+      "size_bytes": 1902
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/SerializableValueDescription.java",
+      "sha256": "25444243388d555058bb373d3ce50f7150dfa9b9d8ebd3222ad0a9113deff669",
+      "size_bytes": 1475
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/TextListener.java",
+      "sha256": "f13fd512c8d9842bb53109b3606758b79652812974f820b8d3a80d6cd5ef6c14",
+      "size_bytes": 2771
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/Throwables.java",
+      "sha256": "b1d942aaef1f0aff5c938a2cfaeb5ddf31ec8fa27d56ff018cad3b9c02864823",
+      "size_bytes": 9765
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/AllDefaultPossibilitiesBuilder.java",
+      "sha256": "c2e5a35ff12f34162b5248c09e48330291bba6f31fcc0c0ffdc5cb42898f1193",
+      "size_bytes": 1726
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/AnnotatedBuilder.java",
+      "sha256": "04fc162f81dc79b3d1445f54f4d12347a3fccf69fe182a5553d79e33dbfd8e1f",
+      "size_bytes": 4267
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/IgnoredBuilder.java",
+      "sha256": "7a9784c80d9333b1b321e3b6aa3d0477260b2ed7847d83deaacc23dadf922f3c",
+      "size_bytes": 416
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/IgnoredClassRunner.java",
+      "sha256": "a337269b64161fb2a2cfb3e7e4e5e42467e7eb7093c41ff52ef75ac5b4c852e6",
+      "size_bytes": 566
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/JUnit3Builder.java",
+      "sha256": "ebbc318468243e8d8900eb441ddf3604fb8ffc6b2be9a895768e33447350297d",
+      "size_bytes": 564
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/JUnit4Builder.java",
+      "sha256": "aab4c9a420dc515ca4d7f5d80760262ae66143cf38c225f35606ef9297b6cc40",
+      "size_bytes": 333
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/NullBuilder.java",
+      "sha256": "3de062a8bc3b0ff64fb1e90cf4d7fa0001bcfbf512cc882f9aebaf3347c7c918",
+      "size_bytes": 275
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/builders/SuiteMethodBuilder.java",
+      "sha256": "957cf5b8a72a484399fa8c27aad98358399ce542165a6991ca39e952bad2f23e",
+      "size_bytes": 637
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/management/FakeRuntimeMXBean.java",
+      "sha256": "a78c27de8db42a15e6982048ec4835538144d7b0bfe02aa5a4cdfbd8f1ee02ff",
+      "size_bytes": 395
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/management/FakeThreadMXBean.java",
+      "sha256": "b972ad11fb59aa5002ad554581aced0170f7b41e116f758b0ec4bb1b4376f39c",
+      "size_bytes": 513
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/management/ManagementFactory.java",
+      "sha256": "1dc575fe1c37fa62c6f1dca3106399b9a6949705f8c9900b78c2bfa702b1d9de",
+      "size_bytes": 2367
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/management/ReflectiveRuntimeMXBean.java",
+      "sha256": "131569d351cff5f1e1893e9f08fb18df27773b521ed3baff6e4cab5f08e85032",
+      "size_bytes": 1822
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/management/ReflectiveThreadMXBean.java",
+      "sha256": "fc4f785692ca42363529fedf1d7171e89214edbda1b5378233629f167e13ab1a",
+      "size_bytes": 2755
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/matchers/StacktracePrintingMatcher.java",
+      "sha256": "8e1496566226930cdb40eda86c54c0367b4f0d5fb13d0cfff4fdf28404d1fe81",
+      "size_bytes": 1596
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/matchers/ThrowableCauseMatcher.java",
+      "sha256": "328f7f1318c924cd98b4320492816cd85509a1fe3258c6928787f67f4db6b53e",
+      "size_bytes": 1536
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/matchers/ThrowableMessageMatcher.java",
+      "sha256": "0f9eec49f88160138b0ca5a360186c2f121a3b1f19bb6f1c44ec7161c320d610",
+      "size_bytes": 1075
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/matchers/TypeSafeMatcher.java",
+      "sha256": "f128575a48aa0ea7e74e1a253628ae97b3c2a0a69c0948ede6beff055d99c100",
+      "size_bytes": 2034
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/requests/ClassRequest.java",
+      "sha256": "28d2cce1c2264c93f7a1a83fb876bbbc4575bd98a695e2a25296e0f27d7a56d7",
+      "size_bytes": 1745
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/requests/FilterRequest.java",
+      "sha256": "49921e267c9130718012c628295025794da0792d3262a2c06840fb89ed388551",
+      "size_bytes": 1418
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/requests/MemoizingRequest.java",
+      "sha256": "68b13389ca76b5690c2c01fd59ab7715c4910f5e6c23c6d2ab70efc4a0d7d102",
+      "size_bytes": 829
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/requests/OrderingRequest.java",
+      "sha256": "3bb2aa5ccc867a9623f912639d82ec7f6f16eba3f55df64f8f7d5ca0fc817ea8",
+      "size_bytes": 860
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/requests/SortingRequest.java",
+      "sha256": "63506f5bff0ebce15df3bf7728f0e40771e127b7d05cd7ece587c4fda927c1a1",
+      "size_bytes": 678
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/ClassRoadie.java",
+      "sha256": "8e33bcd88cd1c2bb2359266aca19c7325a6746a2b7f6742a7e10003ecc2cf88b",
+      "size_bytes": 2463
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/ErrorReportingRunner.java",
+      "sha256": "2c252b7eb68d1434035f5becbd9c7ae37b26e642f95a335dad010fd4de7be28e",
+      "size_bytes": 3090
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/FailedBefore.java",
+      "sha256": "73fcb3fb5117434f0c66453d1eb38bbec158ffc7e93ebdeaab4a958bd2c02229",
+      "size_bytes": 422
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/InitializationError.java",
+      "sha256": "3912af0ddce5e2f450433d78f70f2daa4f41c12535f7023d4c4aaebe1989c665",
+      "size_bytes": 931
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/JUnit38ClassRunner.java",
+      "sha256": "7448011d212c8c48984928a3064d28592ce79c13b8723fff5fde2678d8ca44cc",
+      "size_bytes": 6613
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/JUnit4ClassRunner.java",
+      "sha256": "1d4045834833fa4a5ee6c778f74c2cb8a81920b94576b001f5847529f4ba727f",
+      "size_bytes": 4849
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/MethodRoadie.java",
+      "sha256": "9cc2eb5ed65097a9a04d1252fc727f5296821f1ef0613afee858784b0768a331",
+      "size_bytes": 5610
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/MethodValidator.java",
+      "sha256": "144345393b24ba54a1f1de9e4de6366af5753095e1e74975e4b4f430654f640d",
+      "size_bytes": 3235
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/SuiteMethod.java",
+      "sha256": "5b78cbd2ecb10b892588079e632a079627fe7bea3bf0dd0933e66159becaed69",
+      "size_bytes": 1219
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/TestClass.java",
+      "sha256": "40998869ecc5f8e39c4e78fda7f4dc5f45d95b119a56d3f132af8b0da106f2c2",
+      "size_bytes": 3331
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/TestMethod.java",
+      "sha256": "53e009aba2b1f9a797007c09b7e72d88f40a6ff6d971387db102bde4626ec3f6",
+      "size_bytes": 1997
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/model/EachTestNotifier.java",
+      "sha256": "1093153dedfd0d661420ecfdc81f32156eb69675b7993049a7545509e3d9f524",
+      "size_bytes": 2389
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/model/MultipleFailureException.java",
+      "sha256": "229df61df293c13d5da23bc6e419cd03da0191473b7efdd94266072a660c24ac",
+      "size_bytes": 323
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/model/ReflectiveCallable.java",
+      "sha256": "39e76733dbc4b36c4e3424b3d2a907b3640156cbdb4c22ba8c4d71076cbc990f",
+      "size_bytes": 545
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/rules/RuleMemberValidator.java",
+      "sha256": "0790337d9e22103ed40841c8a7d739560f8b9d1d1cfd59dc1ce4990c474d2374",
+      "size_bytes": 10792
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/rules/ValidationError.java",
+      "sha256": "5986b22feaed80562e928daa4b4c60ae864e60c3297e8c97328053d09d636973",
+      "size_bytes": 470
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/statements/ExpectException.java",
+      "sha256": "ad499f2dbfd4f30745c3d2a9aaeb02e497e42102ea109dc91cda40583fafb40c",
+      "size_bytes": 1241
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/statements/Fail.java",
+      "sha256": "08be200923a7b015764805105001938a0b7f0351fe1709c5b7cb223696dd8636",
+      "size_bytes": 311
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/statements/FailOnTimeout.java",
+      "sha256": "fefc8620b7943ed99f3e990549140f60c5d418cc8ead431fac6315fdf2719a84",
+      "size_bytes": 12234
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/statements/InvokeMethod.java",
+      "sha256": "dbfd34c3cd7496d039e69dc674c2b6bbf24f27c6b3304789e61c7c5266a514b2",
+      "size_bytes": 522
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/statements/RunAfters.java",
+      "sha256": "ed8fe6c5b6be42ee8f918f85f0e645117a7f4074031c197854e2469ff7e42532",
+      "size_bytes": 1278
+    },
+    {
+      "relative_path": "src/main/java/org/junit/internal/runners/statements/RunBefores.java",
+      "sha256": "a9a9c52b21dd0348715b7a8014e7681887fd805c2f80ad7eddfd4a4b0897a916",
+      "size_bytes": 851
+    },
+    {
+      "relative_path": "src/main/java/org/junit/matchers/JUnitMatchers.java",
+      "sha256": "ea5ab719a05c0a34a68c63a0ba72807ac115966ac38baf2c04ef0908952b1412",
+      "size_bytes": 4308
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/DisableOnDebug.java",
+      "sha256": "5003ab483fd09d6a10fb7384238d6d1c94d5791edef96e741e7e19bdab8771b4",
+      "size_bytes": 4103
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/ErrorCollector.java",
+      "sha256": "ef4e8bb02b557c6e6183cb010ef78395a8f070ae36db2835b44387068b6de7f1",
+      "size_bytes": 4107
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/ExpectedException.java",
+      "sha256": "323f2da7ed2be3ead9f53bc1056d38d96e10bc57065e3b41a02d22230860a844",
+      "size_bytes": 10371
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/ExpectedExceptionMatcherBuilder.java",
+      "sha256": "683cac4ee10a566fa545f42004d6e8c88e013db0985a0a2ea3b46c0a7e396aa2",
+      "size_bytes": 1179
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/ExternalResource.java",
+      "sha256": "2530d94988c1409b1dc439d65ecccb2d82b109b52a329ab6ee845c7c733a143c",
+      "size_bytes": 2192
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/RuleChain.java",
+      "sha256": "3dda6abfc38cd7132720efacb435bfa8e2add13014f2a826c347ca452b335e9f",
+      "size_bytes": 3519
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/RunRules.java",
+      "sha256": "3221e7bd7b56084878a912e0f1335b713356270927cc76fb754a3d10d3ee09b8",
+      "size_bytes": 762
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/Stopwatch.java",
+      "sha256": "737f6fe6ded6f05c4b74c21292f0c08c9cfe7abdf8aad56c9e1942ea0d7ace07",
+      "size_bytes": 5259
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/TemporaryFolder.java",
+      "sha256": "5ed201a64591e1c858c236fe7f6483e41452e70e25d9b6eeda9139cbeedc1db4",
+      "size_bytes": 11990
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/TestName.java",
+      "sha256": "77be0643695e4a96ae467f57d9af385811088c661e0f909be130e10fb5310284",
+      "size_bytes": 837
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/TestWatcher.java",
+      "sha256": "9ae87e79b86803c8a449d8f6e090849ca2f30a2040239f1b963945a150a8a255",
+      "size_bytes": 5069
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/TestWatchman.java",
+      "sha256": "1b27276b8f64f8768c812ae3b0255611c0e48f6298da9c527f6174076bd4fc4e",
+      "size_bytes": 2419
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/Timeout.java",
+      "sha256": "0a2ac4504bd2318988125e4d74c4602dff43018cdd3cdf2e28fdf28e0484f01e",
+      "size_bytes": 7081
+    },
+    {
+      "relative_path": "src/main/java/org/junit/rules/Verifier.java",
+      "sha256": "533fdf0c806c2991bc13259b519a4efb404c5ff9c3f7b70785e2bb271bd38821",
+      "size_bytes": 1258
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/Computer.java",
+      "sha256": "2c5ef67fd0fbe8292da61228ed1a28f100810d666b7f166c78978fe93793878a",
+      "size_bytes": 1663
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/Description.java",
+      "sha256": "46396f0dab22f8dcf7beba65b5ab0ca31d6c80026003f111c72b4076b87eaf10",
+      "size_bytes": 12298
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/FilterFactories.java",
+      "sha256": "d7195f7b62833a62d2bf4b11a95b0bb80a004351723b76d133f75606c4276a82",
+      "size_bytes": 3044
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/FilterFactory.java",
+      "sha256": "9eb596c335c920348a4b6ef52b9eec8402ac72df785b497b715906a08d7df7a4",
+      "size_bytes": 770
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/FilterFactoryParams.java",
+      "sha256": "203c1502db445bc47aeb063e4ddec0d73f60080d830b8d0e58110178d5eca40f",
+      "size_bytes": 610
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/JUnitCommandLineParseResult.java",
+      "sha256": "233dbe7e1e5da80aacec3092bdf2a102d652c85909c2ae6ceeb0a18a46bd7cb1",
+      "size_bytes": 4715
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/JUnitCore.java",
+      "sha256": "6bab766a099a9d3b84c602c0ec0e2f4fc81c22c9b0424fcf6a2c54340f44f84a",
+      "size_bytes": 5843
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/OrderWithValidator.java",
+      "sha256": "e93ac0f66c23484c179f8bb43d10b80e6083f2fe00e89f5ebf24236558f929c0",
+      "size_bytes": 1128
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/Request.java",
+      "sha256": "dff479b88668b5f9808834408e892a9bc292669cb9181f4eee3a3061bebe2e71",
+      "size_bytes": 7592
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/Result.java",
+      "sha256": "8456bdf8f03d3ca735a208122db3a7a727c3af26228d4d89ac7be3b7cfaf94ed",
+      "size_bytes": 7400
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/Runner.java",
+      "sha256": "799dfd3c5e42e2427999b43ad2967d11a7d6eacca5105049e0a4e0fc6baf7647",
+      "size_bytes": 1520
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/Alphanumeric.java",
+      "sha256": "ffb870467159eb2d75413d0f331f2043dc149a077593c9c7f8764664af343fe9",
+      "size_bytes": 654
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/Filter.java",
+      "sha256": "32255cfddb15acc09414252c9d89d4c974ef8abfafab7619f5e63e2977cf9633",
+      "size_bytes": 3946
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/InvalidOrderingException.java",
+      "sha256": "50e9e126bfd2fb1d7a0a616c44d2626e390836c4c3527bd80a8f91cbfe71695d",
+      "size_bytes": 500
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/NoTestsRemainException.java",
+      "sha256": "9973862a13e70a656f1542a007424ce1690d50723b3496be670b9b8974216abe",
+      "size_bytes": 233
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/Orderer.java",
+      "sha256": "0170d8fed77327391c854da1871353e11809e78bafdeaf0bc3509f8e74a40e58",
+      "size_bytes": 1834
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/Ordering.java",
+      "sha256": "054e677df119c6418c26f2bd833fde8a97f80c9839e5ad714ed6419e5712ffb0",
+      "size_bytes": 5947
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/manipulation/Sorter.java",
+      "sha256": "4f077813ea70159ef2f4390120330d679250df0184bf081c8f45042deea6538a",
+      "size_bytes": 2609
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/notification/Failure.java",
+      "sha256": "23e81c8a24ac5d613ff21a632ebf060682a6214726fe55751c7e2aacf5935385",
+      "size_bytes": 2666
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/notification/RunListener.java",
+      "sha256": "292f706d6fa437aa2f5cf6251ed5721c7e321febce5c23c1da160330af6eeedc",
+      "size_bytes": 6004
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/notification/RunNotifier.java",
+      "sha256": "6f6c16a2d7c6da1c1f4fafe722665e8730cbbade7c1f41d0d0d646a1f85d6e8b",
+      "size_bytes": 8538
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/notification/StoppedByUserException.java",
+      "sha256": "cc4ff42b7a13182f969a53a1e3fe3feb23c63977557121e8d2ac46650bc4f3f8",
+      "size_bytes": 392
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runner/notification/SynchronizedRunListener.java",
+      "sha256": "296df725f9660211c03f107e61824ddc7655b1a4b1263184f8e7c25799a0efe7",
+      "size_bytes": 3841
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/AllTests.java",
+      "sha256": "ae5e8cf58fe1e063699051363e4f318e42d23491803970b6967b8002e475e473",
+      "size_bytes": 611
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/BlockJUnit4ClassRunner.java",
+      "sha256": "218ac2f796567bcc7fb53a133e8fb675e037cbbc534900c0541a91c8c077ad12",
+      "size_bytes": 18113
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/JUnit4.java",
+      "sha256": "8aa2d062383f2a4a8faf25ea71b89ac8d0ea401c8853508d2140b169e5a64f79",
+      "size_bytes": 938
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/Parameterized.java",
+      "sha256": "83bb889337cb0ef2c5bb9b33070383695911d78c29c44891fbe7134af0a2f35e",
+      "size_bytes": 19574
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "sha256": "d34230c695007a62a005c0fb01adf966f5f60af55a814b2d5be1f22ff78a1680",
+      "size_bytes": 21906
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/RuleContainer.java",
+      "sha256": "1d41f022613b71c881685fb4527e23f56301f21bd608ac74aa7ab53e735c3d42",
+      "size_bytes": 3662
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/Suite.java",
+      "sha256": "7e05e6c14f3edf010b8ff13462a1f8bc57c4652d6e1f1bc5efc20c86ab2c9d4d",
+      "size_bytes": 4574
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/FrameworkField.java",
+      "sha256": "4ee1c641283d1ae3188425e5d019ffd3d8248ed29ef4762b7323e7cf70826c09",
+      "size_bytes": 2496
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/FrameworkMember.java",
+      "sha256": "c21dac4b8b978ce961ca26270fead90d214e8aa0257f3dd5f1e3d3af8d8aa5c8",
+      "size_bytes": 1756
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/FrameworkMethod.java",
+      "sha256": "3eb3da5611416c1ecb6431b9cd387005e83496899283a85ada5994b9783ab834",
+      "size_bytes": 6460
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/InitializationError.java",
+      "sha256": "974823819c2a5eb62063b17d6a74b9a8664051078d9bdb72c20f01453e410f61",
+      "size_bytes": 1205
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/InvalidTestClassError.java",
+      "sha256": "3609557ea35e0a56c51e1fa9e359b69ea2eadce3c317d1db578d8bddaee85988",
+      "size_bytes": 1187
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/MultipleFailureException.java",
+      "sha256": "159e3219c7afbb3db3b2daf113f00aec72f46faa1bea5e69a8e7f27b24f350ff",
+      "size_bytes": 3256
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/NoGenericTypeParametersValidator.java",
+      "sha256": "08f377f647cd1e820a7909af09b5845cd1509d2c4ba2f9027e5e21cd871df92b",
+      "size_bytes": 2193
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/RunnerBuilder.java",
+      "sha256": "1569828bcfdce7984b2aec4d990684ec20fe20a2cac73fcb5f0b1ffe7983045c",
+      "size_bytes": 4413
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/Statement.java",
+      "sha256": "40c5eeee2382cf91da8dc5377d88e890a07f24cf627a67a49199c31a161be21b",
+      "size_bytes": 346
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/TestClass.java",
+      "sha256": "48bce8f1ff282dce30cd654b4de17fc8f223ef4b726d20bd71224b588e22ec2c",
+      "size_bytes": 13005
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/model/TestTimedOutException.java",
+      "sha256": "4c70ffce014c38d64e7f3649e20e54b2eec87fe50d82ef2ae3a132cedb6a8a8a",
+      "size_bytes": 1135
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java",
+      "sha256": "b881cb4fcc72c1da4a97edd249a4ca5fc52e0729b9af03d6395d16321471e524",
+      "size_bytes": 8679
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParametersFactory.java",
+      "sha256": "236ad5f061293de9250401e215d79ad2b3ae5659dc3b1863ead250dc109b849a",
+      "size_bytes": 544
+    },
+    {
+      "relative_path": "src/main/java/org/junit/runners/parameterized/TestWithParameters.java",
+      "sha256": "75b648b10a62f7bc63a367389133342c093a380b071f27120bf08b6f3aa372f3",
+      "size_bytes": 2105
+    },
+    {
+      "relative_path": "src/main/java/org/junit/validator/AnnotationValidator.java",
+      "sha256": "5afa35d17f2ab3b0c34a61540ba89e28e58720b4ed089dd218738e3c7137dbc1",
+      "size_bytes": 1666
+    },
+    {
+      "relative_path": "src/main/java/org/junit/validator/AnnotationValidatorFactory.java",
+      "sha256": "3747978686ca69f0dedd02f9e909ebdb62666ae83de639b3ca71adef99e3b5dc",
+      "size_bytes": 1427
+    },
+    {
+      "relative_path": "src/main/java/org/junit/validator/AnnotationsValidator.java",
+      "sha256": "91a9d22032569833f115c3e0f0b12a92c2a00953e370e29e9841639eebf5170d",
+      "size_bytes": 4651
+    },
+    {
+      "relative_path": "src/main/java/org/junit/validator/PublicClassValidator.java",
+      "sha256": "73a2d601e62c800a23237c797220ab435a9e6c687783a3d7da718f8e8069dc06",
+      "size_bytes": 986
+    }
+  ]
+}

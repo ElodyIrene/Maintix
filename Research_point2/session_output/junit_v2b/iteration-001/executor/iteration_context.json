@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0",
+  "feedback_id": "feedback-000",
+  "decision": "revise",
+  "next_baseline": {
+    "source_root": "C:\\Users\\22503\\Desktop\\Source_code\\test_repo\\Junit",
+    "source_fingerprint": "e98528218f1c44a67d1509f7f020b768febb15e01fcf9ee4837145f86d429bab",
+    "selection_reason": "rejected_keep_retained_baseline"
+  },
+  "guidance": {
+    "focus_metric_ids": [
+      "MPC",
+      "DAC",
+      "LCOM",
+      "CBO"
+    ],
+    "avoid_patterns": [
+      "避免重复上一轮被拒绝的修改策略"
+    ],
+    "max_edit_scope": "target_file_only"
+  }
+}

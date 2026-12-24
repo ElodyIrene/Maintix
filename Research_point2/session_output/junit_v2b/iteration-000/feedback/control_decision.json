@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0",
+  "candidate_id": "candidate-locator-0001",
+  "candidate_decision": "rejected",
+  "candidate_reasons": [
+    "single_target_regression_over_limit"
+  ],
+  "session_decision": "continue_quality_reoptimization",
+  "session_reason": "single_target_regression_over_limit",
+  "next_baseline": {
+    "type": "unchanged"
+  },
+  "policy_fingerprint": "c5fe6c0d493769402b3a2a9e41e86ead4b9a6381ab1cfa1f81fca700c036f79d",
+  "counters": {
+    "behavior_repairs": 0,
+    "quality_iterations": 0,
+    "stagnation": 0
+  }
+}

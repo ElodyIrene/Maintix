@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "status": "success",
+  "statistics": {
+    "metric_classes": 167,
+    "enre_class_nodes": 285,
+    "matched_classes": 167,
+    "unmatched_enre_classes": 113,
+    "unmatched_metric_classes": 0,
+    "raw_enre_entities": 5642,
+    "raw_enre_cells": 9525,
+    "class_dependency_edges": 433
+  },
+  "warnings": [
+    {
+      "code": "DUPLICATE_FQN_ENRE",
+      "message": "ENRE 中同名 Class 有多个节点（未匹配度量）",
+      "class_fqn": "org.junit.internal.MethodSorter.Anonymous_Class",
+      "count": 2
+    },
+    {
+      "code": "DUPLICATE_FQN_ENRE",
+      "message": "ENRE 中同名 Class 有多个节点（未匹配度量）",
+      "class_fqn": "org.junit.internal.Throwables.State.Anonymous_Class",
+      "count": 4
+    },
+    {
+      "code": "DUPLICATE_FQN_ENRE",
+      "message": "ENRE 中同名 Class 有多个节点（未匹配度量）",
+      "class_fqn": "org.junit.runner.Computer.getSuite.Anonymous_Class",
+      "count": 2
+    },
+    {
+      "code": "UNMATCHED_ENRE_CLASSES",
+      "message": "静态分析存在没有对应类度量的节点；不构造缺失数值",
+      "count": 113
+    },
+    {
+      "code": "EXCLUDED_RELATIONS",
+      "message": "部分 ENRE 关系类型未作为类间依赖（归属/未知语义）",
+      "counts": {
+        "Annotate": 4,
+        "Call non-dynamic": 17,
+        "Cast": 33,
+        "Contain": 458,
+        "Define": 2595,
+        "Modify": 42,
+        "Override": 171,
+        "Parameter": 1645,
+        "Reflect": 37,
+        "Set": 987,
+        "Typed": 739,
+        "UseVar": 608,
+        "arguments": 1010,
+        "bindVar": 344
+      }
+    },
+    {
+      "code": "SELF_LOOP_DROPPED",
+      "message": "类内自环依赖被忽略",
+      "count": 780
+    },
+    {
+      "code": "UNRESOLVED_DEP_ENDPOINT",
+      "message": "部分依赖端点无法解析到类",
+      "count": 569
+    }
+  ],
+  "errors": []
+}

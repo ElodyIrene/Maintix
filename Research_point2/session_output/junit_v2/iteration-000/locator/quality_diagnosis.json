@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "project_summary": {
+    "mmi_score": 6.850795773047165,
+    "loss_total": 0.3149204226952831,
+    "consistency_delta": -4.440892098500626e-16
+  },
+  "dimensions": [
+    {
+      "name": "inheritance",
+      "weight_sum": 0.2366779432915696,
+      "loss_contribution": 0.2366779432915696,
+      "normalized_gap": 1.0,
+      "loss_share": 0.7515484110745625,
+      "priority_rank": 1
+    },
+    {
+      "name": "coupling",
+      "weight_sum": 0.4530643920389946,
+      "loss_contribution": 0.04530643920389947,
+      "normalized_gap": 0.10000000000000002,
+      "loss_share": 0.14386631014952614,
+      "priority_rank": 2
+    },
+    {
+      "name": "encapsulation",
+      "weight_sum": 0.07714368717392907,
+      "loss_contribution": 0.01782661842009913,
+      "normalized_gap": 0.23108330795632087,
+      "loss_share": 0.05660673978374582,
+      "priority_rank": 3
+    },
+    {
+      "name": "cohesion",
+      "weight_sum": 0.10832680466118315,
+      "loss_contribution": 0.010832680466118315,
+      "normalized_gap": 0.1,
+      "loss_share": 0.03439815167719375,
+      "priority_rank": 4
+    },
+    {
+      "name": "size_complexity",
+      "weight_sum": 0.12478717283432364,
+      "loss_contribution": 0.004276741313596607,
+      "normalized_gap": 0.03427228309174625,
+      "loss_share": 0.013580387314971885,
+      "priority_rank": 5
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "PF",
+      "scope": "project",
+      "quality_dimension": "inheritance",
+      "score": 0,
+      "weight": 0.14647128228465825,
+      "gap": 1.0,
+      "loss": 0.14647128228465825,
+      "original_metric_value": 0.1355,
+      "project_feature_value": 0.1355
+    },
+    {
+      "metric_id": "NOP",
+      "scope": "class",
+      "quality_dimension": "inheritance",
+      "score": 0,
+      "weight": 0.09020666100691134,
+      "gap": 1.0,
+      "loss": 0.09020666100691134,
+      "original_metric_value": 0.0,
+      "project_feature_value": 0.0
+    },
+    {
+      "metric_id": "CF",
+      "scope": "project",
+      "quality_dimension": "coupling",
+      "score": 9,
+      "weight": 0.16470199104695635,
+      "gap": 0.1,
+      "loss": 0.016470199104695635,
+      "original_metric_value": 0.0173,
+      "project_feature_value": 0.0173
+    },
+    {
+      "metric_id": "DAC",
+      "scope": "class",
+      "quality_dimension": "coupling",
+      "score": 9,
+      "weight": 0.10552709628310103,
+      "gap": 0.1,
+      "loss": 0.010552709628310104,
+      "original_metric_value": 0.012,
+      "project_feature_value": 0.012
+    },
+    {
+      "metric_id": "MPC",
+      "scope": "class",
+      "quality_dimension": "coupling",
+      "score": 9,
+      "weight": 0.10426784766945638,
+      "gap": 0.1,
+      "loss": 0.010426784766945639,
+      "original_metric_value": 0.012,
+      "project_feature_value": 0.012
+    },
+    {
+      "metric_id": "CBO",
+      "scope": "class",
+      "quality_dimension": "coupling",
+      "score": 9,
+      "weight": 0.07856745703948088,
+      "gap": 0.1,
+      "loss": 0.007856745703948089,
+      "original_metric_value": 0.0479,
+      "project_feature_value": 0.0479
+    },
+    {
+      "metric_id": "MHF",
+      "scope": "project",
+      "quality_dimension": "encapsulation",
+      "score": 7,
+      "weight": 0.050561248513531123,
+      "gap": 0.3,
+      "loss": 0.015168374554059337,
+      "original_metric_value": 0.3137,
+      "project_feature_value": 0.3137
+    },
+    {
+      "metric_id": "AHF",
+      "scope": "project",
+      "quality_dimension": "encapsulation",
+      "score": 9,
+      "weight": 0.026582438660397945,
+      "gap": 0.1,
+      "loss": 0.002658243866039795,
+      "original_metric_value": 0.9186,
+      "project_feature_value": 0.9186
+    },
+    {
+      "metric_id": "LCOM",
+      "scope": "class",
+      "quality_dimension": "cohesion",
+      "score": 9,
+      "weight": 0.10832680466118315,
+      "gap": 0.1,
+      "loss": 0.010832680466118315,
+      "original_metric_value": 0.024,
+      "project_feature_value": 0.024
+    },
+    {
+      "metric_id": "Avg_CCN",
+      "scope": "project",
+      "quality_dimension": "size_complexity",
+      "score": 9,
+      "weight": 0.04276741313596607,
+      "gap": 0.1,
+      "loss": 0.004276741313596607,
+      "original_metric_value": 1.6357,
+      "project_feature_value": 1.6357
+    },
+    {
+      "metric_id": "NOF",
+      "scope": "class",
+      "quality_dimension": "size_complexity",
+      "score": 10,
+      "weight": 0.08201975969835756,
+      "gap": 0.0,
+      "loss": 0.0,
+      "original_metric_value": 0.0,
+      "project_feature_value": 0.0
+    }
+  ],
+  "selected_dimensions": [
+    "inheritance"
+  ],
+  "selected_dimension_fallback": false,
+  "key_metric_ids": [
+    "PF",
+    "NOP"
+  ]
+}

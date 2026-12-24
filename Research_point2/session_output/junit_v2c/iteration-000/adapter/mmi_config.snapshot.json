@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "parameter_source": "provided_frozen_csv",
+  "parameter_fingerprint": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83",
+  "files": [
+    {
+      "name": "thresholds.csv",
+      "sha256": "f2f037b8a914e82d6ed1b7e8169596b9aae5ba0155d3ad230393462d9f4f3f67"
+    },
+    {
+      "name": "weights.csv",
+      "sha256": "0156f9a8ba0ca842fc2c8e6247a3914657ccc08570bc93a2863cec62168b38f7"
+    },
+    {
+      "name": "score_table.csv",
+      "sha256": "b7e6f6d796cb4443a55c4a8a2e8b5bb4a152563c421d6639409f70eaa5d33c6e"
+    }
+  ],
+  "core_metrics": [
+    {
+      "metric_id": "CF",
+      "scope": "project",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": null,
+      "weight": 0.16470199104695635,
+      "score_table_ref": "CF"
+    },
+    {
+      "metric_id": "MHF",
+      "scope": "project",
+      "direction": "higher_is_better",
+      "quality_dimension": null,
+      "threshold": null,
+      "weight": 0.050561248513531123,
+      "score_table_ref": "MHF"
+    },
+    {
+      "metric_id": "AHF",
+      "scope": "project",
+      "direction": "higher_is_better",
+      "quality_dimension": null,
+      "threshold": null,
+      "weight": 0.026582438660397945,
+      "score_table_ref": "AHF"
+    },
+    {
+      "metric_id": "PF",
+      "scope": "project",
+      "direction": "higher_is_better",
+      "quality_dimension": null,
+      "threshold": null,
+      "weight": 0.14647128228465825,
+      "score_table_ref": "PF"
+    },
+    {
+      "metric_id": "Avg_CCN",
+      "scope": "project",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": null,
+      "weight": 0.04276741313596607,
+      "score_table_ref": "Avg_CCN"
+    },
+    {
+      "metric_id": "CBO",
+      "scope": "class",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": 9.0,
+      "weight": 0.07856745703948088,
+      "score_table_ref": "CBO"
+    },
+    {
+      "metric_id": "NOF",
+      "scope": "class",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": 9.0,
+      "weight": 0.08201975969835756,
+      "score_table_ref": "NOF"
+    },
+    {
+      "metric_id": "NOP",
+      "scope": "class",
+      "direction": "higher_is_better",
+      "quality_dimension": null,
+      "threshold": 0.0,
+      "weight": 0.09020666100691134,
+      "score_table_ref": "NOP"
+    },
+    {
+      "metric_id": "LCOM",
+      "scope": "class",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": 496.0,
+      "weight": 0.10832680466118315,
+      "score_table_ref": "LCOM"
+    },
+    {
+      "metric_id": "DAC",
+      "scope": "class",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": 8.0,
+      "weight": 0.10552709628310103,
+      "score_table_ref": "DAC"
+    },
+    {
+      "metric_id": "MPC",
+      "scope": "class",
+      "direction": "lower_is_better",
+      "quality_dimension": null,
+      "threshold": 44.0,
+      "weight": 0.10426784766945638,
+      "score_table_ref": "MPC"
+    }
+  ],
+  "metadata_provenance": {
+    "metric_names": "existing_score_implementation",
+    "dimension_labels": "not_verified_in_repository",
+    "refactoring_advice": "not_required_in_adapter"
+  }
+}

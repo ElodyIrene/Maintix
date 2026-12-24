@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "task_id": "locator-0001",
+  "target_entity_id": "class:org.junit.runners.ParentRunner",
+  "strategy": "extract_private_helper",
+  "quality_evidence_ids": [
+    "MPC",
+    "DAC",
+    "LCOM",
+    "CBO"
+  ],
+  "rationale": "ParentRunner 的 MPC、DAC、LCOM、CBO 均异常，主要问题集中在子节点过滤、排序、排序器应用以及类级规则收集等协作流程。当前 scope_mode=target_file_only 且 allow_new_files=false，不能采用 extract_class、move_method 等跨文件策略。选择在 ParentRunner.java 内提取私有辅助方法，保持 public/protected API、子类扩展点、锁与 volatile 语义不变，同时缩短复杂方法并集中重复的跨对象交互步骤。该改动属于结构整理，不承诺 MPC、DAC、LCOM、CBO 或 MMI+ 必然提升。",
+  "steps": [
+    {
+      "step_id": "step-1",
+      "action": "在 filter(Filter) 中提取私有辅助方法，封装单个子节点的 shouldRun 判断、filter.apply 调用以及 NoTestsRemainException 时是否移除子节点的判断；filter 主方法仅保留加锁、遍历、更新 filteredChildren 和空结果异常处理。",
+      "target_methods": [
+        "filter",
+        "shouldRun"
+      ],
+      "behavior_preservation": "保持原有遍历顺序、filter.apply 调用次数、NoTestsRemainException 处理、childrenLock 的 lock/finally unlock 以及 filteredChildren 的不可变包装和空列表异常语义。"
+    },
+    {
+      "step_id": "step-2",
+      "action": "在 order(Orderer) 中提取两个私有辅助方法：一个按 Description 建立 LinkedHashMap<Description, List<T>> 并在原循环位置调用 orderer.apply(child)，另一个按 orderer.order 返回的 Description 顺序还原子节点列表。",
+      "target_methods": [
+        "order"
+      ],
+      "behavior_preservation": "保留 shouldNotReorder 的提前返回、重复 Description 的分组与还原顺序、orderer.apply 和 orderer.order 的调用顺序、InvalidOrderingException 传播以及锁释放语义。"
+    },
+    {
+      "step_id": "step-3",
+      "action": "将 ClassRuleCollector.getOrderedRules() 中按 RuleContainer.RuleEntry 排序并转换为 List<TestRule> 的流程提取为私有辅助方法，getOrderedRules 仅委托该方法。",
+      "target_methods": [
+        "classRules",
+        "ClassRuleCollector.getOrderedRules"
+      ],
+      "behavior_preservation": "继续使用 RuleContainer.ENTRY_COMPARATOR，保持原有排序、类型转换、返回列表顺序和 ClassRule 收集顺序，不改变 classRules() 的 protected 签名。"
+    },
+    {
+      "step_id": "step-4",
+      "action": "对上述编辑进行静态自审，核对方法签名、泛型、异常声明、匿名内部类捕获、锁范围和所有子类扩展点；仅报告可验证的结构变化，不假定编译、测试或指标改善已经通过。",
+      "target_methods": [
+        "filter",
+        "order",
+        "classRules",
+        "run",
+        "getDescription"
+      ],
+      "behavior_preservation": "确认 ParentRunner 对 BlockJUnit4ClassRunner、Suite、ParallelComputer 等现有调用方的 API 和运行语义保持不变。"
+    }
+  ],
+  "required_read_paths": [
+    "src/main/java/org/junit/runners/ParentRunner.java",
+    "src/main/java/org/junit/runners/BlockJUnit4ClassRunner.java",
+    "src/main/java/org/junit/runners/Suite.java",
+    "src/main/java/org/junit/experimental/ParallelComputer.java"
+  ],
+  "requested_write_paths": [
+    "src/main/java/org/junit/runners/ParentRunner.java"
+  ],
+  "requires_scope_approval": false,
+  "expected_quality_effect": "预期降低 filter、order 和类级规则收集流程的方法级复杂度，减少主流程中的跨对象交互细节并提高局部内聚性；对 MPC、DAC、LCOM、CBO 的实际影响需重新测量，不能保证异常消除或 MMI+ 提升。",
+  "behavioral_risks": [
+    "filter 辅助方法若改变异常捕获位置，可能改变 NoTestsRemainException 的移除语义。",
+    "order 辅助方法若改变 LinkedHashMap 分组、orderer.apply 调用时机或列表还原顺序，可能改变测试执行顺序。",
+    "移动锁内代码时必须避免把 getFilteredChildren、filteredChildren 更新或异常处理移到锁外。",
+    "ClassRuleCollector 的排序和转换若改变比较器或转换顺序，可能改变 ClassRule 应用顺序。",
+    "不得修改 public/protected 方法签名、createTestClass 等弃用扩展点或 setScheduler 行为。"
+  ],
+  "abstain_reason": null
+}

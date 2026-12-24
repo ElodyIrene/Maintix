@@ -1,0 +1,607 @@
+{
+  "schema_version": "1.0",
+  "metrics": [
+    {
+      "metric_id": "CF",
+      "scope": "project",
+      "quality_dimension": "coupling",
+      "direction": "lower_is_better",
+      "class_threshold": null,
+      "threshold_comparator": null,
+      "raw_metric_key": null,
+      "refactoring_advice": "划分职责明确的模块；依赖倒置；消除循环耦合。",
+      "result_indication": "越小越好",
+      "weight": 0.16470199104695635,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "耦合因子",
+        "problem_meaning": "耦合因子偏高时通常属于结构性问题。",
+        "result_indication": "越小越好",
+        "trigger_policy": "not_direct",
+        "default_risk": "high",
+        "summary": "划分职责明确的模块；依赖倒置；消除循环耦合。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "划分职责明确的模块",
+                "strategy_key": "modularize"
+              },
+              {
+                "action": "依赖倒置",
+                "strategy_key": "dependency_inversion"
+              },
+              {
+                "action": "消除循环耦合",
+                "strategy_key": "modularize"
+              },
+              {
+                "action": "限制跨模块直接依赖",
+                "strategy_key": "modularize"
+              }
+            ],
+            "checks": [],
+            "pitfalls": [
+              "不应把项目级耦合问题简单归因给某一个类"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "MHF",
+      "scope": "project",
+      "quality_dimension": "encapsulation",
+      "direction": "higher_is_better",
+      "class_threshold": null,
+      "threshold_comparator": null,
+      "raw_metric_key": null,
+      "refactoring_advice": "隐藏无需外部访问的方法；提取最小必要接口；分离内部实现职责。",
+      "result_indication": "适度偏大",
+      "weight": 0.050561248513531123,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "方法隐藏因子",
+        "problem_meaning": "方法隐藏不足时，可能意味着公开行为过多。",
+        "result_indication": "适度偏大",
+        "trigger_policy": "not_direct",
+        "default_risk": "high",
+        "summary": "隐藏无需外部访问的方法；提取最小必要接口；分离内部实现职责。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "隐藏无需外部访问的方法",
+                "strategy_key": "hide_public_members"
+              },
+              {
+                "action": "提取最小必要接口",
+                "strategy_key": "extract_interface"
+              },
+              {
+                "action": "分离内部实现职责",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "收窄不稳定的公开 API",
+                "strategy_key": "hide_public_members"
+              }
+            ],
+            "checks": [
+              "全局检查调用点",
+              "检查反射、框架回调和继承扩展"
+            ],
+            "pitfalls": []
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "AHF",
+      "scope": "project",
+      "quality_dimension": "encapsulation",
+      "direction": "higher_is_better",
+      "class_threshold": null,
+      "threshold_comparator": null,
+      "raw_metric_key": null,
+      "refactoring_advice": "封装非公开字段；封装可变集合；用受控访问操作维护状态。",
+      "result_indication": "越大越好，通常接近100%",
+      "weight": 0.026582438660397945,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "属性隐藏因子",
+        "problem_meaning": "属性隐藏不足通常意味着状态封装较弱。",
+        "result_indication": "越大越好，通常接近 100%",
+        "trigger_policy": "not_direct",
+        "default_risk": "medium_high",
+        "summary": "封装非公开字段；封装可变集合；用受控访问操作维护状态。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "封装非公开字段",
+                "strategy_key": "encapsulate_field"
+              },
+              {
+                "action": "封装可变集合",
+                "strategy_key": "encapsulate_field"
+              },
+              {
+                "action": "使用受控业务操作维护状态",
+                "strategy_key": "encapsulate_field"
+              },
+              {
+                "action": "限制外部直接修改内部状态",
+                "strategy_key": "encapsulate_field"
+              }
+            ],
+            "checks": [
+              "检查序列化、ORM、依赖注入和反射访问"
+            ],
+            "pitfalls": []
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "PF",
+      "scope": "project",
+      "quality_dimension": "inheritance",
+      "direction": "higher_is_better",
+      "class_threshold": null,
+      "threshold_comparator": null,
+      "raw_metric_key": null,
+      "refactoring_advice": "以多态替代稳定类型条件判断；提取共同接口；多态过度复杂时改用策略组合。",
+      "result_indication": "适中为好",
+      "weight": 0.14647128228465825,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "多态因子",
+        "problem_meaning": "多态使用程度需要结合实际结构判断。",
+        "result_indication": "适中为好",
+        "trigger_policy": "not_direct",
+        "default_risk": "high",
+        "summary": "以多态替代稳定类型条件判断；提取共同接口；多态过度复杂时改用策略组合。",
+        "cases": [
+          {
+            "case_id": "under_used",
+            "condition": "多态不足时",
+            "advice": [
+              {
+                "action": "检查稳定类型条件是否适合多态替代",
+                "strategy_key": "replace_conditional_with_polymorphism"
+              },
+              {
+                "action": "提取真正共同的接口",
+                "strategy_key": "extract_interface"
+              }
+            ],
+            "checks": [],
+            "pitfalls": []
+          },
+          {
+            "case_id": "over_used",
+            "condition": "多态过度时",
+            "advice": [
+              {
+                "action": "检查是否存在过度抽象",
+                "strategy_key": "collapse_hierarchy"
+              },
+              {
+                "action": "将复杂多态结构改为策略或组合",
+                "strategy_key": "replace_inheritance_with_composition"
+              },
+              {
+                "action": "合并无价值的层次",
+                "strategy_key": "collapse_hierarchy"
+              }
+            ],
+            "checks": [],
+            "pitfalls": []
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "Avg_CCN",
+      "scope": "project",
+      "quality_dimension": "size_complexity",
+      "direction": "lower_is_better",
+      "class_threshold": null,
+      "threshold_comparator": null,
+      "raw_metric_key": null,
+      "refactoring_advice": "提取复杂方法；以卫语句减少嵌套；在适合的情况下以多态替代分支。",
+      "result_indication": "越小越好",
+      "weight": 0.04276741313596607,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "（平均）圈复杂度",
+        "problem_meaning": "复杂度偏高通常适合优先进行低风险局部重构。",
+        "result_indication": "越小越好",
+        "trigger_policy": "not_direct",
+        "default_risk": null,
+        "summary": "提取复杂方法；以卫语句减少嵌套；在适合的情况下以多态替代分支。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "提取复杂方法中的独立步骤",
+                "strategy_key": "extract_private_helper",
+                "risk": "low"
+              },
+              {
+                "action": "使用 Guard Clause 减少嵌套",
+                "strategy_key": "guard_clause",
+                "risk": "low"
+              },
+              {
+                "action": "简化复杂布尔表达式",
+                "strategy_key": "simplify_conditionals",
+                "risk": "low_medium"
+              },
+              {
+                "action": "拆分复杂条件判断",
+                "strategy_key": "simplify_conditionals",
+                "risk": "low_medium"
+              },
+              {
+                "action": "在存在稳定类型分支时考虑多态替代",
+                "strategy_key": "replace_conditional_with_polymorphism",
+                "risk": "high"
+              }
+            ],
+            "checks": [
+              "保持短路逻辑",
+              "保持异常路径",
+              "保持副作用和执行顺序"
+            ],
+            "pitfalls": []
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "CBO",
+      "scope": "class",
+      "quality_dimension": "coupling",
+      "direction": "lower_is_better",
+      "class_threshold": 9.0,
+      "threshold_comparator": ">",
+      "raw_metric_key": "CBO",
+      "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。",
+      "result_indication": "越小越好",
+      "weight": 0.07856745703948088,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "对象间的耦合，对与某个类耦合的类的计数",
+        "problem_meaning": "偏高通常表示类之间耦合较强。",
+        "result_indication": "越小越好",
+        "trigger_policy": "direct",
+        "default_risk": "medium_high",
+        "summary": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。",
+        "cases": [
+          {
+            "case_id": "elevated",
+            "condition": "取值偏高时",
+            "advice": [
+              {
+                "action": "删除不必要依赖",
+                "strategy_key": "remove_dead_code"
+              },
+              {
+                "action": "移动方法到更合适的职责类",
+                "strategy_key": "move_method"
+              },
+              {
+                "action": "提取独立职责",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "消除双向依赖",
+                "strategy_key": "dependency_inversion"
+              },
+              {
+                "action": "在适合的情况下依赖抽象而非具体实现",
+                "strategy_key": "extract_interface"
+              },
+              {
+                "action": "将过度集中的协调职责拆分",
+                "strategy_key": "extract_class"
+              }
+            ],
+            "checks": [
+              "检查真实依赖关系",
+              "区分必要业务协作和错误依赖"
+            ],
+            "pitfalls": [
+              "新增接口本身不保证降低耦合",
+              "Move Method 可能只是把耦合转移到另一个类"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "NOF",
+      "scope": "class",
+      "quality_dimension": "size_complexity",
+      "direction": "lower_is_better",
+      "class_threshold": 9.0,
+      "threshold_comparator": ">",
+      "raw_metric_key": "NOF",
+      "refactoring_advice": "提取类分离状态；引入值对象聚合相关字段；删除冗余字段。",
+      "result_indication": "适度偏小",
+      "weight": 0.08201975969835756,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "字段数量",
+        "problem_meaning": "字段数量过多可能表示类承担了过多状态职责。",
+        "result_indication": "适度偏小",
+        "trigger_policy": "direct",
+        "default_risk": "medium_high",
+        "summary": "提取类分离状态；引入值对象聚合相关字段；删除冗余字段。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "提取类，分离不同状态职责",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "将具有共同业务含义和生命周期的字段封装为值对象",
+                "strategy_key": "extract_value_object"
+              },
+              {
+                "action": "删除冗余或未使用字段",
+                "strategy_key": "remove_dead_code"
+              },
+              {
+                "action": "合并重复表达同一概念的状态",
+                "strategy_key": "remove_internal_duplication"
+              }
+            ],
+            "checks": [
+              "字段是否受到反射、序列化、ORM 或框架注入影响",
+              "字段是否能够形成稳定的职责分组"
+            ],
+            "pitfalls": [
+              "仅把多个字段放进一个对象中，不一定真正改善职责划分"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "NOP",
+      "scope": "class",
+      "quality_dimension": "inheritance",
+      "direction": "higher_is_better",
+      "class_threshold": 0.0,
+      "threshold_comparator": "<",
+      "raw_metric_key": "NOP",
+      "refactoring_advice": "以多态替代稳定的类型分支；提取共同行为接口；复杂继承体系改用组合。",
+      "result_indication": "适中为好",
+      "weight": 0.09020666100691134,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "多态方法数量",
+        "problem_meaning": "多态使用程度需要结合实际上下文判断，过低和过高可能对应不同问题。",
+        "result_indication": "适中为好",
+        "trigger_policy": "context_dependent",
+        "default_risk": "high",
+        "summary": "以多态替代稳定的类型分支；提取共同行为接口；复杂继承体系改用组合。",
+        "cases": [
+          {
+            "case_id": "under_used",
+            "condition": "多态使用不足时",
+            "advice": [
+              {
+                "action": "检查稳定的类型条件分支是否适合以多态替代",
+                "strategy_key": "replace_conditional_with_polymorphism"
+              },
+              {
+                "action": "提取真正共同的行为接口",
+                "strategy_key": "extract_interface"
+              },
+              {
+                "action": "将重复的类型判断职责下移到具体类型",
+                "strategy_key": "push_down_members"
+              }
+            ],
+            "checks": [],
+            "pitfalls": [
+              "不应为了提高 NOP 人为增加子类或接口"
+            ]
+          },
+          {
+            "case_id": "over_complex",
+            "condition": "多态结构过度复杂时",
+            "advice": [
+              {
+                "action": "检查是否存在无实际价值的多态层",
+                "strategy_key": "collapse_hierarchy"
+              },
+              {
+                "action": "使用策略或组合替代复杂继承体系",
+                "strategy_key": "replace_inheritance_with_composition"
+              },
+              {
+                "action": "合并不必要的抽象层",
+                "strategy_key": "collapse_hierarchy"
+              }
+            ],
+            "checks": [],
+            "pitfalls": []
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "LCOM",
+      "scope": "class",
+      "quality_dimension": "cohesion",
+      "direction": "lower_is_better",
+      "class_threshold": 496.0,
+      "threshold_comparator": ">",
+      "raw_metric_key": "LCOM",
+      "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。",
+      "result_indication": "越小越好",
+      "weight": 0.10832680466118315,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "方法内聚性缺失",
+        "problem_meaning": "偏高通常表示类内方法围绕不同状态或职责工作，内聚性不足。",
+        "result_indication": "越小越好",
+        "trigger_policy": "direct",
+        "default_risk": "medium_high",
+        "summary": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "按共同访问字段提取类",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "移动与当前类状态关联较弱的方法",
+                "strategy_key": "move_method"
+              },
+              {
+                "action": "将明显不同的业务职责拆分",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "合并属于同一职责但重复实现的逻辑",
+                "strategy_key": "remove_internal_duplication"
+              }
+            ],
+            "checks": [
+              "分析字段与方法之间的访问关系",
+              "不应仅按方法数量机械拆分类"
+            ],
+            "pitfalls": []
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "DAC",
+      "scope": "class",
+      "quality_dimension": "coupling",
+      "direction": "lower_is_better",
+      "class_threshold": 8.0,
+      "threshold_comparator": ">",
+      "raw_metric_key": "DAC",
+      "refactoring_advice": "提取不同的数据依赖职责；通过接口降低具体类依赖；删除冗余对象引用。",
+      "result_indication": "越小越好",
+      "weight": 0.10552709628310103,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "类中具有 ADT 类型的变量的数量",
+        "problem_meaning": "偏高通常表示对其他具体数据类型依赖较多。",
+        "result_indication": "越小越好",
+        "trigger_policy": "direct",
+        "default_risk": "medium_high",
+        "summary": "提取不同的数据依赖职责；通过接口降低具体类依赖；删除冗余对象引用。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "分离不同的数据依赖职责",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "使用稳定抽象降低具体类依赖",
+                "strategy_key": "extract_interface"
+              },
+              {
+                "action": "删除冗余对象引用",
+                "strategy_key": "remove_dead_code"
+              },
+              {
+                "action": "将强相关的数据结构封装成独立对象",
+                "strategy_key": "extract_value_object"
+              }
+            ],
+            "checks": [],
+            "pitfalls": [
+              "单纯把字段类型改成接口不一定改善真实依赖关系"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "metric_id": "MPC",
+      "scope": "class",
+      "quality_dimension": "coupling",
+      "direction": "lower_is_better",
+      "class_threshold": 44.0,
+      "threshold_comparator": ">",
+      "raw_metric_key": "MPC",
+      "refactoring_advice": "移动对外部状态依赖过强的方法；提取协作职责；封装跨对象交互步骤。",
+      "result_indication": "越小越好",
+      "weight": 0.10426784766945638,
+      "provenance": "frozen_mmi_config_and_metric_knowledge_base",
+      "advice": {
+        "core": true,
+        "description": "类中消息传递语句的数量",
+        "problem_meaning": "偏高通常表示跨对象消息交互较多。",
+        "result_indication": "越小越好",
+        "trigger_policy": "direct",
+        "default_risk": "medium_high",
+        "summary": "移动对外部状态依赖过强的方法；提取协作职责；封装跨对象交互步骤。",
+        "cases": [
+          {
+            "case_id": "default",
+            "condition": null,
+            "advice": [
+              {
+                "action": "移动对外部状态依赖过强的方法",
+                "strategy_key": "move_method"
+              },
+              {
+                "action": "提取独立协作职责",
+                "strategy_key": "extract_class"
+              },
+              {
+                "action": "封装跨对象交互流程",
+                "strategy_key": "introduce_facade"
+              },
+              {
+                "action": "减少不必要的消息链",
+                "strategy_key": null
+              }
+            ],
+            "checks": [],
+            "pitfalls": []
+          }
+        ]
+      }
+    }
+  ]
+}

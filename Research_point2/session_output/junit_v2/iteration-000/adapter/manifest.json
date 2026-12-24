@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "adapter_version": "0.1.0",
+  "run_id": "run-1798030059",
+  "project": {
+    "name": "Junit",
+    "root": "C:\\Users\\22503\\Desktop\\Source_code\\test_repo\\Junit",
+    "language": "Java",
+    "source_revision": "05fe2a64f59127c02135be22f416e91260d6ede6",
+    "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+    "source_tree_fingerprint": "07d5a0e4822f00acbe4fd40cd25fa971603cf85c38ff1ee4dd44777a3ee9686c"
+  },
+  "mode": "source",
+  "status": "success_with_warnings",
+  "automation_ready": true,
+  "inputs": {
+    "metric_sha256": "f68b359558eec9fe7ef605d1ebad165b89263f567e3e461106dbe29a7c918b75",
+    "enre_sha256": "ce7dae3ee2e033b9011f1c4ab48f26cd010250c5ed995e19d9477e3825301a64",
+    "params_sha256": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83"
+  },
+  "outputs": {
+    "mmi_scores": "mmi_scores.json",
+    "entities": "entities.json",
+    "dependencies": "dependencies.json",
+    "diagnostics": "diagnostics.json",
+    "project_metrics": "project_metrics.json",
+    "mmi_config_snapshot": "mmi_config.snapshot.json",
+    "source_snapshot": "source_snapshot.json"
+  },
+  "legacy": {
+    "score_command": [
+      "E:\\Python\\Python313\\python.exe",
+      "C:\\Users\\22503\\Desktop\\Source_code\\Research_point1\\main.py",
+      "score",
+      "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2\\iteration-000\\adapter\\work",
+      "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2\\iteration-000\\adapter\\legacy_score_out",
+      "G:\\MMI_input\\Output\\RQ1_Evaluator\\Score"
+    ],
+    "score_returncode": 0,
+    "score_elapsed_seconds": 0.4983786000011605
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "locator-0001",
+  "target_entity_id": "class:org.junit.runners.ParentRunner",
+  "strategy": "extract_private_helper",
+  "quality_evidence_ids": [
+    "MPC",
+    "LCOM"
+  ],
+  "rationale": "在 target_file_only 且不新建文件的范围内，无法采用 extract_class/move_method 直接拆分职责；选择单文件内 extract_private_helper，将 order 中按 Description 去重并递归排序子节点的流程、排序后重建子列表的流程，以及 filter 中单个子节点的保留判断分别封装为私有辅助方法。该改动保持公开/受保护 API、加锁边界、过滤与排序语义不变，主要减少长方法中的跨对象交互堆叠并提高局部内聚，作为后续评估耦合职责拆分前的低风险准备，不预期单凭此改动消除 MPC、DAC、LCOM、CBO 异常。",
+  "steps": [
+    {
+      "step_id": "s1",
+      "action": "edit",
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "detail": "从 filter(Filter) 的迭代体提取私有方法 applyFilterToChild(Filter filter, T each)：仅当 shouldRun(filter, each) 为 true 时调用 filter.apply(each)；捕获 NoTestsRemainException 时返回 false，其余情况按原逻辑返回 true 或 false。filter 中仅依据返回值调用 iter.remove()，不改变 shouldRun、filter.apply 的调用次数、异常传播或锁范围。",
+      "behavior_preservation": "shouldRun 为 false 时不调用 filter.apply；为 true 且 apply 抛出 NoTestsRemainException 时删除该子节点，其他异常继续向外传播。"
+    },
+    {
+      "step_id": "s2",
+      "action": "edit",
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "detail": "从 order(Orderer) 提取私有方法 groupChildrenByDescription(List<T> children, Orderer orderer)，返回 LinkedHashMap<Description, List<T>>：逐个子节点调用 describeChild，按 Description 分组并保留首次出现顺序和组内顺序，然后调用 orderer.apply(child)。在 order 中保留原 childrenLock 锁、shouldNotReorder 前置检查及 orderer.order 调用。",
+      "behavior_preservation": "describeChild 与 orderer.apply 对每个原子子节点的调用顺序不变，重复 Description 的子节点仍被去重分组且不会丢失。"
+    },
+    {
+      "step_id": "s3",
+      "action": "edit",
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "detail": "提取私有方法 childrenInOrder(Map<Description, List<T>> childMap, List<Description> inOrder, int childCount)，按 inOrder 顺序将各组子节点加入新的 ArrayList 并返回；order 中使用该结果设置 filteredChildren = Collections.unmodifiableList(children)。",
+      "behavior_preservation": "保持 OrderedDescription 序列、重复 Description 子节点回添顺序、列表初始容量以及 filteredChildren 的不可修改包装不变。"
+    },
+    {
+      "step_id": "s4",
+      "action": "self_review",
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "detail": "逐行对照原 filter/order 与辅助方法，确认没有 API 签名、可见性、同步、volatile 写入或运行时异常语义变化；仅申请目标文件写入，不新增文件、不移动成员到其他文件。将编译与测试留给授权验证流程，不预先声明通过。",
+      "behavior_preservation": "若发现调用顺序、锁边界或异常处理不同，则撤销对应提取而不是改变现有行为。"
+    }
+  ],
+  "required_read_paths": [
+    "src/main/java/org/junit/runners/ParentRunner.java"
+  ],
+  "requested_write_paths": [
+    "src/main/java/org/junit/runners/ParentRunner.java"
+  ],
+  "requires_scope_approval": false,
+  "expected_quality_effect": {
+    "direction": "potential_local_improvement",
+    "evidence_based_claim": "减少 filter/order 的方法体复杂度和集中的协调步骤，可能改善与 MPC、LCOM 相关的局部结构；当前证据不能保证任一指标下降，也不能推断 MMI+ 提升。",
+    "verification_required": [
+      "编译",
+      "ParentRunner 过滤/排序/排序器相关测试",
+      "修改后重新计算 MPC、DAC、LCOM、CBO"
+    ]
+  },
+  "behavioral_risks": [
+    "提取 filter 迭代体时若错误统一捕获异常，可能改变 NoTestsRemainException 以外的异常传播。",
+    "提取 Description 分组或列表重建时若改用无序 Map/Set，可能改变测试执行和展示顺序。",
+    "orderer.apply、describeChild 或 orderer.order 的调用顺序若被调整，可能改变子 runner 的递归排序结果或抛错时机。",
+    "ParentRunner 被多个子类及 ParallelComputer 使用，必须保持现有公开和受保护方法签名及调度行为。"
+  ],
+  "abstain_reason": null
+}

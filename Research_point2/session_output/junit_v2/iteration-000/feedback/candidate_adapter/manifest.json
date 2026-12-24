@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "adapter_version": "0.1.0",
+  "run_id": "run-1798030123",
+  "project": {
+    "name": "candidate",
+    "root": "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2\\iteration-000\\executor\\workspace\\candidate",
+    "language": "Java",
+    "source_revision": "b0665d7269b47906013a6845d4e8be3c59115bf5",
+    "source_fingerprint": "e9e4e2012b965ad3627d227c76e83a6faf6b91b4663bc5aa165bfe1027fcaec8",
+    "source_tree_fingerprint": "69db38f49a5b115e3958c10fa4c90186816fe90f27f097e6b224864088bf1f69"
+  },
+  "mode": "source",
+  "status": "success_with_warnings",
+  "automation_ready": true,
+  "inputs": {
+    "metric_sha256": "cd7d33855bd6e2d139d891399337eff865d4a1fc41993bc92c1b9259425d06e3",
+    "enre_sha256": "d790a0d2c9739f95d3a0463e7b0cb9322b2247d4bf109f216503d335d162d008",
+    "params_sha256": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83"
+  },
+  "outputs": {
+    "mmi_scores": "mmi_scores.json",
+    "entities": "entities.json",
+    "dependencies": "dependencies.json",
+    "diagnostics": "diagnostics.json",
+    "project_metrics": "project_metrics.json",
+    "mmi_config_snapshot": "mmi_config.snapshot.json",
+    "source_snapshot": "source_snapshot.json"
+  },
+  "legacy": {
+    "score_command": [
+      "E:\\Python\\Python313\\python.exe",
+      "C:\\Users\\22503\\Desktop\\Source_code\\Research_point1\\main.py",
+      "score",
+      "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2\\iteration-000\\feedback\\candidate_adapter\\work",
+      "C:\\Users\\22503\\Desktop\\Source_code\\Research_point2\\session_output\\junit_v2\\iteration-000\\feedback\\candidate_adapter\\legacy_score_out",
+      "G:\\MMI_input\\Output\\RQ1_Evaluator\\Score"
+    ],
+    "score_returncode": 0,
+    "score_elapsed_seconds": 0.6054445999980089
+  }
+}

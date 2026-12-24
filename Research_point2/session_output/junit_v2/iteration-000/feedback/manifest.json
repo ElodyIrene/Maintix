@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0",
+  "module": "feedback_control",
+  "status": "stalled",
+  "task_id": "locator-0001",
+  "candidate_id": "candidate-locator-0001",
+  "iteration_index": 0,
+  "parameter_fingerprint": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83",
+  "policy_fingerprint": "c5fe6c0d493769402b3a2a9e41e86ead4b9a6381ab1cfa1f81fca700c036f79d",
+  "candidate_decision": "stalled",
+  "session_decision": "continue_quality_reoptimization"
+}

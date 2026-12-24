@@ -1,0 +1,954 @@
+{
+  "schema_version": "1.0",
+  "source_adapter_run_id": "run-1798098873",
+  "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+  "source_parameter_fingerprint": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83",
+  "locator_run_id": "run-1798098873",
+  "status": "success",
+  "tasks": [
+    {
+      "task_id": "locator-0001",
+      "rank": 1,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.runners.ParentRunner",
+        "qualified_name": "org.junit.runners.ParentRunner",
+        "relative_file": "src/main/java/org/junit/runners/ParentRunner.java",
+        "source_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 53,
+        "end_line": 582,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "MPC",
+          "raw_value": 69.0,
+          "threshold": 44.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.3888888888888888,
+          "metric_loss": 0.010426784766945639,
+          "attributed_loss": 0.005246385807788988,
+          "result_indication": "越小越好",
+          "refactoring_advice": "移动对外部状态依赖过强的方法；提取协作职责；封装跨对象交互步骤。"
+        },
+        {
+          "metric_id": "DAC",
+          "raw_value": 10.0,
+          "threshold": 8.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.6666666666666666,
+          "metric_loss": 0.010552709628310104,
+          "attributed_loss": 0.004417115488173416,
+          "result_indication": "越小越好",
+          "refactoring_advice": "提取不同的数据依赖职责；通过接口降低具体类依赖；删除冗余对象引用。"
+        },
+        {
+          "metric_id": "LCOM",
+          "raw_value": 593.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.9238095238095239,
+          "metric_loss": 0.010832680466118315,
+          "attributed_loss": 0.0017253440418001616,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。"
+        },
+        {
+          "metric_id": "CBO",
+          "raw_value": 18.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.2857142857142858,
+          "metric_loss": 0.007856745703948089,
+          "attributed_loss": 0.0011835748813616772,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.012572420219124242,
+        "n_raw": 0.00043624919778312965,
+        "h_raw": 2.4849066497880004,
+        "r_raw": 5.219809616993552,
+        "priority": 0.5922218243749691,
+        "normalized_components": {
+          "Q": 1.0,
+          "N": 0.23973749757496127,
+          "H": 0.7620049006509914,
+          "R": 0.7969942489751926
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:org.junit.experimental.ParallelComputer",
+          "qualified_name": "org.junit.experimental.ParallelComputer"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.categories.Categories",
+          "qualified_name": "org.junit.experimental.categories.Categories"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories",
+          "qualified_name": "org.junit.experimental.theories.Theories"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+          "qualified_name": "org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.internal.Checks",
+          "qualified_name": "org.junit.internal.Checks"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.model.EachTestNotifier",
+          "qualified_name": "org.junit.internal.runners.model.EachTestNotifier"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.rules.RuleMemberValidator",
+          "qualified_name": "org.junit.internal.runners.rules.RuleMemberValidator"
+        },
+        {
+          "entity_id": "class:org.junit.runner.Description",
+          "qualified_name": "org.junit.runner.Description"
+        },
+        {
+          "entity_id": "class:org.junit.runner.Runner",
+          "qualified_name": "org.junit.runner.Runner"
+        },
+        {
+          "entity_id": "class:org.junit.runner.manipulation.Filter",
+          "qualified_name": "org.junit.runner.manipulation.Filter"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "MPC",
+          "DAC",
+          "LCOM",
+          "CBO"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.runners.ParentRunner 在类级核心指标 [CBO, LCOM, DAC, MPC] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.01257242；主要质量维度为 coupling；可信依赖图中关联类 23 个、被依赖类 11 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0002",
+      "rank": 2,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner",
+        "qualified_name": "org.junit.runners.BlockJUnit4ClassRunner",
+        "relative_file": "src/main/java/org/junit/runners/BlockJUnit4ClassRunner.java",
+        "source_sha256": "218ac2f796567bcc7fb53a133e8fb675e037cbbc534900c0541a91c8c077ad12",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 39,
+        "end_line": 473,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "MPC",
+          "raw_value": 68.0,
+          "threshold": 44.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 1.3333333333333333,
+          "metric_loss": 0.010426784766945639,
+          "attributed_loss": 0.005180398959156651,
+          "result_indication": "越小越好",
+          "refactoring_advice": "移动对外部状态依赖过强的方法；提取协作职责；封装跨对象交互步骤。"
+        },
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "metric_loss": 0.007856745703948089,
+          "attributed_loss": 0.0008790415617671399,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.006059440520923791,
+        "n_raw": 0.0010445113123630195,
+        "h_raw": 1.791759469228055,
+        "r_raw": 5.062113794679228,
+        "priority": 0.38462565179557384,
+        "normalized_components": {
+          "Q": 0.4430198585844399,
+          "N": 0.6414591252387796,
+          "H": 0.4672211657076773,
+          "R": 0.7362400092672393
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories",
+          "qualified_name": "org.junit.experimental.theories.Theories"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.model.ReflectiveCallable",
+          "qualified_name": "org.junit.internal.runners.model.ReflectiveCallable"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.rules.RuleMemberValidator",
+          "qualified_name": "org.junit.internal.runners.rules.RuleMemberValidator"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.statements.FailOnTimeout",
+          "qualified_name": "org.junit.internal.runners.statements.FailOnTimeout"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.statements.FailOnTimeout.Builder",
+          "qualified_name": "org.junit.internal.runners.statements.FailOnTimeout.Builder"
+        },
+        {
+          "entity_id": "class:org.junit.runner.Description",
+          "qualified_name": "org.junit.runner.Description"
+        },
+        {
+          "entity_id": "class:org.junit.runner.notification.RunNotifier",
+          "qualified_name": "org.junit.runner.notification.RunNotifier"
+        },
+        {
+          "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner.methodBlock.Anonymous_Class",
+          "qualified_name": "org.junit.runners.BlockJUnit4ClassRunner.methodBlock.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner.runChild.Anonymous_Class",
+          "qualified_name": "org.junit.runners.BlockJUnit4ClassRunner.runChild.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.runners.JUnit4",
+          "qualified_name": "org.junit.runners.JUnit4"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "MPC",
+          "CBO"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.runners.BlockJUnit4ClassRunner 在类级核心指标 [CBO, MPC] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00605944；主要质量维度为 coupling；可信依赖图中关联类 15 个、被依赖类 5 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0003",
+      "rank": 3,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+        "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner",
+        "relative_file": "src/main/java/org/junit/internal/runners/JUnit38ClassRunner.java",
+        "source_sha256": "7448011d212c8c48984928a3064d28592ce79c13b8723fff5fde2678d8ca44cc",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 27,
+        "end_line": 196,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "DAC",
+          "raw_value": 14.0,
+          "threshold": 8.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 2.0,
+          "metric_loss": 0.010552709628310104,
+          "attributed_loss": 0.006135594140136688,
+          "result_indication": "越小越好",
+          "refactoring_advice": "提取不同的数据依赖职责；通过接口降低具体类依赖；删除冗余对象引用。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.006135594140136688,
+        "n_raw": 0.0006491250745921037,
+        "h_raw": 0.6931471805599453,
+        "r_raw": 4.313330845202128,
+        "priority": 0.3390420933189827,
+        "normalized_components": {
+          "Q": 0.4495324005489459,
+          "N": 0.38032959047742276,
+          "H": 0.0,
+          "R": 0.4477622415361158
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:junit.extensions.TestDecorator",
+          "qualified_name": "junit.extensions.TestDecorator"
+        },
+        {
+          "entity_id": "class:junit.framework.TestCase",
+          "qualified_name": "junit.framework.TestCase"
+        },
+        {
+          "entity_id": "class:junit.framework.TestResult",
+          "qualified_name": "junit.framework.TestResult"
+        },
+        {
+          "entity_id": "class:junit.framework.TestSuite",
+          "qualified_name": "junit.framework.TestSuite"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.SuiteMethod",
+          "qualified_name": "org.junit.internal.runners.SuiteMethod"
+        },
+        {
+          "entity_id": "class:org.junit.runner.Description",
+          "qualified_name": "org.junit.runner.Description"
+        },
+        {
+          "entity_id": "class:org.junit.runner.Runner",
+          "qualified_name": "org.junit.runner.Runner"
+        },
+        {
+          "entity_id": "class:org.junit.runner.manipulation.Filter",
+          "qualified_name": "org.junit.runner.manipulation.Filter"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "DAC"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.internal.runners.JUnit38ClassRunner 在类级核心指标 [DAC] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00613559；主要质量维度为 coupling；可信依赖图中关联类 8 个、被依赖类 1 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0004",
+      "rank": 4,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.runner.Runner",
+        "qualified_name": "org.junit.runner.Runner",
+        "relative_file": "src/main/java/org/junit/runner/Runner.java",
+        "source_sha256": "799dfd3c5e42e2427999b43ad2967d11a7d6eacca5105049e0a4e0fc6baf7647",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 5,
+        "end_line": 43,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 12.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.42857142857142855,
+          "metric_loss": 0.007856745703948089,
+          "attributed_loss": 0.0008790415617671399,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.0008790415617671399,
+        "n_raw": 0.0015873917938393363,
+        "h_raw": 2.5649493574615367,
+        "r_raw": 3.1511035632911493,
+        "priority": 0.3,
+        "normalized_components": {
+          "Q": 0.0,
+          "N": 1.0,
+          "H": 0.7960457061029012,
+          "R": 0.0
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:junit.framework.JUnit4TestAdapter",
+          "qualified_name": "junit.framework.JUnit4TestAdapter"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.max.MaxCore",
+          "qualified_name": "org.junit.experimental.max.MaxCore"
+        },
+        {
+          "entity_id": "class:org.junit.internal.builders.IgnoredClassRunner",
+          "qualified_name": "org.junit.internal.builders.IgnoredClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.ErrorReportingRunner",
+          "qualified_name": "org.junit.internal.runners.ErrorReportingRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+          "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.JUnit4ClassRunner",
+          "qualified_name": "org.junit.internal.runners.JUnit4ClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.runner.Description",
+          "qualified_name": "org.junit.runner.Description"
+        },
+        {
+          "entity_id": "class:org.junit.runner.FilterFactories",
+          "qualified_name": "org.junit.runner.FilterFactories"
+        },
+        {
+          "entity_id": "class:org.junit.runner.JUnitCore",
+          "qualified_name": "org.junit.runner.JUnitCore"
+        },
+        {
+          "entity_id": "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+          "qualified_name": "org.junit.runners.Parameterized.AssumptionViolationRunner"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "CBO"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.runner.Runner 在类级核心指标 [CBO] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00087904；主要质量维度为 coupling；可信依赖图中关联类 13 个、被依赖类 12 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0005",
+      "rank": 5,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:junit.framework.TestCase",
+        "qualified_name": "junit.framework.TestCase",
+        "relative_file": "src/main/java/junit/framework/TestCase.java",
+        "source_sha256": "758c2f7739ad3b4ece344fc171fc07d215afde8ba7b70eb94ae85394846562a8",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 7,
+        "end_line": 509,
+        "executable": true
+      },
+      "main_dimension": "cohesion",
+      "metric_evidence": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 1275.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 7.419047619047619,
+          "metric_loss": 0.010832680466118315,
+          "attributed_loss": 0.0032649216360863854,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.0032649216360863854,
+        "n_raw": 0.0012048866455208675,
+        "h_raw": 1.791759469228055,
+        "r_raw": 5.1780610144570955,
+        "priority": 0.268544399140168,
+        "normalized_components": {
+          "Q": 0.2040368437755264,
+          "N": 0.7473776730638324,
+          "H": 0.4672211657076773,
+          "R": 0.7809100904429753
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:junit.framework.Assert",
+          "qualified_name": "junit.framework.Assert"
+        },
+        {
+          "entity_id": "class:junit.framework.TestResult",
+          "qualified_name": "junit.framework.TestResult"
+        },
+        {
+          "entity_id": "class:junit.framework.TestResult.run.Anonymous_Class",
+          "qualified_name": "junit.framework.TestResult.run.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:junit.framework.TestSuite",
+          "qualified_name": "junit.framework.TestSuite"
+        },
+        {
+          "entity_id": "class:junit.framework.TestSuite.warning.Anonymous_Class",
+          "qualified_name": "junit.framework.TestSuite.warning.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+          "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener",
+          "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "LCOM"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "junit.framework.TestCase 在类级核心指标 [LCOM] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00326492；主要质量维度为 cohesion；可信依赖图中关联类 7 个、被依赖类 5 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0006",
+      "rank": 6,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:junit.framework.Assert",
+        "qualified_name": "junit.framework.Assert",
+        "relative_file": "src/main/java/junit/framework/Assert.java",
+        "source_sha256": "70404d3ccec3cda257da9b0818baf82b7f6294c9b9b9e2a5ad5e678c65a9cb1b",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 3,
+        "end_line": 339,
+        "executable": true
+      },
+      "main_dimension": "cohesion",
+      "metric_evidence": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 741.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 2.3333333333333335,
+          "metric_loss": 0.010832680466118315,
+          "attributed_loss": 0.0022986123785093833,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.0022986123785093833,
+        "n_raw": 0.001088307212028795,
+        "h_raw": 1.3862943611198906,
+        "r_raw": 4.858436716386415,
+        "priority": 0.20817776069904553,
+        "normalized_components": {
+          "Q": 0.12139954228276827,
+          "N": 0.6703837609788966,
+          "H": 0.29478373494331395,
+          "R": 0.6577709296428442
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:junit.extensions.TestDecorator",
+          "qualified_name": "junit.extensions.TestDecorator"
+        },
+        {
+          "entity_id": "class:junit.framework.ComparisonCompactor",
+          "qualified_name": "junit.framework.ComparisonCompactor"
+        },
+        {
+          "entity_id": "class:junit.framework.TestCase",
+          "qualified_name": "junit.framework.TestCase"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "LCOM"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "junit.framework.Assert 在类级核心指标 [LCOM] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00229861；主要质量维度为 cohesion；可信依赖图中关联类 3 个、被依赖类 3 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0007",
+      "rank": 7,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.runner.Description",
+        "qualified_name": "org.junit.runner.Description",
+        "relative_file": "src/main/java/org/junit/runner/Description.java",
+        "source_sha256": "46396f0dab22f8dcf7beba65b5ab0ca31d6c80026003f111c72b4076b87eaf10",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 12,
+        "end_line": 327,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 15.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.8571428571428571,
+          "metric_loss": 0.007856745703948089,
+          "attributed_loss": 0.001049037398883304,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.001049037398883304,
+        "n_raw": 0.0013293646556457902,
+        "h_raw": 3.044522437723423,
+        "r_raw": 4.807121419101825,
+        "priority": 0.19379900331969518,
+        "normalized_components": {
+          "Q": 0.014537786049475804,
+          "N": 0.8295881340429363,
+          "H": 1.0,
+          "R": 0.6380010852287115
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:junit.framework.JUnit4TestAdapter",
+          "qualified_name": "junit.framework.JUnit4TestAdapter"
+        },
+        {
+          "entity_id": "class:junit.framework.JUnit4TestAdapterCache",
+          "qualified_name": "junit.framework.JUnit4TestAdapterCache"
+        },
+        {
+          "entity_id": "class:junit.framework.JUnit4TestCaseFacade",
+          "qualified_name": "junit.framework.JUnit4TestCaseFacade"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.categories.Categories.CategoryFilter",
+          "qualified_name": "org.junit.experimental.categories.Categories.CategoryFilter"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.max.MaxCore",
+          "qualified_name": "org.junit.experimental.max.MaxCore"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.max.MaxHistory",
+          "qualified_name": "org.junit.experimental.max.MaxHistory"
+        },
+        {
+          "entity_id": "class:org.junit.internal.builders.IgnoredClassRunner",
+          "qualified_name": "org.junit.internal.builders.IgnoredClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.ErrorReportingRunner",
+          "qualified_name": "org.junit.internal.runners.ErrorReportingRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner",
+          "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener",
+          "qualified_name": "org.junit.internal.runners.JUnit38ClassRunner.OldTestClassAdaptingListener"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "CBO"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.runner.Description 在类级核心指标 [CBO] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00104904；主要质量维度为 coupling；可信依赖图中关联类 20 个、被依赖类 20 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0008",
+      "rank": 8,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.runners.model.TestClass",
+        "qualified_name": "org.junit.runners.model.TestClass",
+        "relative_file": "src/main/java/org/junit/runners/model/TestClass.java",
+        "source_sha256": "48bce8f1ff282dce30cd654b4de17fc8f223ef4b726d20bd71224b588e22ec2c",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 26,
+        "end_line": 348,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 15.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.8571428571428571,
+          "metric_loss": 0.007856745703948089,
+          "attributed_loss": 0.001049037398883304,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.001049037398883304,
+        "n_raw": 0.001158641890916243,
+        "h_raw": 2.772588722239781,
+        "r_raw": 4.824594812633864,
+        "priority": 0.15930009276698248,
+        "normalized_components": {
+          "Q": 0.014537786049475804,
+          "N": 0.7168357115551586,
+          "H": 0.8843512048299418,
+          "R": 0.6447329232925056
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:org.junit.Assert",
+          "qualified_name": "org.junit.Assert"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories",
+          "qualified_name": "org.junit.experimental.theories.Theories"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class",
+          "qualified_name": "org.junit.experimental.theories.Theories.TheoryAnchor.runWithCompleteAssignment.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+          "qualified_name": "org.junit.experimental.theories.internal.AllMembersSupplier"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.internal.Assignments",
+          "qualified_name": "org.junit.experimental.theories.internal.Assignments"
+        },
+        {
+          "entity_id": "class:org.junit.internal.MethodSorter",
+          "qualified_name": "org.junit.internal.MethodSorter"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.rules.RuleMemberValidator",
+          "qualified_name": "org.junit.internal.runners.rules.RuleMemberValidator"
+        },
+        {
+          "entity_id": "class:org.junit.runners.BlockJUnit4ClassRunner",
+          "qualified_name": "org.junit.runners.BlockJUnit4ClassRunner"
+        },
+        {
+          "entity_id": "class:org.junit.runners.Parameterized",
+          "qualified_name": "org.junit.runners.Parameterized"
+        },
+        {
+          "entity_id": "class:org.junit.runners.Parameterized.AssumptionViolationRunner",
+          "qualified_name": "org.junit.runners.Parameterized.AssumptionViolationRunner"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "CBO"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.runners.model.TestClass 在类级核心指标 [CBO] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00104904；主要质量维度为 coupling；可信依赖图中关联类 20 个、被依赖类 15 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0009",
+      "rank": 9,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.runners.model.FrameworkMethod",
+        "qualified_name": "org.junit.runners.model.FrameworkMethod",
+        "relative_file": "src/main/java/org/junit/runners/model/FrameworkMethod.java",
+        "source_sha256": "3eb3da5611416c1ecb6431b9cd387005e83496899283a85ada5994b9783ab834",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 11,
+        "end_line": 216,
+        "executable": true
+      },
+      "main_dimension": "coupling",
+      "metric_evidence": [
+        {
+          "metric_id": "CBO",
+          "raw_value": 14.0,
+          "threshold": 9.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 0.7142857142857143,
+          "metric_loss": 0.007856745703948089,
+          "attributed_loss": 0.0009971746685544438,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按职责提取类；依赖抽象接口；消除不必要的双向依赖。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.0009971746685544438,
+        "n_raw": 0.0009371856256633971,
+        "h_raw": 2.9444389791664403,
+        "r_raw": 4.466175034612295,
+        "priority": 0.12656983723464835,
+        "normalized_components": {
+          "Q": 0.010102564044907442,
+          "N": 0.5705767728488272,
+          "H": 0.9574362032380506,
+          "R": 0.5066473304694428
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:org.junit.experimental.categories.CategoryValidator",
+          "qualified_name": "org.junit.experimental.categories.CategoryValidator"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories",
+          "qualified_name": "org.junit.experimental.theories.Theories"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories.TheoryAnchor",
+          "qualified_name": "org.junit.experimental.theories.Theories.TheoryAnchor"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories.TheoryAnchor.methodCompletesWithParameters.Anonymous_Class",
+          "qualified_name": "org.junit.experimental.theories.Theories.TheoryAnchor.methodCompletesWithParameters.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.internal.AllMembersSupplier",
+          "qualified_name": "org.junit.experimental.theories.internal.AllMembersSupplier"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.internal.AllMembersSupplier.MethodParameterValue",
+          "qualified_name": "org.junit.experimental.theories.internal.AllMembersSupplier.MethodParameterValue"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.model.ReflectiveCallable",
+          "qualified_name": "org.junit.internal.runners.model.ReflectiveCallable"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.statements.InvokeMethod",
+          "qualified_name": "org.junit.internal.runners.statements.InvokeMethod"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.statements.RunAfters",
+          "qualified_name": "org.junit.internal.runners.statements.RunAfters"
+        },
+        {
+          "entity_id": "class:org.junit.internal.runners.statements.RunBefores",
+          "qualified_name": "org.junit.internal.runners.statements.RunBefores"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "CBO"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.runners.model.FrameworkMethod 在类级核心指标 [CBO] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00099717；主要质量维度为 coupling；可信依赖图中关联类 21 个、被依赖类 18 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    },
+    {
+      "task_id": "locator-0010",
+      "rank": 10,
+      "target": {
+        "entity_type": "class",
+        "entity_id": "class:org.junit.Assert",
+        "qualified_name": "org.junit.Assert",
+        "relative_file": "src/main/java/org/junit/Assert.java",
+        "source_sha256": "fc19ffe95f565ab6c8702ac40accb91c7caaa6b98e4dd3f6d53f2ea0193f3e7b",
+        "source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+        "start_line": 10,
+        "end_line": 1034,
+        "executable": true
+      },
+      "main_dimension": "cohesion",
+      "metric_evidence": [
+        {
+          "metric_id": "LCOM",
+          "raw_value": 2485.0,
+          "threshold": 496.0,
+          "threshold_comparator": ">",
+          "abnormal": true,
+          "normalized_excess": 10.0,
+          "metric_loss": 0.010832680466118315,
+          "attributed_loss": 0.003543802409722384,
+          "result_indication": "越小越好",
+          "refactoring_advice": "按共同访问字段提取类；移动关联弱的方法；合并重复的相关业务逻辑。"
+        }
+      ],
+      "scores": {
+        "q_raw": 0.003543802409722384,
+        "n_raw": 0.00010490373988833041,
+        "h_raw": 2.3978952727983707,
+        "r_raw": 5.746738420584572,
+        "priority": 0.043002730752780466,
+        "normalized_components": {
+          "Q": 0.22788630438121163,
+          "N": 0.020903160413511614,
+          "H": 0.7250004383795827,
+          "R": 1.0
+        }
+      },
+      "related_classes": [
+        {
+          "entity_id": "class:org.junit.ComparisonFailure.ComparisonCompactor",
+          "qualified_name": "org.junit.ComparisonFailure.ComparisonCompactor"
+        },
+        {
+          "entity_id": "class:org.junit.experimental.theories.Theories.TheoryAnchor",
+          "qualified_name": "org.junit.experimental.theories.Theories.TheoryAnchor"
+        },
+        {
+          "entity_id": "class:org.junit.internal.ComparisonCriteria",
+          "qualified_name": "org.junit.internal.ComparisonCriteria"
+        },
+        {
+          "entity_id": "class:org.junit.internal.ExactComparisonCriteria",
+          "qualified_name": "org.junit.internal.ExactComparisonCriteria"
+        },
+        {
+          "entity_id": "class:org.junit.internal.InexactComparisonCriteria",
+          "qualified_name": "org.junit.internal.InexactComparisonCriteria"
+        },
+        {
+          "entity_id": "class:org.junit.rules.ErrorCollector",
+          "qualified_name": "org.junit.rules.ErrorCollector"
+        },
+        {
+          "entity_id": "class:org.junit.rules.ErrorCollector.checkThat.Anonymous_Class",
+          "qualified_name": "org.junit.rules.ErrorCollector.checkThat.Anonymous_Class"
+        },
+        {
+          "entity_id": "class:org.junit.rules.ExpectedException",
+          "qualified_name": "org.junit.rules.ExpectedException"
+        },
+        {
+          "entity_id": "class:org.junit.rules.TemporaryFolder",
+          "qualified_name": "org.junit.rules.TemporaryFolder"
+        },
+        {
+          "entity_id": "class:org.junit.runners.model.TestClass",
+          "qualified_name": "org.junit.runners.model.TestClass"
+        }
+      ],
+      "constraints": {
+        "preserve_external_behavior": true,
+        "scope": "class",
+        "quality_objectives": [
+          "LCOM"
+        ],
+        "do_not_assume_expected_gain": true
+      },
+      "explanation": "org.junit.Assert 在类级核心指标 [LCOM] 上按研究点一阈值规则被判为异常，分摊质量损失合计 0.00354380；主要质量维度为 cohesion；可信依赖图中关联类 10 个、被依赖类 10 个。（该分摊用于定位，不等于重构后的 MMI+ 实际变化。）"
+    }
+  ]
+}

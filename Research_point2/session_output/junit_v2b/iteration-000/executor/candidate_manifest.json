@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "candidate_id": "candidate-locator-0001",
+  "status": "candidate_ready",
+  "task_id": "locator-0001",
+  "parent_candidate_id": null,
+  "baseline_source_fingerprint": "e98528218f1c44a67d1509f7f020b768febb15e01fcf9ee4837145f86d429bab",
+  "approved_write_scope": [
+    "src/main/java/org/junit/runners/ParentRunner.java"
+  ],
+  "candidate_dir": "workspace/candidate",
+  "changed_files": [
+    {
+      "path": "src/main/java/org/junit/runners/ParentRunner.java",
+      "operation": "modify",
+      "old_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+      "new_sha256": "d34230c695007a62a005c0fb01adf966f5f60af55a814b2d5be1f22ff78a1680"
+    }
+  ],
+  "strategy": "extract_private_helper",
+  "review_status": "reviewed_with_unverified_behavior",
+  "validation": {
+    "path_guard": "passed",
+    "base_hash_guard": "passed",
+    "patch_integrity": "passed",
+    "compile": "not_run",
+    "tests": "not_run",
+    "mmi_score": "not_run"
+  },
+  "acceptance": "pending_feedback_control"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "status": "compile_only",
+  "compile": {
+    "argv": [
+      "E:\\apache-maven-3.9.12\\bin\\mvn.CMD",
+      "-q",
+      "-DskipTests",
+      "compile"
+    ],
+    "returncode": 0
+  },
+  "tests": {
+    "argv": [
+      "E:\\apache-maven-3.9.12\\bin\\mvn.CMD",
+      "-q",
+      "test"
+    ],
+    "returncode": 1
+  },
+  "summaries": [],
+  "confidence": "reduced"
+}

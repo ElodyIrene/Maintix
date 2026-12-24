@@ -37,9 +37,11 @@ def advance(
         state.behavior_repair_count += 1
         if state.behavior_repair_count < int(bcfg["max_behavior_repairs_per_candidate"]):
             return "continue_behavior_repair", "repair_budget_remaining"
-        # budget exhausted -> reject this candidate, treat as stagnation
+        # budget exhausted -> reject this candidate, record one failure on the
+        # same task (stagnation + quality iteration each increment exactly once).
         state.stagnation_count += 1
         state.quality_iteration_count += 1
+        state.same_task_failure_count += 1
         return "reject_and_continue", "behavior_repair_budget_exhausted"
 
     # quality-evaluated decisions
@@ -47,8 +49,11 @@ def advance(
         state.quality_iteration_count += 1
         state.stagnation_count = 0
         state.same_task_failure_count = 0
-        if latest_mmi is not None:
-            state.cumulative_mmi_gain += latest_mmi
+        state.retained_mmi = latest_mmi
+        # cumulative gain = current retained total - initial total (NOT a sum of
+        # absolute totals, which would double-count).
+        if latest_mmi is not None and state.initial_mmi is not None:
+            state.cumulative_mmi_gain = latest_mmi - state.initial_mmi
         stop = control_policy.should_stop(state, config, next_target_available, latest_mmi)
         if stop:
             state.status = "stopped"
@@ -58,6 +63,7 @@ def advance(
     if candidate_decision in ("rejected", "stalled"):
         state.stagnation_count += 1
         state.quality_iteration_count += 1
+        state.same_task_failure_count += 1
         stop = control_policy.should_stop(state, config, next_target_available, latest_mmi)
         if stop:
             state.status = "stopped"
@@ -131,6 +137,8 @@ def iterate_session(
     locator_dir = session_dir / "iteration-000" / "locator"
     run_adapter(project_dir, param_dir, adapter_dir)
     run_locator(adapter_dir, locator_dir)
+    state.initial_mmi = _total_score(adapter_dir)
+    state.retained_mmi = state.initial_mmi
 
     cur_project = project_dir
     cur_adapter = adapter_dir
@@ -157,6 +165,7 @@ def iterate_session(
             result = evaluate_fn(
                 exec_dir, cur_adapter, cur_locator, param_dir, eval_dir,
                 accepted_baseline=state.accepted_baseline, iteration_index=idx, config=cfg,
+                retained_source_root=cur_project,
             )
             candidate_decision = result.candidate_decision
             state.current_task_id = result.summary.get("task_id") if isinstance(result.summary, dict) else None
@@ -200,8 +209,13 @@ def iterate_session(
             cur_adapter = eval_dir / "candidate_adapter"
             cur_locator = eval_dir / "next_locator"
             feedback_path = feedback
+        elif candidate_decision in ("rejected", "stalled"):
+            # keep the retained baseline, but forward the after_reject /
+            # after_stall quality feedback so the model learns from the attempt.
+            feedback_path = feedback
         else:
-            # rejected / stalled / no-candidate: keep baseline, no feedback
+            # executor-level stall (no candidate) or exhausted behavior repair
+            # carries no usable feedback.
             feedback_path = None
         state.iteration_index += 1
 
@@ -215,7 +229,10 @@ def iterate_session(
         "iterations": len(history),
         "quality_iteration_count": state.quality_iteration_count,
         "stagnation_count": state.stagnation_count,
+        "same_task_failure_count": state.same_task_failure_count,
         "behavior_repair_count": state.behavior_repair_count,
+        "initial_mmi": state.initial_mmi,
+        "retained_mmi": state.retained_mmi,
         "cumulative_mmi_gain": state.cumulative_mmi_gain,
         "history": history,
     }

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "task_id": "locator-0001",
+  "candidate_id": "candidate-locator-0001",
+  "adapter_source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78",
+  "parameter_fingerprint": "d650848b0ae581f7be92cbd37fc7f0a349362e2a242d56a52c0116e974365c83",
+  "target_entity_id": "class:org.junit.runners.ParentRunner",
+  "target_source_sha256": "1ad54ae412e0d0c345525e13040828191c9dc5d2dbb0eacdf2c93849e5c26151",
+  "baseline_source_fingerprint": "6ec638575bcd5bddf425bd988e33cb2f70b9c558ab8920d98097c89338f1ec78"
+}

@@ -10,7 +10,7 @@ class FakeRunner:
         self.results = list(results)
         self.calls = []
 
-    def run(self, argv, cwd, timeout, max_output_bytes=200000):
+    def run(self, argv, cwd, timeout, max_output_bytes=200000, env=None):
         self.calls.append(argv)
         r = self.results.pop(0)
         return CommandResult(returncode=r[0], stdout=r[1], stderr=r[2])
